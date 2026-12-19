@@ -3,8 +3,15 @@
 // 改変したら改変したことを明記するよう求めている（https://www.ipa.go.jp/shiken/faq.html 。著作権は放棄されていない）。
 // 期の名前（春期・秋期・10月 など）は年度によって違うので、計算せずデータの文字をそのまま出す。
 
-/** 問番号の範囲。科目A-2 は午前Ⅱの25問と同じ形（要件定義書 §12） */
-export const PAST_EXAM_NO_MAX = 25;
+/**
+ * 時間区分（part）ごとの問番号の上限。
+ * 午前Ⅱ は25問（支援士の科目A-2 のアプリ ガードの砦。要件定義書 §12）。
+ * 午前Ⅰ は30問（高度試験・支援士で共通の冊子。科目A-1 のアプリ a1。2026-12-19 に足した。要件定義書 §13）。
+ * 表に無い時間区分は、画面では表のいちばん大きい上限で受ける（出典が消えると、過去問題なのに選択肢が並べ替わってしまうため）。
+ * 表に無い時間区分を止めるのは tools/check-data.js（同じ表 PAST_EXAM_NO_MAX_BY_PART を持つ。片方を直したら、もう片方も直す。shared/tests/pastexam.test.js が食い違いを見る）
+ */
+export const PAST_EXAM_NO_MAX_BY_PART = Object.freeze({ '午前Ⅰ': 30, '午前Ⅱ': 25 });
+const NO_MAX_OTHER = Math.max(...Object.values(PAST_EXAM_NO_MAX_BY_PART));
 
 const text = (v) => typeof v === 'string' && v.trim() !== '' && !/[\r\n]/.test(v);
 
@@ -12,7 +19,8 @@ const text = (v) => typeof v === 'string' && v.trim() !== '' && !/[\r\n]/.test(v
 export function normalizePastExam(x) {
   if (!x || typeof x !== 'object' || Array.isArray(x)) return null;
   if (!text(x.year) || !text(x.period) || !text(x.exam) || !text(x.part)) return null;
-  if (!Number.isInteger(x.no) || x.no < 1 || x.no > PAST_EXAM_NO_MAX) return null;
+  const max = Object.prototype.hasOwnProperty.call(PAST_EXAM_NO_MAX_BY_PART, x.part.trim()) ? PAST_EXAM_NO_MAX_BY_PART[x.part.trim()] : NO_MAX_OTHER;
+  if (!Number.isInteger(x.no) || x.no < 1 || x.no > max) return null;
   if (typeof x.modified !== 'boolean') return null;
   return { year: x.year.trim(), period: x.period.trim(), exam: x.exam.trim(), part: x.part.trim(), no: x.no, modified: x.modified };
 }
@@ -45,7 +53,7 @@ export function choiceLabelsOf(q) {
   return isPastQuestion(q) ? CHOICE_LABELS_PAST : CHOICE_LABELS_ORIGINAL;
 }
 
-/** 1つの出典の文。例: 令和7年度 秋期 情報処理安全確保支援士試験 午前Ⅱ 問1（改変があれば末尾に（一部改変）） */
+/** 1つの出典の文。例: 令和7年度 秋期 情報処理安全確保支援士試験 午前Ⅱ 問1（改変があれば末尾に（一部改変））。午前Ⅰ の例: 令和7年度 秋期 高度試験 午前Ⅰ 問30（exam の文字はデータのまま出す） */
 function oneCitation(p) {
   return [p.year, p.period, p.exam, p.part, '問' + p.no].join(' ') + (p.modified ? '（一部改変）' : '');
 }
