@@ -3,6 +3,7 @@
 import { h, externalLink, mascotLine } from '../ui.js';
 import { CHARACTER_TEXT, CHARACTER_PAGE_TEXT } from '../lib/characters.js';
 import { reportButton } from './report.js';
+import { hasPastQuestions } from '../lib/pastexam.js';
 
 /** 音の素材の作者（docs/sources/audio-licenses.md と同じ。CC0 で表示の義務は無いが、作者名を出す）。 */
 export const AUDIO_CREDITS = [
@@ -21,6 +22,8 @@ export const RIGHTS_TEXT = [
   'このアプリの問題・解説・図・キャラクター・プログラムは、Aisunia がこのアプリのために作ったものです。無断で転載・配布しないでください。',
   'キャラクター・ボス・バッジの絵は、Aisunia が生成AI（ChatGPT）を使って作りました。',
 ];
+/** 過去問題を載せているアプリだけ、1行目の頭に足す（2026-12-20 先生決定） */
+export const RIGHTS_PAST_PREFIX = 'IPA が公表した過去問題を除き、';
 export const COPYRIGHT_LINE = '© 2026 Aisunia';
 
 export function renderAbout(app) {
@@ -28,6 +31,7 @@ export function renderAbout(app) {
   const a = c.about || {};
   const exam = a.examName || c.shortName || c.name || '試験';
   const org = a.organizer || '試験の実施団体';
+  const hasPast = hasPastQuestions(app.data && app.data.questions);
   const root = h('section', { class: 'view about' });
   root.appendChild(h('button', { class: 'btn ghost back', type: 'button', onClick: () => app.go('#/more') }, '← もっと'));
   root.appendChild(h('h1', { text: 'このアプリについて' }));
@@ -50,7 +54,10 @@ export function renderAbout(app) {
 
   const err = h('div', { class: 'card', 'data-about': 'errors' },
     h('h2', { text: '問題・解説について' }),
-    h('p', { text: '問題と解説は、このアプリのためにオリジナルで作ったものです。誤りが含まれている可能性があります。' }),
+    // 過去問題を載せているアプリでは「問題はオリジナル」だけだと事実と違うので、文を替える（2026-12-20）
+    h('p', { text: (hasPast
+      ? '問題は、IPA が公表した過去問題（出典を付けて表示。一部を変えた問題には、出典に「一部改変」と書いています）と、このアプリのためにオリジナルで作った問題です。解説はすべて、このアプリのためにオリジナルで作ったものです。'
+      : '問題と解説は、このアプリのためにオリジナルで作ったものです。') + '誤りが含まれている可能性があります。' }),
     h('p', { text: '誤りを見つけたら、問題の解説や用語カードの「誤りを報告」から知らせてください。' }));
   const hasReport = !!(c.reportUrl && reportButton(app, { kind: 'question', id: 'x', text: '' }));
   if (!hasReport) err.appendChild(h('p', { class: 'small muted', text: '（報告の窓口は準備中です）' }));
@@ -71,7 +78,7 @@ export function renderAbout(app) {
   root.appendChild(credits);
 
   const rights = h('div', { class: 'card', 'data-about': 'rights' }, h('h2', { text: '権利について' }));
-  RIGHTS_TEXT.forEach((t) => rights.appendChild(h('p', { text: t })));
+  RIGHTS_TEXT.forEach((t, i) => rights.appendChild(h('p', { text: (hasPast && i === 0 ? RIGHTS_PAST_PREFIX : '') + t })));
   rights.appendChild(h('p', { class: 'small muted', text: COPYRIGHT_LINE }));
   root.appendChild(rights);
   return root;

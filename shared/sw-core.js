@@ -4,7 +4,7 @@
 //
 // 方針
 //  - アプリ本体（HTML/JS/CSS/config/アイコン）: ネット優先。4秒で返らなければキャッシュ。→ 更新が1回で反映され、新旧が混ざらない
-//  - data/（問題・カード・図）: キャッシュ優先＋裏で更新。オフラインでも即開く。更新は次に開いたとき見える。図（data/figures/*.svg）は、問題・カード・基礎のことば（data/basics.json）の figures が指すものをインストール時に取る
+//  - data/（問題・カード・図）: キャッシュ優先＋裏で更新。オフラインでも即開く。更新は次に開いたとき見える。図（data/figures/*.svg）は、問題・カード・基礎のことば（data/basics.json）の figures と stemFigures（問題文の下に出す図・表）が指すものをインストール時に取る
 //  - audio/（効果音・BGM）: 効果音は小さいのでインストール時に取る。BGM は大きいので、最初に流したときに取ってキャッシュに入れ、以後はキャッシュ優先（オフラインでも鳴る）
 //    BGM だけは、版ごとのキャッシュではなく、版が上がっても残る別のキャッシュ（BGM_CACHE）に入れる（下の BGM_VERSION の説明）
 //  - 404 などの失敗応答はキャッシュしない（まだ無いデータを「無い」と覚えない）
@@ -208,6 +208,15 @@ function progressSend(final) {
   if (!PROGRESS.timer) PROGRESS.timer = setTimeout(send, 150);
 }
 
+/**
+ * 1件（問題・カード・基礎のことば）が使う図の ID を ids に足す。figures（解説の図）と stemFigures（答える前に問題文の下へ出す図・表。要件定義書 §7）の両方。
+ * 前は figures だけを見ていて、まだ開いていない問題の stemFigures が電波なしで出ず、解けなかった（2026-12-20 に見つけて直した）
+ */
+function addFigureIds(o, ids) {
+  if (!o) return;
+  for (const list of [o.figures, o.stemFigures]) if (Array.isArray(list)) for (const id of list) if (typeof id === 'string' && FIGURE_ID.test(id)) ids.add(id);
+}
+
 async function prefetchData(cache, dir) {
   progressAdd(4); // index.json と、ボス・真ボス・基礎のことばの3つ
   try {
@@ -219,7 +228,7 @@ async function prefetchData(cache, dir) {
     await cache.put(new URL(base + 'index.json', self.location).href, idxRes);
     const files = [idx.syllabus, ...(idx.questions || []), ...(idx.concepts || [])].filter((f) => typeof f === 'string');
     progressAdd(files.length);
-    const figureIds = new Set(); // 問題・カードの figures が指す図（<置き場>/figures/<id>.svg）。オフラインでも出すため、ここで取る
+    const figureIds = new Set(); // 問題・カードの figures と stemFigures が指す図（<置き場>/figures/<id>.svg）。オフラインでも出すため、ここで取る
     await Promise.all(
       files.map(async (f) => {
         try {
@@ -228,7 +237,7 @@ async function prefetchData(cache, dir) {
           if (!r.ok) return;
           try {
             const arr = await r.clone().json();
-            if (Array.isArray(arr)) for (const o of arr) if (o && Array.isArray(o.figures)) for (const id of o.figures) if (typeof id === 'string' && FIGURE_ID.test(id)) figureIds.add(id);
+            if (Array.isArray(arr)) for (const o of arr) addFigureIds(o, figureIds);
           } catch (e) { /* JSON でないもの（シラバス）は図を持たない */ }
           await cache.put(u, r);
         } catch (e) { /* 取れないものは飛ばす */ } finally { progressTick(); }
@@ -254,7 +263,7 @@ async function prefetchData(cache, dir) {
         try {
           const raw = await nr.clone().json();
           const arr = Array.isArray(raw) ? raw : raw && Array.isArray(raw.basics) ? raw.basics : [];
-          for (const o of arr) if (o && Array.isArray(o.figures)) for (const id of o.figures) if (typeof id === 'string' && FIGURE_ID.test(id)) figureIds.add(id);
+          for (const o of arr) addFigureIds(o, figureIds);
         } catch (e) { /* 読めない JSON は図を持たない */ }
         await cache.put(nu, nr);
       }

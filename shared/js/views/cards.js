@@ -7,7 +7,7 @@ import { basicIdsOfTitle } from '../lib/basics.js';
 import { reportButton } from './report.js';
 import { statsByKey, questionsToJudge, WEAK_BELOW } from '../lib/weakness.js';
 import { laterCardButton } from './explain.js';
-import { CARD_VIEWS, normalizeCardView, cardSections } from '../lib/cardtree.js';
+import { CARD_VIEWS, normalizeCardView, cardSections, searchExample } from '../lib/cardtree.js';
 
 const RELATION_LABEL = {
   cause: '原因', causes: '原因', effect: '結果', result: '結果', leads_to: '次につながる', 'leads-to': '次につながる',
@@ -236,7 +236,8 @@ export function renderCardList(app) {
 function searchList(app, open) {
   const d = app.data;
   const wrap = h('div', {});
-  const input = h('input', { type: 'search', class: 'search', placeholder: 'カードを検索（例: 活性化関数）', 'aria-label': 'カードを検索' });
+  const example = searchExample(d.concepts); // 例は、開いているアプリ（科目）のカードから取る。前は全部のアプリで「活性化関数」だった（2026-12-20）
+  const input = h('input', { type: 'search', class: 'search', placeholder: 'カードを検索' + (example ? '（例: ' + example + '）' : ''), 'aria-label': 'カードを検索' });
   const list = h('div', { class: 'card-groups' });
   wrap.appendChild(input);
   wrap.appendChild(list);

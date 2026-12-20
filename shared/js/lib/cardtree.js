@@ -27,3 +27,9 @@ export function cardSections(tree, concepts) {
   if (loose.length) out.push({ key: '#loose', name: 'その他', count: loose.length, cards: loose, children: [] });
   return out;
 }
+
+/** カード検索の欄に例として出す語。そのアプリのカードから、短くて記号の無い題の最初の1つを取る（必ず見つかる語になる）。無ければ空文字。 */
+export function searchExample(concepts) {
+  const c = (concepts || []).find((x) => x.status !== 'retired' && typeof x.title === 'string' && /^[^\s（）()・／/]{2,8}$/.test(x.title));
+  return c ? c.title : '';
+}

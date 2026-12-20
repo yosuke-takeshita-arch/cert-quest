@@ -93,7 +93,7 @@ export function buildSoundCard(settings, commit, { heading = true, inTitle = fal
     trackRow(inTitle ? '「はじめる」のあとの曲' : 'それ以外の曲', (inTitle ? 'タイトル画面ではタイトル曲のままです。ここで選んだ曲は、『タップしてはじめる』のあと、ホームなどで流れます' : 'タイトル画面を出たあと（この画面を含む）に流す曲です。選ぶと、その曲に切り替わります'), 'bgmHomeTrack',
       [{ value: TITLE_BGM.id, text: TITLE_BGM.name + '（タイトル曲）' }, { value: BGM_AUTO, text: 'おまかせ（全曲を順番に）' }, ...trackOptions], normalizeHomeTrack, homeOn),
     slider('BGM の音量（どちらの場面も共通）', 'bgmVolume', () => quizOn() || homeOn(), () => applyVolumes()),
-    h('div', { class: 'row-btn plain' }, h('span', { class: 'row-main' }, h('span', { class: 'small muted', text: '問題中の BGM をオンにしてから、ここで曲と音の大きさを確かめられます' })), previewBtn));
+    h('div', { class: 'row-btn plain row-stack' }, h('span', { class: 'row-main' }, h('span', { class: 'small muted', text: '問題中の BGM をオンにしてから、ここで曲と音の大きさを確かめられます' })), previewBtn));
   syncGated();
   setPreview(false);
   return { el, dispose: () => setBgmPreview(false) };

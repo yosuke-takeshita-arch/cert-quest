@@ -296,6 +296,9 @@ details.major > summary::-webkit-details-marker { display: none; }
 .clock { font-variant-numeric: tabular-nums; }
 .q-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .stem { font-size: 1.125rem; line-height: 1.8; white-space: pre-wrap; margin-bottom: 16px; }
+/* 空白の無い長い英数字・式・URL を、画面の右に出さずに折り返す（2026-12-20。文字の大きさ「特大」で、式の長い問題とカードがはみ出していた）。
+   1行に入らない語だけに効くので、ふつうの日本語の折り返しは変わらない。問題文・選択肢・解説・つまずきポイント・カード・模擬試験の見直しの見出し */
+.stem, .choice .ctext, .explain, .stumble, .concept, details.miss summary { overflow-wrap: anywhere; }
 .timer { height: 10px; border-radius: 999px; background: var(--border); overflow: hidden; }
 .timer-fill { height: 100%; width: 100%; background: var(--accent); }
 .timer-left { display: block; font-size: 0.875rem; color: var(--muted); margin: 4px 0 12px; font-variant-numeric: tabular-nums; }

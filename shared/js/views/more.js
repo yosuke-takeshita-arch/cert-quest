@@ -15,6 +15,7 @@ import { buildBackupCard } from './backup.js';
 import { openIntro } from './intro.js';
 import { INTRO_TEXT } from '../lib/intro.js';
 import { CHARACTER_PAGE_TEXT } from '../lib/characters.js';
+import { hasPastQuestions } from '../lib/pastexam.js';
 
 export function renderMore(app) {
   const root = h('section', { class: 'view more' }, h('h1', { text: 'もっと' }));
@@ -33,7 +34,10 @@ export function renderMore(app) {
   const links = h('div', { class: 'card' }, h('h2', { text: '公式の情報（外部サイト）' }));
   const list = app.config.officialLinks && app.config.officialLinks.length ? app.config.officialLinks : app.config.officialUrl ? [{ title: '公式の例題・試験情報', url: app.config.officialUrl }] : [];
   list.forEach((l) => links.appendChild(h('p', {}, externalLink(l.url, l.title))));
-  links.appendChild(h('p', { class: 'small muted', text: 'このアプリの問題はすべてオリジナルです。公式の例題は上のリンクから見てください。' }));
+  // 過去問題を載せているアプリでは「すべてオリジナル」は事実と違うので、文を替える（2026-12-20）
+  links.appendChild(h('p', { class: 'small muted', text: hasPastQuestions(app.data.questions)
+    ? 'このアプリの問題は、IPA が公表した過去問題（出典を付けて表示。一部を変えた問題には、出典に「一部改変」と書いています）と、このアプリのためにオリジナルで作った問題です。解説はすべてオリジナルです。'
+    : 'このアプリの問題はすべてオリジナルです。公式の例題は上のリンクから見てください。' }));
   root.appendChild(links);
   return root;
 }

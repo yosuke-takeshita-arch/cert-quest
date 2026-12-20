@@ -46,6 +46,11 @@ export function isPastQuestion(q) {
   return !!(q && normalizePastExams(q.pastExam));
 }
 
+/** 過去問題が1問でもあるアプリか。「もっと」「このアプリについて」の文を替えるのに使う（アプリの id では決めず、読み込んだ問題で見分ける） */
+export function hasPastQuestions(questions) {
+  return Array.isArray(questions) && questions.some(isPastQuestion);
+}
+
 /** 選択肢の記号。過去問題は本試験どおり ア・イ・ウ・エ、オリジナルは A〜 */
 export const CHOICE_LABELS_ORIGINAL = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 export const CHOICE_LABELS_PAST = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク'];
