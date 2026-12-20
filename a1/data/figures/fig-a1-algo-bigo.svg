@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 310" role="img" aria-labelledby="fig-a1-algo-bigo-t fig-a1-algo-bigo-d">
+<title id="fig-a1-algo-bigo-t">オーダ記法ごとの手間の増え方</title>
+<desc id="fig-a1-algo-bigo-d">折れ線グラフ。横軸はデータの数 n（0〜16）、縦軸は手間（処理の回数、0〜64 で上は切れている）。O(1) は横に平らな直線（いつも1）。O(log n) はゆるやかに増えて n＝16 で 4。O(n) は右上がりの直線で n＝16 で 16。O(n log n) は n＝16 で 64。O(n²) は n＝8 で 64 に達し、急に増える。下の表：n が 1,000 のとき、log₂ n は約10、n は 1,000、n log₂ n は約1万、n² は100万。</desc>
+<text x="160" y="14" text-anchor="middle" class="tb">折れ線グラフ：手間の増え方</text>
+<line x1="40" y1="210" x2="300" y2="210" class="l w1"/>
+<line x1="40" y1="210" x2="40" y2="26" class="l w1"/>
+<text x="300" y="242" text-anchor="end" class="tm">横軸：データの数 n</text>
+<text x="44" y="36" class="tm">縦軸：手間（回数）</text>
+<text x="34" y="214" text-anchor="end" class="tm">0</text>
+<text x="34" y="54" text-anchor="end" class="tm">64</text>
+<text x="40" y="226" text-anchor="middle" class="tm">0</text>
+<text x="160" y="226" text-anchor="middle" class="tm">8</text>
+<text x="280" y="226" text-anchor="middle" class="tm">16</text>
+<line x1="40" y1="50" x2="46" y2="50" class="l w1"/>
+<polyline points="40,207.5 280,207.5" class="l w2 sm"/>
+<polyline points="55,210 70,207.5 100,205 160,202.5 280,200" class="l w2 sok"/>
+<polyline points="40,210 280,170" class="l w2 sa"/>
+<polyline points="55,210 70,205 100,190 160,150 280,50" class="l w2 swn"/>
+<polyline points="40,210 55,207.5 70,200 85,187.5 100,170 115,147.5 130,120 145,87.5 160,50" class="l w2 sng"/>
+<text x="286" y="204" class="tm">1</text>
+<text x="226" y="196" class="tok">log n</text>
+<text x="250" y="162" class="ta">n</text>
+<text x="250" y="110" class="twn">n log n</text>
+<text x="166" y="62" class="tng">n²</text>
+<line x1="6" y1="250" x2="314" y2="250" class="sb w1"/>
+<text x="10" y="268" class="tb">n＝1,000 のとき</text>
+<text x="10" y="286">log₂ n≒10　n＝1,000</text>
+<text x="10" y="304">n log₂ n≒1万　n²＝100万</text>
+</svg>

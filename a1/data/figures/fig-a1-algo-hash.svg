@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 330" role="img" aria-labelledby="fig-a1-algo-hash-t fig-a1-algo-hash-d">
+<title id="fig-a1-algo-hash-t">ハッシュ表と衝突の2つの対策</title>
+<desc id="fig-a1-algo-hash-d">例として、キーを7で割った余りを置き場所の番号にする。15 は 15÷7＝2 余り1 なので番号1。次に 22 を入れると 22÷7＝3 余り1 で、同じ番号1になる（衝突。15 と 22 はシノニム）。左のチェイン法では、番号1の場所からリストをのばし、15 の後ろに 22 をつなぐ。右の線形探査法（オープンアドレス法の1つ）では、番号1がふさがっているので、次の番号2が空いていればそこに 22 を入れる。</desc>
+<text x="160" y="16" text-anchor="middle" class="tb">置き場所＝キー÷7 の余り</text>
+<text x="160" y="36" text-anchor="middle">15→余り1、22→余り1（ぶつかった）</text>
+<text x="80" y="64" text-anchor="middle" class="tb">チェイン法</text>
+<text x="240" y="64" text-anchor="middle" class="tb">線形探査法</text>
+<text x="20" y="98" text-anchor="middle" class="tm">0</text>
+<text x="20" y="132" text-anchor="middle" class="tm">1</text>
+<text x="20" y="166" text-anchor="middle" class="tm">2</text>
+<text x="20" y="200" text-anchor="middle" class="tm">3</text>
+<rect x="32" y="78" width="44" height="34" class="fs l w1"/>
+<rect x="32" y="112" width="44" height="34" class="fas l w1"/>
+<rect x="32" y="146" width="44" height="34" class="fs l w1"/>
+<rect x="32" y="180" width="44" height="34" class="fs l w1"/>
+<text x="54" y="134" text-anchor="middle" class="tb">15</text>
+<line x1="76" y1="129" x2="104" y2="129" class="l w1"/>
+<polygon points="98,124 98,134 106,129" class="ft"/>
+<rect x="108" y="114" width="40" height="30" rx="4" class="fas l w1"/>
+<text x="128" y="134" text-anchor="middle" class="tb">22</text>
+<text x="32" y="236" class="tm">同じ番号の場所から</text>
+<text x="32" y="252" class="tm">リストでつなぐ</text>
+<text x="180" y="98" text-anchor="middle" class="tm">0</text>
+<text x="180" y="132" text-anchor="middle" class="tm">1</text>
+<text x="180" y="166" text-anchor="middle" class="tm">2</text>
+<text x="180" y="200" text-anchor="middle" class="tm">3</text>
+<rect x="192" y="78" width="44" height="34" class="fs l w1"/>
+<rect x="192" y="112" width="44" height="34" class="fas l w1"/>
+<rect x="192" y="146" width="44" height="34" class="fas l w1"/>
+<rect x="192" y="180" width="44" height="34" class="fs l w1"/>
+<text x="214" y="134" text-anchor="middle" class="tb">15</text>
+<text x="214" y="168" text-anchor="middle" class="tb">22</text>
+<path d="M240,129 C262,132 262,160 240,163" class="l w1"/>
+<polygon points="246,158 246,168 238,163" class="ft"/>
+<text x="258" y="140" class="tm">1は</text>
+<text x="258" y="156" class="tm">ふさがり</text>
+<text x="258" y="172" class="tm">→次へ</text>
+<text x="192" y="236" class="tm">表の中の空いた</text>
+<text x="192" y="252" class="tm">次の場所に入れる</text>
+<line x1="6" y1="270" x2="314" y2="270" class="sb w1"/>
+<text x="10" y="290" class="tm">15 と 22 のように同じ番号になるキーどうし</text>
+<text x="10" y="308" class="tm">＝シノニム。表がこむほど、ぶつかりやすい</text>
+<text x="10" y="326" class="tm">（負荷率＝入っている数÷場所の数）</text>
+</svg>

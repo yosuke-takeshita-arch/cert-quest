@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 316" role="img" aria-labelledby="fig-a1-algo-dfs-bfs-t fig-a1-algo-dfs-bfs-d">
+<title id="fig-a1-algo-dfs-bfs-t">深さ優先探索と幅優先探索の調べる順</title>
+<desc id="fig-a1-algo-dfs-bfs-d">同じ木を2通りの順で調べる。木は、根 A の子が B と C、B の子が D と E、C の子が F。深さ優先探索は奥へ進めるだけ進んでから戻るので、A、B、D、E、C、F の順（丸の外に添えた番号 1〜6）。スタックまたは再帰を使う。幅優先探索は根に近い段から1段ずつ調べるので、A、B、C、D、E、F の順。キューを使う。</desc>
+<text x="80" y="18" text-anchor="middle" class="tb">深さ優先（DFS）</text>
+<text x="240" y="18" text-anchor="middle" class="tb">幅優先（BFS）</text>
+<line x1="160" y1="30" x2="160" y2="250" class="sb w1"/>
+<line x1="80" y1="50" x2="44" y2="110" class="l w1"/>
+<line x1="80" y1="50" x2="116" y2="110" class="l w1"/>
+<line x1="44" y1="110" x2="22" y2="170" class="l w1"/>
+<line x1="44" y1="110" x2="66" y2="170" class="l w1"/>
+<line x1="116" y1="110" x2="116" y2="170" class="l w1"/>
+<circle cx="80" cy="50" r="16" class="fs l w1"/>
+<circle cx="44" cy="110" r="16" class="fs l w1"/>
+<circle cx="116" cy="110" r="16" class="fs l w1"/>
+<circle cx="22" cy="170" r="16" class="fs l w1"/>
+<circle cx="66" cy="170" r="16" class="fs l w1"/>
+<circle cx="116" cy="170" r="16" class="fs l w1"/>
+<text x="80" y="55" text-anchor="middle" class="tb">A</text>
+<text x="44" y="115" text-anchor="middle" class="tb">B</text>
+<text x="116" y="115" text-anchor="middle" class="tb">C</text>
+<text x="22" y="175" text-anchor="middle" class="tb">D</text>
+<text x="66" y="175" text-anchor="middle" class="tb">E</text>
+<text x="116" y="175" text-anchor="middle" class="tb">F</text>
+<text x="100" y="44" class="ta tb">1</text>
+<text x="20" y="98" class="ta tb">2</text>
+<text x="10" y="200" class="ta tb">3</text>
+<text x="74" y="200" class="ta tb">4</text>
+<text x="136" y="104" class="ta tb">5</text>
+<text x="124" y="200" class="ta tb">6</text>
+<line x1="240" y1="50" x2="204" y2="110" class="l w1"/>
+<line x1="240" y1="50" x2="276" y2="110" class="l w1"/>
+<line x1="204" y1="110" x2="182" y2="170" class="l w1"/>
+<line x1="204" y1="110" x2="226" y2="170" class="l w1"/>
+<line x1="276" y1="110" x2="276" y2="170" class="l w1"/>
+<circle cx="240" cy="50" r="16" class="fs l w1"/>
+<circle cx="204" cy="110" r="16" class="fs l w1"/>
+<circle cx="276" cy="110" r="16" class="fs l w1"/>
+<circle cx="182" cy="170" r="16" class="fs l w1"/>
+<circle cx="226" cy="170" r="16" class="fs l w1"/>
+<circle cx="276" cy="170" r="16" class="fs l w1"/>
+<text x="240" y="55" text-anchor="middle" class="tb">A</text>
+<text x="204" y="115" text-anchor="middle" class="tb">B</text>
+<text x="276" y="115" text-anchor="middle" class="tb">C</text>
+<text x="182" y="175" text-anchor="middle" class="tb">D</text>
+<text x="226" y="175" text-anchor="middle" class="tb">E</text>
+<text x="276" y="175" text-anchor="middle" class="tb">F</text>
+<text x="260" y="44" class="ta tb">1</text>
+<text x="180" y="98" class="ta tb">2</text>
+<text x="296" y="104" class="ta tb">3</text>
+<text x="170" y="200" class="ta tb">4</text>
+<text x="234" y="200" class="ta tb">5</text>
+<text x="284" y="200" class="ta tb">6</text>
+<text x="80" y="226" text-anchor="middle">A B D E C F</text>
+<text x="80" y="244" text-anchor="middle" class="tm">奥まで進んで戻る</text>
+<text x="240" y="226" text-anchor="middle">A B C D E F</text>
+<text x="240" y="244" text-anchor="middle" class="tm">近い段から1段ずつ</text>
+<line x1="6" y1="258" x2="314" y2="258" class="sb w1"/>
+<text x="10" y="276" class="tm">丸の外の数字＝調べる順番</text>
+<text x="10" y="294" class="tm">深さ優先はスタック（再帰）を使う</text>
+<text x="10" y="312" class="tm">幅優先はキューを使う</text>
+</svg>

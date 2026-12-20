@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 500" role="img" aria-labelledby="fig-a1-slc-r04h-q16-t fig-a1-slc-r04h-q16-d">
+<title id="fig-a1-slc-r04h-q16-t">問題の流れ図</title>
+<desc id="fig-a1-slc-r04h-q16-d">上から下へ進む流れ図。開始のあと、処理「1→C」。次に判定「A＞0 かつ B＝0」。Yes なら下へ進んで処理「A×C→C」、No なら右へ進んで処理「2→C」。2つの道は合流し、次の判定「A＞0 かつ C＝1」へ進む。Yes ならそのまま下へ、No なら右へ進んで処理「C²→C」（C の2乗を C に入れる）。2つの道は合流して終了。</desc>
+<rect x="60" y="10" width="120" height="30" rx="15" class="fs l w1"/>
+<text x="120" y="30" text-anchor="middle">開始</text>
+<line x1="120" y1="40" x2="120" y2="56" class="l w1"/>
+<rect x="60" y="56" width="120" height="30" class="fs l w1"/>
+<text x="120" y="76" text-anchor="middle">1→C</text>
+<line x1="120" y1="86" x2="120" y2="106" class="l w1"/>
+<polygon points="120,106 194,146 120,186 46,146" class="fs l w1"/>
+<text x="120" y="134" text-anchor="middle">A＞0</text>
+<text x="120" y="151" text-anchor="middle">かつ</text>
+<text x="120" y="168" text-anchor="middle">B＝0</text>
+<text x="128" y="204">Yes</text>
+<text x="204" y="138">No</text>
+<line x1="120" y1="186" x2="120" y2="214" class="l w1"/>
+<rect x="60" y="214" width="120" height="30" class="fs l w1"/>
+<text x="120" y="234" text-anchor="middle">A×C→C</text>
+<line x1="194" y1="146" x2="260" y2="146" class="l w1"/>
+<line x1="260" y1="146" x2="260" y2="214" class="l w1"/>
+<rect x="210" y="214" width="100" height="30" class="fs l w1"/>
+<text x="260" y="234" text-anchor="middle">2→C</text>
+<line x1="120" y1="244" x2="120" y2="286" class="l w1"/>
+<line x1="260" y1="244" x2="260" y2="268" class="l w1"/>
+<line x1="260" y1="268" x2="126" y2="268" class="l w1"/>
+<polygon points="121,268 131,263 131,273" class="ft"/>
+<polygon points="120,286 194,326 120,366 46,326" class="fs l w1"/>
+<text x="120" y="314" text-anchor="middle">A＞0</text>
+<text x="120" y="331" text-anchor="middle">かつ</text>
+<text x="120" y="348" text-anchor="middle">C＝1</text>
+<text x="128" y="384">Yes</text>
+<text x="204" y="318">No</text>
+<line x1="194" y1="326" x2="260" y2="326" class="l w1"/>
+<line x1="260" y1="326" x2="260" y2="380" class="l w1"/>
+<rect x="210" y="380" width="100" height="30" class="fs l w1"/>
+<text x="260" y="400" text-anchor="middle">C²→C</text>
+<line x1="120" y1="366" x2="120" y2="456" class="l w1"/>
+<line x1="260" y1="410" x2="260" y2="436" class="l w1"/>
+<line x1="260" y1="436" x2="126" y2="436" class="l w1"/>
+<polygon points="121,436 131,431 131,441" class="ft"/>
+<rect x="60" y="456" width="120" height="30" rx="15" class="fs l w1"/>
+<text x="120" y="476" text-anchor="middle">終了</text>
+</svg>

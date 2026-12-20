@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 440" role="img" aria-labelledby="fig-a1-dm-da-dba-t fig-a1-dm-da-dba-d">
+<title id="fig-a1-dm-da-dba-t">データ管理者（DA）とデータベース管理者（DBA）の受け持ちの違い</title>
+<desc id="fig-a1-dm-da-dba-d">上の区画はデータ管理者（DA、Data Administrator）で、データの意味と形（論理）を受け持つ。例は、顧客番号は全システムで10桁の数字と決める（データ項目の標準化）、顧客と注文の表の項目を設計する（論理データベース設計）、会社全体のデータ資源を管理する。下の区画はデータベース管理者（DBA、DataBase Administrator）で、データベースという入れ物（物理と運用）を受け持つ。例は、データ量の伸びを見てディスクを増やす（容量の計画）、遅い SQL を見つけて索引を足す（性能の調整）、障害のときにバックアップから戻して整合性を確かめる（復旧）。</desc>
+<text x="160" y="22" class="tb" text-anchor="middle">DA と DBA の受け持ち</text>
+<rect x="8" y="34" width="304" height="182" class="fas sa" stroke-width="1.5"/>
+<text x="18" y="56" class="tb">DA（データ管理者）</text>
+<text x="18" y="76" class="tm">Data Administrator</text>
+<text x="18" y="98" class="tb">データの意味と形（論理）</text>
+<text x="18" y="124">・顧客番号は全システムで10桁の</text>
+<text x="18" y="144">　数字と決める（項目の標準化）</text>
+<text x="18" y="168">・顧客と注文の表の項目を設計する</text>
+<text x="18" y="188">　（論理データベース設計）</text>
+<text x="18" y="208" class="tm">会社全体のデータ資源を管理</text>
+<rect x="8" y="226" width="304" height="206" class="fs sb" stroke-width="1.5"/>
+<text x="18" y="248" class="tb">DBA（データベース管理者）</text>
+<text x="18" y="268" class="tm">DataBase Administrator</text>
+<text x="18" y="290" class="tb">入れ物を動かし守る（物理・運用）</text>
+<text x="18" y="316">・データ量の伸びを見てディスクを</text>
+<text x="18" y="336">　増やす（容量の計画）</text>
+<text x="18" y="360">・遅い SQL を見つけて索引を足す</text>
+<text x="18" y="380">　（性能の調整）</text>
+<text x="18" y="404">・障害のとき、バックアップから戻し</text>
+<text x="18" y="424">　整合性を確かめる（復旧）</text>
+</svg>

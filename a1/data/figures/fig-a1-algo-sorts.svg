@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 262" role="img" aria-labelledby="fig-a1-algo-sorts-t fig-a1-algo-sorts-d">
+<title id="fig-a1-algo-sorts-t">並べ替えの方法と手間の増え方</title>
+<desc id="fig-a1-algo-sorts-d">表は、並べ替えの方法ごとに、やり方のひとことと、データの数 n に対する手間の増え方を並べたもの。バブルソート：隣どうしを比べて入れ替える、O(n²)。選択ソート：残りの最小を選んで置く、O(n²)。挿入ソート：整列済みの部分に差し込む、O(n²)。クイックソート：基準の値で大小2つに分ける、ふつう O(n log n)・最悪 O(n²)。マージソート：半分に分けて並べ、併合する、O(n log n)。ヒープソート：ヒープの根から最大を取り出す、O(n log n)。下の行の注記：n が 1,000 なら、n² は 1,000,000、n log₂ n は約 10,000。</desc>
+<rect x="4" y="4" width="312" height="26" class="fas sb w1"/>
+<text x="12" y="22" class="tb">方法</text>
+<text x="102" y="22" class="tb">やり方</text>
+<text x="238" y="22" class="tb">手間</text>
+<rect x="4" y="30" width="312" height="28" class="fs sb w1"/>
+<text x="12" y="49">バブル</text>
+<text x="102" y="49">隣どうしを入れ替え</text>
+<text x="238" y="49">O(n²)</text>
+<rect x="4" y="58" width="312" height="28" class="fs sb w1"/>
+<text x="12" y="77">選択</text>
+<text x="102" y="77">残りの最小を選ぶ</text>
+<text x="238" y="77">O(n²)</text>
+<rect x="4" y="86" width="312" height="28" class="fs sb w1"/>
+<text x="12" y="105">挿入</text>
+<text x="102" y="105">整列済みに差し込む</text>
+<text x="238" y="105">O(n²)</text>
+<rect x="4" y="114" width="312" height="40" class="fs sb w1"/>
+<text x="12" y="139">クイック</text>
+<text x="102" y="139">基準で2つに分ける</text>
+<text x="238" y="131">ふつう</text>
+<text x="238" y="147">O(n log n)</text>
+<rect x="4" y="154" width="312" height="28" class="fs sb w1"/>
+<text x="12" y="173">マージ</text>
+<text x="102" y="173">半分ずつ並べて併合</text>
+<text x="238" y="173">O(n log n)</text>
+<rect x="4" y="182" width="312" height="28" class="fs sb w1"/>
+<text x="12" y="201">ヒープ</text>
+<text x="102" y="201">最大を根から取る</text>
+<text x="238" y="201">O(n log n)</text>
+<text x="10" y="230" class="tm">クイックは基準の選び方しだいで最悪 O(n²)</text>
+<text x="10" y="250" class="tm">n＝1,000 なら n²＝100万、n log₂ n≒1万</text>
+</svg>

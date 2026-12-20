@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 474" role="img" aria-labelledby="fig-a1-eth-global-local-t fig-a1-eth-global-local-d">
+<title id="fig-a1-eth-global-local-t">大局説明と局所説明：全体の傾向か、1件の理由か</title>
+<desc id="fig-a1-eth-global-local-d">ローンの審査をする1つの AI に、2つの聞き方をする。上の枠は大局説明で、申込み1万件を通して、どの項目がよく効いているかを見る。借入額と年収の比がいちばん長い棒、次が延滞の記録、いちばん短いのが勤続年数。偏りが無いかを監督する人が知りたいこと。下の枠は局所説明で、田中さんの1件だけを見る。否決のほうへ一番大きく働いたのは勤続1年で、次が借入額と年収の比、延滞の記録は無いので効いていない。本人に理由を説明するときに使う。全体でいちばん効く項目と、この1件でいちばん効いた項目は違う。LIME と SHAP は局所説明の手法。</desc>
+<text x="160" y="20" class="tb" text-anchor="middle">同じ審査の AI に、2つの聞き方</text>
+<text x="160" y="40" class="tm" text-anchor="middle">棒の長さ＝判断への効き方の大きさ（例）</text>
+<rect x="6" y="52" width="308" height="168" class="fs l sa"/>
+<text x="16" y="75" class="tb">大局説明＝モデル全体の傾向</text>
+<text x="16" y="96">問い「1万件を通して何が効く？」</text>
+<text x="16" y="124">借入額÷年収</text>
+<rect x="122" y="111" width="170" height="18" class="fas l sa w1"/>
+<text x="16" y="150">延滞の記録</text>
+<rect x="122" y="137" width="110" height="18" class="fas l sa w1"/>
+<text x="16" y="176">勤続年数</text>
+<rect x="122" y="163" width="50" height="18" class="fas l sa w1"/>
+<text x="16" y="208" class="tm">使い道：全体の偏りを見つける</text>
+<rect x="6" y="236" width="308" height="168" class="fs l swn"/>
+<text x="16" y="259" class="tb">局所説明＝ある1件の理由</text>
+<text x="16" y="280">問い「田中さんはなぜ否決？」</text>
+<text x="16" y="308">勤続1年</text>
+<rect x="122" y="295" width="170" height="18" class="fwn l swn w1"/>
+<text x="16" y="334">借入額÷年収</text>
+<rect x="122" y="321" width="80" height="18" class="fwn l swn w1"/>
+<text x="16" y="360">延滞なし</text>
+<text x="122" y="360" class="tm">効いていない</text>
+<text x="16" y="392" class="tm">使い道：本人に理由を説明する</text>
+<text x="160" y="428" class="tb" text-anchor="middle">いちばん効く項目は、全体と1件で違う</text>
+<text x="160" y="456" text-anchor="middle">LIME・SHAP は局所説明の手法</text>
+</svg>

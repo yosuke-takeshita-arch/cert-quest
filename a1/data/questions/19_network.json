@@ -1,0 +1,2522 @@
+[
+  {
+    "id": "A1-19-001",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク方式"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "IPv4ネットワークで使用されるIPアドレスaとサブネットマスクmからホストアドレスを求める式はどれか。ここで，“～”はビット反転の演算子，“|”はビットごとの論理和の演算子，“&”はビットごとの論理積の演算子を表し，ビット反転の演算子の優先順位は論理和，論理積の演算子よりも高いものとする。",
+    "choices": [
+      "～a & m",
+      "～a | m",
+      "a & ～m",
+      "a | ～m"
+    ],
+    "answer": 2,
+    "stemPlain": "IP アドレスのうち、網の番号を除いた『その網の中の何番の機器か』の部分（ホストアドレス）を、アドレスとサブネットマスクのビットの演算でどう取り出すかを選ぶ問題。",
+    "explanation": "サブネットマスク m は、ネットワーク部のビットが1、ホスト部のビットが0の値。～m（ビット反転）にすると、ホスト部だけが1になる。これと IP アドレス a の論理積を取ると、ホスト部のビットだけがそのまま残り、ネットワーク部は0に消える。だから正解は『a & ～m』。例：a＝192.168.10.37、m＝255.255.255.0（/24）なら、～m＝0.0.0.255 で、a & ～m＝0.0.0.37。この機器は、その網の中の37番と分かる。",
+    "whyWrong": [
+      "『～a & m』は、アドレスを反転してからマスクと論理積を取る式。反転したネットワーク部が出てくるだけで、ホスト部は0に消える。例の数なら 63.87.245.0 になり、37 は出てこない。",
+      "『～a | m』は、反転したアドレスとマスクの論理和。ネットワーク部は全部1、ホスト部は反転した値になる。例の数なら 255.255.255.218 で、ホストアドレスではない。",
+      null,
+      "『a | ～m』は、アドレスとホスト部だけ1の値の論理和。ホスト部が全部1になるので、その網のブロードキャストアドレスを求める式になる。例の数なら 192.168.10.255。"
+    ],
+    "memoryTip": "ネットワーク部が欲しいなら a & m、ホスト部が欲しいなら a & ～m、ブロードキャストなら a | ～m。",
+    "concepts": [
+      "C-A1-19-001",
+      "C-A1-19-026"
+    ],
+    "pastExam": {
+      "year": "令和3年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 10,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和3年度 春期 高度試験 午前Ⅰ 問題冊子（問10）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "RFC 4632 Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan",
+        "url": "https://www.rfc-editor.org/rfc/rfc4632.txt"
+      },
+      {
+        "title": "RFC 1122 Requirements for Internet Hosts -- Communication Layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-002",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク方式"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "サブネットマスクが255.255.252.0のとき，IPアドレス172.30.123.45のホストが属するサブネットワークのアドレスはどれか。",
+    "choices": [
+      "172.30.3.0",
+      "172.30.120.0",
+      "172.30.123.0",
+      "172.30.252.0"
+    ],
+    "answer": 1,
+    "stemPlain": "サブネットマスク 255.255.252.0 で区切ったとき、IP アドレス 172.30.123.45 の機器がいる網（サブネット）の先頭の番号を計算する問題。",
+    "explanation": "サブネットのアドレス（ネットワークアドレス）は、IP アドレスとサブネットマスクの論理積で求める。マスクが 255 の部分はアドレスがそのまま残り、0 の部分は 0 になるので、考えるのは3つ目の数だけ。3つ目：マスクの 252 は2進数で 11111100、アドレスの 123 は 01111011。論理積は 01111000 で、10進数の 120。いちばん右の数は、マスクが 0 なので 0。よって 172.30.120.0。意味：/22 の網は、3つ目の数を4つずつ（120・121・122・123）まとめたかたまりで、123 はその中の 120 から始まるかたまりに入る。",
+    "whyWrong": [
+      "172.30.3.0 は、3つ目の数を 123 と 3（252 を反転した 00000011）の論理積で求めた値。マスクを反転するとホスト部が取り出されるので、網の番号ではない。",
+      null,
+      "172.30.123.0 は、マスクを 255.255.255.0（/24）と見て、4つ目の数だけを0にした値。252 のマスクでは3つ目の数の下2ビットもホスト部なので、123 のままにはならない。",
+      "172.30.252.0 は、3つ目の数にマスクの値 252 をそのまま書いたもの。アドレスとの論理積を取っていない。"
+    ],
+    "memoryTip": "ネットワークアドレス＝アドレス AND マスク。252 なら3つ目の数を4の倍数に切り下げる（123→120）。",
+    "concepts": [
+      "C-A1-19-001"
+    ],
+    "pastExam": {
+      "year": "令和5年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 10,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和5年度 秋期 高度試験 午前Ⅰ 問題冊子（問10）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "RFC 4632 Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan",
+        "url": "https://www.rfc-editor.org/rfc/rfc4632.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-003",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク方式"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "DNSに関する記述のうち，適切なものはどれか。",
+    "choices": [
+      "DNSサーバのホスト名を登録するレコードをMXレコードという。",
+      "DNSサーバに問い合わせを行うソフトウェアをレゾリューションという。",
+      "IPアドレスに対応するホスト名を調べることを逆引きという。",
+      "ホスト名に対し別名を登録するレコードをNSレコードという。"
+    ],
+    "answer": 2,
+    "stemPlain": "名前と IP アドレスを結びつける仕組み DNS について、用語の使い方が正しい文を選ぶ問題。",
+    "explanation": "DNS では、名前から IP アドレスを調べることを正引き、IP アドレスから名前を調べることを逆引きと呼ぶ。逆引きは、アドレスを IN-ADDR.ARPA という特別な名前に置き換え、PTR レコードを引いて行う（RFC 1034・1035）。だから正解は『IPアドレスに対応するホスト名を調べることを逆引きという。』。",
+    "whyWrong": [
+      "MX レコードは、そのドメインあてのメールを受け取るサーバ（mail exchange）を示すレコード。DNS サーバ（そのゾーンを受け持つ権威 DNS サーバ）を示すのは NS レコード。",
+      "DNS サーバに問い合わせるソフトウェアは、リゾルバ（resolver）と呼ぶ。レゾリューション（resolution）は、名前を調べて解決する『こと』で、ソフトウェアの名前ではない。",
+      null,
+      "ホスト名に対する別名（とその正式な名前）を登録するのは CNAME レコード（canonical name）。NS レコードは、そのゾーンを受け持つ権威 DNS サーバを示す。"
+    ],
+    "memoryTip": "NS＝担当の DNS サーバ、MX＝メールの受け取り先、CNAME＝別名、PTR＝逆引き。",
+    "concepts": [
+      "C-A1-19-006",
+      "C-A1-19-005"
+    ],
+    "pastExam": {
+      "year": "令和6年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 11,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和6年度 秋期 高度試験 午前Ⅰ 問題冊子（問11）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "RFC 1034 Domain Names - Concepts and Facilities",
+        "url": "https://www.rfc-editor.org/rfc/rfc1034.txt"
+      },
+      {
+        "title": "RFC 1035 Domain Names - Implementation and Specification",
+        "url": "https://www.rfc-editor.org/rfc/rfc1035.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-004",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "データ通信と制御"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "1個のTCPパケットをイーサネットに送出したとき，イーサネットフレームに含まれる宛先情報の，送出順序はどれか。",
+    "choices": [
+      "宛先IPアドレス，宛先MACアドレス，宛先ポート番号",
+      "宛先IPアドレス，宛先ポート番号，宛先MACアドレス",
+      "宛先MACアドレス，宛先IPアドレス，宛先ポート番号",
+      "宛先MACアドレス，宛先ポート番号，宛先IPアドレス"
+    ],
+    "answer": 2,
+    "stemPlain": "Web などの TCP のデータを LAN に送るとき、線に出るフレームの中で、宛先の MAC アドレス・IP アドレス・ポート番号がどの順に並んでいるかを選ぶ問題。",
+    "explanation": "送る側は、上の層から順にヘッダーを『前に』付け足す（カプセル化）。①アプリのデータに、第4層の TCP ヘッダー（宛先ポート番号が入る）が付く ②その前に、第3層の IP ヘッダー（宛先 IP アドレス）が付く ③さらにその前に、第2層のイーサネットのヘッダー（宛先 MAC アドレス）が付く。線には先頭から送り出すので、宛先 MAC アドレス → 宛先 IP アドレス → 宛先ポート番号 の順になる。受け取る側は、外側のイーサネットのヘッダーから順に外して読む。",
+    "whyWrong": [
+      "宛先 IP アドレスを先頭にした並び。IP ヘッダーは、イーサネットのフレームの中身として、イーサネットのヘッダー（宛先 MAC）の後ろに入るので、先頭には来ない。",
+      "宛先 MAC アドレスがいちばん後ろに来る並び。MAC アドレスはフレームの先頭のイーサネットのヘッダーに入るので、最後ではない。",
+      null,
+      "ポート番号が IP アドレスより前に来る並び。ポート番号は TCP ヘッダーに入り、TCP ヘッダーは IP ヘッダーの中身（後ろ）なので、IP アドレスより後になる。"
+    ],
+    "memoryTip": "外から順に 2層（MAC）→ 3層（IP）→ 4層（ポート）。層の番号が小さいほど外側で、先に出る。",
+    "concepts": [
+      "C-A1-19-008",
+      "C-A1-19-025",
+      "C-A1-19-035"
+    ],
+    "figures": [
+      "fig-a1-net-encapsulation"
+    ],
+    "pastExam": {
+      "year": "令和5年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 10,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和5年度 春期 高度試験 午前Ⅰ 問題冊子（問10）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "ITU-T X.200（07/94）Open Systems Interconnection - Basic Reference Model: The basic model",
+        "url": "https://www.itu.int/rec/T-REC-X.200-199407-I/en"
+      },
+      {
+        "title": "RFC 791 Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc791.txt"
+      },
+      {
+        "title": "RFC 9293 Transmission Control Protocol (TCP)",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.txt"
+      },
+      {
+        "title": "RFC 7042 IANA Considerations and IETF Protocol and Documentation Usage for IEEE 802 Parameters",
+        "url": "https://www.rfc-editor.org/rfc/rfc7042.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-005",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "データ通信と制御"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "CSMA/CD方式のLANに接続されたノードの送信動作として，適切なものはどれか。",
+    "choices": [
+      "各ノードに論理的な順位付けを行い，送信権を順次受け渡し，これを受け取ったノードだけが送信を行う。",
+      "各ノードは伝送媒体が使用中かどうかを調べ，使用中でなければ送信を行う。衝突を検出したらランダムな時間の経過後に再度送信を行う。",
+      "各ノードを環状に接続して，送信権を制御するための特殊なフレームを巡回させ，これを受け取ったノードだけが送信を行う。",
+      "タイムスロットを割り当てられたノードだけが送信を行う。"
+    ],
+    "answer": 1,
+    "stemPlain": "有線 LAN の昔の送り方 CSMA/CD（線が空いていれば送り、ぶつかったら送り直す方式）で、各機器がどう送るかを選ぶ問題。",
+    "explanation": "CSMA/CD（Carrier Sense Multiple Access with Collision Detection）は、①送る前に線が使われていないかを確かめ（キャリアセンス）、空いていれば送る ②ほかの機器と同時に送って信号がぶつかったら（衝突）、それに気づいて止める（衝突検出） ③機器ごとにばらばらの時間（ランダムな時間）待ってから送り直す、という方式。決まった順番を持たず、線を取り合う（コンテンション方式）。正解の文は、この①〜③そのもの。待つ時間をばらばらにするのは、同じ時間だけ待つと、また同時に送ってぶつかるため。",
+    "whyWrong": [
+      "機器に論理的な順番を付け、送る権利を順に受け渡す方式は、トークンパッシング方式（トークンバスなど）。送る権利を持つ機器だけが送るので、線を取り合うことも衝突もない。",
+      null,
+      "機器を輪につなぎ、送る権利を表す特別なフレーム（トークン）を回すのは、トークンリング方式。CSMA/CD のように空いていれば誰でも送る方式ではない。",
+      "時間を区切ったタイムスロットを機器ごとに割り当て、自分の時間だけ送るのは TDMA（時分割多元接続）。送る時刻があらかじめ決まっているので、衝突を検出して送り直す手順は要らない。"
+    ],
+    "memoryTip": "CSMA/CD＝聞いてから送る → ぶつかったら止める → ばらばらに待って再送。順番を回すのはトークン、時間を割り当てるのは TDMA。",
+    "concepts": [
+      "C-A1-19-011",
+      "C-A1-19-040"
+    ],
+    "pastExam": {
+      "year": "令和6年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 10,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和6年度 春期 高度試験 午前Ⅰ 問題冊子（問10）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "RFC 1983 Internet Users' Glossary",
+        "url": "https://www.rfc-editor.org/rfc/rfc1983.txt"
+      },
+      {
+        "title": "RFC 4949 Internet Security Glossary, Version 2",
+        "url": "https://www.rfc-editor.org/rfc/rfc4949.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-006",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "データ通信と制御"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "図のように16ビットのデータを4×4の正方形状に並べ，行と列にパリティビットを付加することによって何ビットまでの誤りを訂正できるか。ここで，図の網掛け部分はパリティビットを表す。",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 0,
+    "stemPlain": "16個の0と1を4行4列に並べ、行ごと・列ごとに誤りを見つけるためのビット（パリティ）を付けた。この方法で、何ビットまでの誤りなら場所を突き止めて直せるかを選ぶ問題。",
+    "explanation": "図のパリティは、行ごと・列ごとに、パリティを含めた1の数が偶数になるように付いている（1行目は 1 0 0 0 で1が1個なので、パリティは 1）。1ビットだけ0と1が入れ替わると、そのビットの行も列も1の数が奇数になり、行の検査と列の検査が1つずつ合わなくなる。合わない行と列が交わる1マスが誤りと決まるので、そのビットを反転すれば直せる。2ビットが同じ行で入れ替わると、その行の1の数は偶数に戻って行の検査は合ってしまい、合わない列が2つ出るだけで、どの行かが決まらない。誤りがあることは分かるが、直せない。よって訂正できるのは1ビットまで。この性質は偶数・奇数の数え方から導いた帰結。",
+    "whyWrong": [
+      null,
+      "2ビットの誤りは、同じ行や同じ列に2つ入ると、その行（列）の1の数が偶数に戻って検査をすり抜ける。合わない列（行）が2つ出ても交わる1マスが決まらないので、場所が分からず直せない。",
+      "3ビットの誤りは、検査が合わない行と列の組合せが複数のマスに当てはまり、どの3マスが誤りかを1通りに決められない。2ビットでも直せないので、3ビットも直せない。",
+      "4ビットの誤りは、2行2列の四隅が誤ると、どの行・列の1の数も偶数のままになり、誤りがあることにさえ気づけない。"
+    ],
+    "memoryTip": "行と列のパリティ＝1ビットなら交点で場所が分かって直せる。2ビットは気づけても直せない。",
+    "concepts": [
+      "C-A1-19-012"
+    ],
+    "stemFigures": [
+      "fig-a1-net-r05a-q02"
+    ],
+    "figures": [
+      "fig-a1-net-2d-parity"
+    ],
+    "pastExam": [
+      {
+        "year": "令和5年度",
+        "period": "秋期",
+        "exam": "情報処理安全確保支援士試験",
+        "part": "午前Ⅰ",
+        "no": 2,
+        "modified": false
+      },
+      {
+        "year": "令和3年度",
+        "period": "秋期",
+        "exam": "情報処理安全確保支援士試験",
+        "part": "午前Ⅰ",
+        "no": 2,
+        "modified": false
+      }
+    ],
+    "sources": [
+      {
+        "title": "IPA 令和5年度 秋期 高度試験 午前Ⅰ 問題冊子（問2）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和3年度 秋期 高度試験 午前Ⅰ 問題冊子（問2）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "NIST CSRC Glossary: error detection code",
+        "url": "https://csrc.nist.gov/glossary/term/error_detection_code"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-007",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "データ通信と制御"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "ビット誤り率が0.0001%の回線を使って，1,500バイトのパケットを10,000個送信するとき，誤りが含まれるパケットの個数の期待値はおよそ幾らか。",
+    "choices": [
+      "10",
+      "15",
+      "80",
+      "120"
+    ],
+    "answer": 3,
+    "stemPlain": "100万ビットに1ビットの割合で0と1が入れ替わる回線で、1,500 バイトのパケットを1万個送るとき、誤りの入るパケットがおよそ何個になるかを計算する問題。",
+    "explanation": "手順：①単位をビットにそろえる。1,500 バイト＝1,500×8＝12,000 ビット。②ビット誤り率 0.0001％ は、0.0001÷100＝0.000001（100万ビットに1ビット）。③1個のパケットに入る誤りビットの見込みは 12,000×0.000001＝0.012 個。誤りが少ないので、2ビット以上重なる分は無視でき、これがほぼ『1個のパケットに誤りが入る確率』になる。④1万個送るので 0.012×10,000＝120 個。",
+    "whyWrong": [
+      "10 個は、どの手順の値にも合わない。例えば 1,500 バイトのパケット1個あたりの見込みを 0.001 と置くと 10 になるが、12,000 ビット×100万分の1 は 0.012 で、0.001 にはならない。",
+      "15 個は、1,500 を『ビット』のまま使って 1,500×0.000001×10,000 と計算した値。1 バイト＝8 ビットに直していない。",
+      "80 個は、1個あたりの見込みを 0.008 と置いた値。これは 8,000 ビット（1,000 バイト）のパケットのときの値で、1,500 バイトでは 0.012 になる。",
+      null
+    ],
+    "memoryTip": "誤りのパケット数 ≒ ビット数 × ビット誤り率 × 個数。バイトは ×8 でビットに直す。",
+    "concepts": [
+      "C-A1-19-014"
+    ],
+    "pastExam": {
+      "year": "令和6年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 11,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和6年度 春期 高度試験 午前Ⅰ 問題冊子（問11）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-008",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "データ通信と制御"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "100Mビット／秒のLANと1Gビット／秒のLANがある。ヘッダーを含めて1,250バイトのパケットをN個送信するときに，100Mビット／秒のLANの送信時間が1Gビット／秒のLANより9ミリ秒多く掛かった。Nは幾らか。ここで，いずれのLANにおいても，パケットの送信間隔（パケットの送信が完了してから次のパケットを送信開始するまでの時間）は1ミリ秒であり，パケット送信間隔も送信時間に含める。",
+    "choices": [
+      "10",
+      "80",
+      "100",
+      "800"
+    ],
+    "answer": 2,
+    "stemPlain": "速さの違う2つの LAN で同じ数のパケットを送ったら、遅いほうが 9 ミリ秒長くかかった。送ったパケットの数を求める問題。パケットの間の待ち時間は、どちらも同じ 1 ミリ秒。",
+    "explanation": "手順：①1個のパケットは 1,250 バイト＝1,250×8＝10,000 ビット。②100M ビット毎秒（10⁸ ビット毎秒）では 10,000÷10⁸＝0.0001 秒＝0.1 ミリ秒。1G ビット毎秒（10⁹ ビット毎秒）では 0.01 ミリ秒。③1個あたりの差は 0.1−0.01＝0.09 ミリ秒。パケットの間の 1 ミリ秒の待ち時間は、どちらの LAN でも同じ回数だけ入るので、差には効かない。④差の合計が 9 ミリ秒なので、N＝9÷0.09＝100 個。",
+    "whyWrong": [
+      "N＝10 なら、差は 10×0.09＝0.9 ミリ秒で、9 ミリ秒にならない。1個あたりの差を 0.9 ミリ秒と、10倍に見積もると出る値。",
+      "N＝80 なら、差は 80×0.09＝7.2 ミリ秒で、9 ミリ秒に届かない。",
+      null,
+      "N＝800 は、1,250 を『バイト』のまま、8 を掛けずに計算した値（1個あたりの差が 0.01125 ミリ秒になる）。速さはビット毎秒なので、バイトをビットに直してから割る。"
+    ],
+    "memoryTip": "時間＝ビット数÷速さ。両方に同じだけ入る待ち時間は、差を取ると消える。",
+    "concepts": [
+      "C-A1-19-014"
+    ],
+    "pastExam": {
+      "year": "令和7年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 10,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和7年度 秋期 高度試験 午前Ⅰ 問題冊子（問10）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-009",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "データ通信と制御"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "家庭内で，PCを無線LANルータを介してインターネットに接続するとき，期待できるセキュリティ上の効果の記述のうち，適切なものはどれか。",
+    "choices": [
+      "IPマスカレード機能による，インターネットからの侵入に対する防止効果",
+      "PPPoE機能による，経路上の盗聴に対する防止効果",
+      "WPA機能による，不正なWebサイトへの接続に対する防止効果",
+      "WPS機能による，インターネットからのマルウェア感染に対する防止効果"
+    ],
+    "answer": 0,
+    "stemPlain": "家の PC を無線 LAN ルータ経由でインターネットにつなぐとき、ルータのどの機能がどんな守りの効果を持つかの組合せで、正しいものを選ぶ問題。",
+    "explanation": "IP マスカレード（NAPT）は、家の中の複数の機器のプライベートアドレスとポート番号を、ルータの1つのグローバルアドレスとポート番号に書き換えて外へ出す機能。ルータは、内側から始めた通信の対応だけを変換表に持つので、インターネット側から家の中の PC を指定して通信を始めることはできない（NEC の Aterm の説明書もそう書いている）。だから、外から PC へ直接入り込もうとする通信を防ぐ効果が期待できる。ただしこれは副次的な効果で、通信の中身を暗号化したり、マルウェアを見つけたりする機能ではない。",
+    "whyWrong": [
+      null,
+      "PPPoE は、PPP の手順をイーサネットで運び、プロバイダに ID とパスワードで接続する方式（RFC 2516）。接続の手順であって、経路上を流れるデータを暗号化して盗聴を防ぐ機能ではない。",
+      "WPA は、PC と無線 LAN のアクセスポイントの間の電波を暗号化し、接続できる人を絞る仕組み。どの Web サイトへ接続するかは見ないので、不正なサイトへの接続は防げない。",
+      "WPS（Wi-Fi Protected Setup）は、Wi-Fi Alliance が作った、アクセスポイントと機器がボタンを押すなどの簡単な手順で無線 LAN の設定を受け渡す仕組み（Microsoft の Windows Connect Now の説明）。設定を楽にするもので、インターネットからのマルウェアの感染を防ぐ機能ではない。"
+    ],
+    "memoryTip": "IP マスカレード（NAPT）＝外から内へ『始める』通信が届かない。WPA＝電波の暗号化、WPS＝設定を簡単に、PPPoE＝プロバイダへの接続の手順。",
+    "concepts": [
+      "C-A1-19-007",
+      "C-A1-19-017"
+    ],
+    "pastExam": {
+      "year": "令和4年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 15,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和4年度 秋期 高度試験 午前Ⅰ 問題冊子（問15）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "NEC Aterm 機能詳細ガイド「アドバンスドNAT（IPマスカレード/NAPT）」",
+        "url": "https://aterm.jp/function/wg1800hp/guide/list/main/m01_m6.html"
+      },
+      {
+        "title": "RFC 3022 Traditional IP Network Address Translator (Traditional NAT)",
+        "url": "https://www.rfc-editor.org/rfc/rfc3022.txt"
+      },
+      {
+        "title": "RFC 2516 A Method for Transmitting PPP Over Ethernet (PPPoE)",
+        "url": "https://www.rfc-editor.org/rfc/rfc2516.txt"
+      },
+      {
+        "title": "Microsoft Learn「About Windows Connect Now」（WPS／WSC の実装）",
+        "url": "https://learn.microsoft.com/en-us/windows/win32/wcn/about-windows-connect-now"
+      },
+      {
+        "title": "Microsoft Learn「DOT11_WPS_CONFIG_METHOD enumeration」（push button など設定の方法）",
+        "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/windot11/ne-windot11-_dot11_wps_config_method"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-010",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "TCP/IPネットワークにおけるARPの説明として，適切なものはどれか。",
+    "choices": [
+      "IPアドレスからMACアドレスを得るプロトコルである。",
+      "IPネットワークにおける誤り制御のためのプロトコルである。",
+      "ゲートウェイ間のホップ数によって経路を制御するプロトコルである。",
+      "端末に対して動的にIPアドレスを割り当てるためのプロトコルである。"
+    ],
+    "answer": 0,
+    "stemPlain": "インターネットの通信の決まりの1つ ARP が何をするものかを選ぶ問題。",
+    "explanation": "ARP（Address Resolution Protocol）は、同じ LAN の中で、相手の IP アドレスから MAC アドレス（LAN の差し込み口ごとの 48 ビットの番号）を調べるプロトコル（RFC 826）。『この IP アドレスを持つ人は MAC アドレスを教えて』という問い合わせを LAN の全員あてに送り、持ち主だけが答える。IP パケットを LAN の中で実際に届けるには、相手の MAC アドレスが要るため。",
+    "whyWrong": [
+      null,
+      "IP の網での誤りや状態を知らせるのは ICMP（Internet Control Message Protocol）。宛先に届かない・TTL が切れた、などを送り手に伝える。アドレスを調べる仕組みではない。",
+      "ゲートウェイ（ルータ）の間のホップ数（通るルータの数）で経路を決めるのは RIP（Routing Information Protocol）。経路を選ぶルーティングのプロトコルで、MAC アドレスは調べない。",
+      "端末に IP アドレスを自動で割り当てるのは DHCP。ARP は、すでに分かっている IP アドレスから MAC アドレスを調べるもので、アドレスを配る仕組みではない。"
+    ],
+    "memoryTip": "ARP＝IP → MAC を調べる。ICMP＝誤りの連絡、RIP＝ホップ数で経路、DHCP＝アドレスを配る。",
+    "concepts": [
+      "C-A1-19-022"
+    ],
+    "pastExam": {
+      "year": "令和3年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 10,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和3年度 秋期 高度試験 午前Ⅰ 問題冊子（問10）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "RFC 826 An Ethernet Address Resolution Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc826.txt"
+      },
+      {
+        "title": "RFC 792 Internet Control Message Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc792.txt"
+      },
+      {
+        "title": "RFC 2453 RIP Version 2",
+        "url": "https://www.rfc-editor.org/rfc/rfc2453.txt"
+      },
+      {
+        "title": "RFC 2131 Dynamic Host Configuration Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc2131.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-011",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "IPv4のLANに接続されているプリンターのMACアドレスを，同一LAN上のPCから調べるときに使用するコマンドはどれか。ここで，PCはこのプリンターを直前に使用しており，プリンターのIPアドレスは分かっているものとする。",
+    "choices": [
+      "arp",
+      "ipconfig又はifconfig",
+      "netstat",
+      "ping"
+    ],
+    "answer": 0,
+    "stemPlain": "同じ LAN にあるプリンターの MAC アドレス（LAN の差し込み口ごとの番号）を、直前にそのプリンターを使った PC で調べたい。使うコマンドを選ぶ問題。",
+    "explanation": "PC は、プリンターへ送るときに ARP で IP アドレスから MAC アドレスを調べ、その結果をしばらく ARP キャッシュ（IP アドレスと MAC アドレスの対応表）に覚えている。arp コマンドは、この ARP キャッシュを表示・変更するコマンド（Microsoft の arp コマンドの説明）。直前にプリンターを使っているので、arp -a で表示すれば、プリンターの IP アドレスの行に MAC アドレスが出る。",
+    "whyWrong": [
+      null,
+      "ipconfig（Windows）や ifconfig（Linux など）は、自分の PC の IP アドレス・サブネットマスク・デフォルトゲートウェイなどの設定を表示するコマンド。表示されるのは自分の MAC アドレスで、相手のプリンターのものは出ない。",
+      "netstat は、自分の PC の TCP の接続、待ち受けているポート、経路表などの統計を表示するコマンド。相手の MAC アドレスの対応表は表示しない。",
+      "ping は、ICMP の echo 要求を送って、相手に届くか・往復の時間はどれくらいかを確かめるコマンド。返事が来ても、相手の MAC アドレスは表示されない（ただし ping で通信すると ARP が働き、その後 arp で見られるようになる）。"
+    ],
+    "memoryTip": "MAC アドレスの対応表を見るなら arp -a。自分の設定は ipconfig、接続の一覧は netstat、届くかは ping。",
+    "concepts": [
+      "C-A1-19-022",
+      "C-A1-19-025"
+    ],
+    "pastExam": {
+      "year": "令和6年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 12,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和6年度 秋期 高度試験 午前Ⅰ 問題冊子（問12）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "Microsoft Learn「arp」（Windows のコマンド）",
+        "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/arp"
+      },
+      {
+        "title": "Microsoft Learn「ipconfig」（Windows のコマンド）",
+        "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"
+      },
+      {
+        "title": "Microsoft Learn「netstat」（Windows のコマンド）",
+        "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat"
+      },
+      {
+        "title": "Microsoft Learn「ping」（Windows のコマンド）",
+        "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-012",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "IPv4ネットワークにおいて，あるホストが属するサブネットのブロードキャストアドレスを，そのホストのIPアドレスとサブネットマスクから計算する方法として，適切なものはどれか。ここで，論理和，論理積はビットごとの演算とする。",
+    "choices": [
+      "IPアドレスの各ビットを反転したものとサブネットマスクとの論理積を取る。",
+      "IPアドレスの各ビットを反転したものとサブネットマスクとの論理和を取る。",
+      "サブネットマスクの各ビットを反転したものとIPアドレスとの論理積を取る。",
+      "サブネットマスクの各ビットを反転したものとIPアドレスとの論理和を取る。"
+    ],
+    "answer": 3,
+    "stemPlain": "ある機器の IP アドレスとサブネットマスクから、その機器がいる網の全員あてのアドレス（ブロードキャストアドレス）を、ビットの演算でどう求めるかを選ぶ問題。",
+    "explanation": "ブロードキャストアドレスは、網の番号（ネットワーク部）はそのままで、ホスト部のビットを全部1にしたアドレス（RFC 1122）。サブネットマスクを反転すると、ホスト部だけが1の値になる。これと IP アドレスの論理和を取ると、ネットワーク部はアドレスのまま残り、ホスト部は全部1になる。例：IP アドレス 192.168.10.37、マスク 255.255.255.0 なら、反転したマスクは 0.0.0.255。論理和は 192.168.10.255 で、これがブロードキャストアドレス。",
+    "whyWrong": [
+      "IP アドレスを反転してマスクと論理積を取ると、反転したネットワーク部だけが残り、ホスト部は0になる。例の数では 63.87.245.0 で、ブロードキャストアドレスではない。",
+      "IP アドレスを反転してマスクと論理和を取ると、ネットワーク部は全部1、ホスト部は反転した値になる。例の数では 255.255.255.218 で、網の番号が消えてしまう。",
+      "反転したマスクと IP アドレスの論理積は、ホスト部だけを取り出す計算（ホストアドレス）。例の数では 0.0.0.37。",
+      null
+    ],
+    "memoryTip": "ブロードキャスト＝アドレス OR （マスクの反転）。ホスト部を全部1にする。",
+    "concepts": [
+      "C-A1-19-002",
+      "C-A1-19-001"
+    ],
+    "pastExam": {
+      "year": "令和3年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 11,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和3年度 秋期 高度試験 午前Ⅰ 問題冊子（問11）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "RFC 1122 Requirements for Internet Hosts -- Communication Layers",
+        "url": "https://www.rfc-editor.org/rfc/rfc1122.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-013",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "IPv4ネットワークにおけるマルチキャストの使用例に関する記述として，適切なものはどれか。",
+    "choices": [
+      "LANに初めて接続するPCが，DHCPプロトコルを使用して，自分自身に割り当てられるIPアドレスを取得する際に使用する。",
+      "ネットワーク機器が，ARPプロトコルを使用して，宛先IPアドレスからMACアドレスを得るためのリクエストを送信する際に使用する。",
+      "メーリングリストの利用者が，SMTPプロトコルを使用して，メンバー全員に対し，同一内容の電子メールを一斉送信する際に使用する。",
+      "ルータがRIP-2プロトコルを使用して，隣接するルータのグループに，経路の更新情報を送信する際に使用する。"
+    ],
+    "answer": 3,
+    "stemPlain": "IPv4 で、登録したグループの機器にだけまとめて届ける送り方（マルチキャスト）が使われている例を選ぶ問題。",
+    "explanation": "マルチキャストは、224.0.0.0〜239.255.255.255 のグループのアドレスあてに1回送り、そのグループに入っている機器にだけ届ける送り方。RIP-2（RFC 2453）は、経路の更新情報をマルチキャストアドレス 224.0.0.9 あてに送り、RIP-2 を動かしている隣のルータのグループにだけ届ける。だから正解はルータの RIP-2 の例。",
+    "whyWrong": [
+      "LAN に初めてつないだ PC は、DHCP サーバのアドレスを知らないので、DHCPDISCOVER を網の全員あて（ブロードキャスト）に送る（RFC 2131）。グループに入った機器だけに届けるマルチキャストではない。",
+      "ARP の要求は、宛先の MAC アドレスがまだ分からないので、LAN の全員あて（ブロードキャスト）に送る。返事（ARP 応答）は問い合わせた機器1台あて（ユニキャスト）。",
+      "メーリングリストの一斉送信は、メールのサーバがメンバー1人1人の宛先へ SMTP（TCP の接続）でメールを届ける。TCP は1対1の接続なので、マルチキャストは使わない。",
+      null
+    ],
+    "memoryTip": "グループあて＝マルチキャスト（RIP-2 は 224.0.0.9）。DHCP の最初・ARP の要求は全員あてのブロードキャスト。",
+    "concepts": [
+      "C-A1-19-030",
+      "C-A1-19-029"
+    ],
+    "pastExam": {
+      "year": "令和5年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 11,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和5年度 秋期 高度試験 午前Ⅰ 問題冊子（問11）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "RFC 2453 RIP Version 2",
+        "url": "https://www.rfc-editor.org/rfc/rfc2453.txt"
+      },
+      {
+        "title": "RFC 2131 Dynamic Host Configuration Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc2131.txt"
+      },
+      {
+        "title": "RFC 826 An Ethernet Address Resolution Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc826.txt"
+      },
+      {
+        "title": "RFC 5321 Simple Mail Transfer Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc5321.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-014",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "IPアドレスの自動設定をするためにDHCPサーバが設置されたLAN環境の説明のうち，適切なものはどれか。",
+    "choices": [
+      "DHCPによる自動設定を行うPCでは，IPアドレスは自動設定できるが，サブネットマスクやデフォルトゲートウェイアドレスは自動設定できない。",
+      "DHCPによる自動設定を行うPCと，IPアドレスが固定のPCを混在させることはできない。",
+      "DHCPによる自動設定を行うPCに，DHCPサーバのアドレスを設定しておく必要はない。",
+      "一度IPアドレスを割り当てられたPCは，その後電源が切られた期間があっても必ず同じIPアドレスを割り当てられる。"
+    ],
+    "answer": 2,
+    "stemPlain": "IP アドレスなどを自動で配る DHCP サーバを置いた LAN について、正しい説明を選ぶ問題。",
+    "explanation": "DHCP では、機器は最初に DHCPDISCOVER を網の全員あて（ブロードキャスト）に送り、それを受けた DHCP サーバが答える（RFC 2131）。機器は全員に向けて呼びかけるので、DHCP サーバのアドレスを前もって設定しておく必要はない。",
+    "whyWrong": [
+      "DHCP は IP アドレスだけでなく、サブネットマスク・デフォルトゲートウェイ（ルータ）・DNS サーバなどの設定もオプションとして一緒に配れる（RFC 2132）。",
+      "アドレスを手で固定した PC と、DHCP で受け取る PC は、同じ LAN に混ぜて使える。そのときは、固定したアドレスを DHCP が配る範囲から外しておき、重ならないようにする。",
+      null,
+      "DHCP のアドレスは期限つきの貸し出し（リース）で、サーバは前と同じアドレスを返そうとはするが（RFC 2131）、電源を切っている間に期限が切れて別の機器に貸されていれば、違うアドレスになる。『必ず同じ』ではない。"
+    ],
+    "memoryTip": "DHCP＝全員あてに『設定をください』と叫ぶので、サーバのアドレスは知らなくてよい。マスクもゲートウェイも配れる。",
+    "concepts": [
+      "C-A1-19-038"
+    ],
+    "pastExam": {
+      "year": "令和4年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 11,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和4年度 秋期 高度試験 午前Ⅰ 問題冊子（問11）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "RFC 2131 Dynamic Host Configuration Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc2131.txt"
+      },
+      {
+        "title": "RFC 2132 DHCP Options and BOOTP Vendor Extensions",
+        "url": "https://www.rfc-editor.org/rfc/rfc2132.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-015",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "UDPを使用しているものはどれか。",
+    "choices": [
+      "FTP",
+      "NTP",
+      "POP3",
+      "TELNET"
+    ],
+    "answer": 1,
+    "stemPlain": "接続も確認もしない軽い運び方 UDP を使っているプロトコルを、4つの中から選ぶ問題。",
+    "explanation": "NTP（Network Time Protocol）は、時刻のサーバに問い合わせてコンピュータの時計を合わせるプロトコルで、NTP のパケットは UDP のデータグラム（RFC 5905）。ポートは 123 番。小さな問い合わせと答えを素早くやり取りするので、接続の手順の要らない UDP が向いている。",
+    "whyWrong": [
+      "FTP（ファイル転送）は、制御用の接続を TCP の 21 番で作り、データも TCP の別の接続で運ぶ（RFC 959）。ファイルを欠けずに運ぶ必要があるので、確認と再送のある TCP を使う。",
+      null,
+      "POP3（メールの受信）は、サーバが TCP の 110 番で待ち受け、利用者の端末が TCP で接続する（RFC 1939）。",
+      "TELNET（遠隔ログイン）は、利用者とサーバの間に TCP の接続を作って使う（RFC 854）。打った文字を欠けずに届ける必要があるため。"
+    ],
+    "memoryTip": "UDP の代表：DNS（53）・DHCP（67/68）・NTP（123）・SNMP（161）。FTP・POP3・TELNET・SMTP・HTTP は TCP。",
+    "concepts": [
+      "C-A1-19-033",
+      "C-A1-19-039",
+      "C-A1-19-035"
+    ],
+    "pastExam": {
+      "year": "令和4年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 10,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和4年度 春期 高度試験 午前Ⅰ 問題冊子（問10）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "RFC 5905 Network Time Protocol Version 4: Protocol and Algorithms Specification",
+        "url": "https://www.rfc-editor.org/rfc/rfc5905.txt"
+      },
+      {
+        "title": "RFC 768 User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768.txt"
+      },
+      {
+        "title": "RFC 959 File Transfer Protocol (FTP)",
+        "url": "https://www.rfc-editor.org/rfc/rfc959.txt"
+      },
+      {
+        "title": "RFC 1939 Post Office Protocol - Version 3",
+        "url": "https://www.rfc-editor.org/rfc/rfc1939.txt"
+      },
+      {
+        "title": "RFC 854 Telnet Protocol Specification",
+        "url": "https://www.rfc-editor.org/rfc/rfc854.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-016",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "無線LANのアクセスポイントやIP電話機などに，LANケーブルを利用して給電も行う仕組みはどれか。",
+    "choices": [
+      "PLC",
+      "PoE",
+      "UPS",
+      "USB"
+    ],
+    "answer": 1,
+    "stemPlain": "無線 LAN のアクセスポイントや IP 電話機に、LAN ケーブルを使って電気も送る仕組みの名前を選ぶ問題。",
+    "explanation": "PoE（Power over Ethernet）は、イーサネットの LAN ケーブルで、データと一緒に電力も送る仕組み。IEEE 802.3af（題は DTE Power via MDI＝通信の接続口を通じて端末に電力を送る）などで決まっている。天井のアクセスポイントや電話機の近くにコンセントが無くても、LAN ケーブル1本で動かせる。",
+    "whyWrong": [
+      "PLC（Power Line Communication、電力線通信）は、逆に家の電気の配線（電力線）に信号を乗せてデータを送る仕組み。LAN ケーブルで電気を送るものではない。",
+      null,
+      "UPS（Uninterruptible Power Supply、無停電電源装置）は、停電したときに内蔵の電池からしばらく電気を送り続ける装置。LAN ケーブルで給電する仕組みではない。",
+      "USB（Universal Serial Bus）は、PC と周辺機器をつなぐ規格で、USB のケーブルで給電もできる。しかし LAN ケーブルを使う仕組みではない。"
+    ],
+    "memoryTip": "PoE＝LAN ケーブルで電気も送る。PLC＝電気の配線でデータを送る（逆向き）。",
+    "concepts": [
+      "C-A1-19-044",
+      "C-A1-17-017"
+    ],
+    "pastExam": {
+      "year": "令和7年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 11,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和7年度 春期 高度試験 午前Ⅰ 問題冊子（問11）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IEEE 802.3af DTE Power via MDI Task Force（IEEE 802.3 のページ）",
+        "url": "https://www.ieee802.org/3/af/"
+      },
+      {
+        "title": "IEEE 802.3 Power over Ethernet Plus Study Group",
+        "url": "https://grouper.ieee.org/groups/802/3/poep_study/index.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-017",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク応用"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "モバイル通信サービスにおいて，移動中のモバイル端末が通信相手との接続を維持したまま，ある基地局経由から別の基地局経由の通信へ切り替えることを何と呼ぶか。",
+    "choices": [
+      "テザリング",
+      "ハンドオーバー",
+      "フォールバック",
+      "ローミング"
+    ],
+    "answer": 1,
+    "stemPlain": "携帯電話を使いながら移動するとき、通信を切らずに、つながる基地局を次の基地局へ乗り換えることの名前を選ぶ問題。",
+    "explanation": "ハンドオーバーは、移動中の端末が、通信をつないだまま、ある基地局から別の基地局へ切り替わること。NIST SP 800-187 によると、LTE では基地局どうしが X2 という接続でやり取りし、いまの基地局が端末の情報を次の基地局へ引き継ぐ。だから新幹線で移動していても通話が続く。",
+    "whyWrong": [
+      "テザリングは、スマートフォンを中継役にして、PC などをスマートフォンの携帯電話の回線でインターネットにつなぐこと。基地局の切り替えのことではない。",
+      null,
+      "フォールバックは、ある方式が使えないときに、別の方式に戻して使うこと（例：5G がつながらない場所で 4G に戻る）。基地局を乗り換えて通信を続けることの名前ではない。",
+      "ローミングは、契約している事業者の網が届かない場所（海外など）で、提携する別の事業者の網を借りて使うこと。同じ網の中の基地局の乗り換えではない。"
+    ],
+    "memoryTip": "ハンドオーバー＝基地局の乗り換え。ローミング＝よその事業者の網を借りる。テザリング＝スマホを中継にする。",
+    "concepts": [
+      "C-A1-19-061",
+      "C-A1-19-060"
+    ],
+    "pastExam": {
+      "year": "令和5年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 11,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和5年度 春期 高度試験 午前Ⅰ 問題冊子（問11）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "NIST SP 800-187 Guide to LTE Security（2017年12月）",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-187.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-018",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク管理"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "ONF（Open Networking Foundation）が標準化を進めているOpenFlowプロトコルを用いたSDN（Software-Defined Networking）の説明として，適切なものはどれか。",
+    "choices": [
+      "管理ステーションから定期的にネットワーク機器のMIB（Management Information Base）情報を取得して，稼働監視や性能管理を行うためのネットワーク管理手法",
+      "データ転送機能をもつネットワーク機器同士が経路情報を交換して，ネットワーク全体のデータ転送経路を決定する方式",
+      "ネットワーク制御機能とデータ転送機能を実装したソフトウェアを，仮想環境で利用するための技術",
+      "ネットワーク制御機能とデータ転送機能を論理的に分離し，コントローラと呼ばれるソフトウェアで，データ転送機能をもつネットワーク機器の集中制御を可能とするアーキテクチャ"
+    ],
+    "answer": 3,
+    "stemPlain": "OpenFlow という決まりを使う SDN（ソフトウェアで網を制御する考え方）の説明を選ぶ問題。",
+    "explanation": "ONF（Open Networking Foundation）は、SDN を、網の制御の働き（どこへ送るかを決める）を転送の働き（実際にパケットを送る）から切り離し、1つの制御の面が複数の機器を制御するものと定義し、制御はソフトウェアのコントローラに（論理的に）集めて網全体を見渡す、と説明している。OpenFlow は、そのコントローラと転送の機器をつなぐ土台のプロトコル。正解の文は、この『分離』と『コントローラによる集中制御』を言っている。",
+    "whyWrong": [
+      "管理用の機器から定期的に MIB の情報を集めて、稼働の監視や性能の管理をするのは SNMP を使ったネットワーク管理。機器の状態を見る仕組みで、制御と転送を分けて集中制御する SDN ではない。",
+      "転送の機器どうしが経路の情報を交換して、網全体の道を決めるのは、OSPF や RIP などの従来のルーティング。制御を各機器が分散して持っている形で、SDN とは逆の考え方。",
+      "網の制御と転送の機能を実装したソフトウェアを、仮想環境（汎用のサーバ）で動かすのは NFV（Network Functions Virtualisation）。機能をどこで動かすかの話で、制御と転送を分けて集中制御する SDN とは別。",
+      null
+    ],
+    "memoryTip": "SDN＝制御と転送を分けて、コントローラで集中制御。NFV＝網の機能を汎用サーバで動かす。SNMP＝状態を集める。",
+    "concepts": [
+      "C-A1-19-069",
+      "C-A1-19-070"
+    ],
+    "pastExam": {
+      "year": "令和3年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 11,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和3年度 春期 高度試験 午前Ⅰ 問題冊子（問11）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "Open Networking Foundation「Software-Defined Networking (SDN) Definition」",
+        "url": "https://opennetworking.org/sdn-definition/"
+      },
+      {
+        "title": "ETSI Network Functions Virtualisation – Introductory White Paper（2012年10月）",
+        "url": "https://portal.etsi.org/NFV/NFV_White_Paper.pdf"
+      },
+      {
+        "title": "RFC 1157 A Simple Network Management Protocol (SNMP)",
+        "url": "https://www.rfc-editor.org/rfc/rfc1157.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-019",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク管理"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "OpenFlowを使ったSDN（Software-Defined Networking）に関する記述として，適切なものはどれか。",
+    "choices": [
+      "インターネットのドメイン名を管理する世界規模の分散データベースを用いて，IPアドレスの代わりに名前を指定して通信できるようにする仕組み",
+      "携帯電話網において，回線交換方式ではなく，パケット交換方式で音声通話を実現する方式",
+      "ストレージ装置とサーバを接続し，WWN（World Wide Name）によってノードやポートを識別するストレージ用ネットワーク",
+      "データ転送機能とネットワーク制御機能を論理的に分離し，ネットワーク制御を集中的に行うことを可能にしたアーキテクチャ"
+    ],
+    "answer": 3,
+    "stemPlain": "OpenFlow という決まりを使う SDN（ソフトウェアで網を制御する考え方）の説明を、ほかの仕組みの説明と見分けて選ぶ問題。",
+    "explanation": "SDN（Software-Defined Networking）は、網の制御の働きと転送の働きを論理的に分け、制御をソフトウェアのコントローラから集中して行えるようにした作り（アーキテクチャ）。ONF は、制御が転送から切り離されているので網を直接プログラムでき、制御は論理的に集中したコントローラが網全体を見渡して行う、と説明している。OpenFlow はそのための代表的なプロトコル。",
+    "whyWrong": [
+      "ドメイン名を管理する世界規模の分散データベースで、IP アドレスの代わりに名前で通信できるようにするのは DNS（Domain Name System）。名前とアドレスを結びつける仕組みで、網の転送の制御ではない。",
+      "携帯電話の網で、回線交換ではなくパケット交換で音声通話を実現するのは、声をパケットに分けて IP の網で運ぶ方式（IP 電話と同じ考え方を携帯電話の網に使ったもの）。音声の運び方の話で、網の制御と転送を分ける SDN ではない。",
+      "ストレージ装置とサーバをつなぎ、WWN（World Wide Name）で機器やポートを見分けるのは、ストレージ専用の網 SAN（Storage Area Network。主にファイバチャネル）。",
+      null
+    ],
+    "memoryTip": "SDN の決め手の言葉は『制御と転送を分離』『集中制御』『コントローラ』。",
+    "concepts": [
+      "C-A1-19-069",
+      "C-A1-19-006"
+    ],
+    "pastExam": {
+      "year": "令和4年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 11,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和4年度 春期 高度試験 午前Ⅰ 問題冊子（問11）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "Open Networking Foundation「Software-Defined Networking (SDN) Definition」",
+        "url": "https://opennetworking.org/sdn-definition/"
+      },
+      {
+        "title": "RFC 1034 Domain Names - Concepts and Facilities",
+        "url": "https://www.rfc-editor.org/rfc/rfc1034.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-020",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク方式"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "IPv6 の特徴として、最も適切なものはどれか。",
+    "choices": [
+      "アドレスは 128 ビットで、全員あてのブロードキャストは無く、マルチキャストとエニーキャストを使う。",
+      "アドレスは 64 ビットで、IPv4 と同じように、網の全員あてに届けるブロードキャストアドレスを持つ。",
+      "途中のルータが、大きすぎるパケットを分割してから、次のルータへ送り出す。",
+      "同じ LAN の相手の MAC アドレスを、IPv4 と同じ ARP の問い合わせで調べる。"
+    ],
+    "answer": 0,
+    "stemPlain": "新しい版の IP（IPv6）が、いまの IPv4 とどう違うかを選ぶ問題。",
+    "explanation": "IPv6 は、IPv4 の 32 ビット（約43億個）では足りなくなったアドレスを 128 ビットに広げた版の IP（RFC 8200）。アドレスの種類はユニキャスト・エニーキャスト・マルチキャストの3つで、ブロードキャストは無い（RFC 4291）。網の全員に届けたいときは、全ノードあてのマルチキャストアドレスを使う。",
+    "whyWrong": [
+      null,
+      "IPv6 のアドレスは 128 ビット（RFC 8200）。64 ビットではない。また IPv6 にはブロードキャストが無く、全員あての役目はマルチキャストで果たす（RFC 4291）。",
+      "IPv6 では途中のルータは分割しない。大きすぎれば ICMPv6 の Packet Too Big を送り返し、送信元が分割する（RFC 8200）。途中で分割するのは IPv4 のルータの動き。",
+      "IPv6 では ARP を使わず、ICMPv6 の一部である NDP（近隣探索）で相手の MAC アドレスを調べる（RFC 4861）。ARP は IPv4 の仕組み。"
+    ],
+    "memoryTip": "IPv6＝128 ビット、ブロードキャスト無し、途中で分割しない、ARP の代わりに NDP。",
+    "concepts": [
+      "C-A1-19-003",
+      "C-A1-19-002"
+    ],
+    "sources": [
+      {
+        "title": "RFC 8200 Internet Protocol, Version 6 (IPv6) Specification",
+        "url": "https://www.rfc-editor.org/rfc/rfc8200.txt"
+      },
+      {
+        "title": "RFC 4291 IP Version 6 Addressing Architecture",
+        "url": "https://www.rfc-editor.org/rfc/rfc4291.txt"
+      },
+      {
+        "title": "RFC 4861 Neighbor Discovery for IP version 6 (IPv6)",
+        "url": "https://www.rfc-editor.org/rfc/rfc4861.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-021",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク方式"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "データセンターで、ルータでつながった IP の網の上に、イーサネットのフレームを UDP のパケットに包んで運び、離れたラックの仮想マシンどうしを同じ L2 の網にいるように見せている。このように、いまある網の上に論理的な網を重ねて作る考え方はどれか。",
+    "choices": [
+      "リンクアグリゲーション",
+      "オーバーレイネットワーク",
+      "IEEE 802.1Q",
+      "ネットワークスライシング"
+    ],
+    "answer": 1,
+    "stemPlain": "下の網はそのままに、その上に包んで運ぶ仕組みで別の網を作って見せる考え方の名前を選ぶ問題。",
+    "explanation": "オーバーレイネットワークは、いまある網（アンダーレイ）の上に、パケットを包んで運ぶことで別の論理的な網を重ねる考え方。問題文の例は VXLAN で、イーサネットのフレームを丸ごと UDP/IP のパケットに入れて運び、出口で取り出す（RFC 7348）。間がルータでつながった IP の網でも、両端の仮想マシンは同じ L2 の網にいるように見える。",
+    "whyWrong": [
+      "リンクアグリゲーションは、機器どうしをつなぐ複数の線を束ねて1本の論理的な線にする技術（IEEE 802.1AX）。速さを足し合わせ、1本が切れても続けるためのもので、別の網を重ねるものではない。",
+      null,
+      "IEEE 802.1Q は、1つのスイッチや線をタグで複数の VLAN に分ける規格。同じ L2 の網の中を区切るもので、IP の網をまたいで L2 の網を作るものではない。VLAN の番号は 12 ビットで 4094 個までしか使えず、これを超えるために VXLAN が作られた（RFC 7348）。",
+      "ネットワークスライシングは、5G の1つの物理的な網を、超低遅延・超高速など性能の違う仮想的な網に切り分ける技術。携帯電話の網を用途ごとに分けるもので、IP の網の上に L2 の網を重ねる話ではない。"
+    ],
+    "memoryTip": "オーバーレイ＝上に重ねる。下の網は運び役に徹する（代表は VXLAN）。",
+    "concepts": [
+      "C-A1-19-004",
+      "C-A1-19-024",
+      "C-A1-19-057",
+      "C-A1-19-010"
+    ],
+    "sources": [
+      {
+        "title": "RFC 7348 Virtual eXtensible Local Area Network (VXLAN)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7348.txt"
+      },
+      {
+        "title": "IEEE 802.1AX-2014 Link Aggregation（IEEE 802.1 のページ）",
+        "url": "https://www.ieee802.org/1/pages/802.1AX-2014.html"
+      },
+      {
+        "title": "総務省 令和2年版 情報通信白書「5Gの実現のために導入されている技術」",
+        "url": "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r02/html/nd111330.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-022",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク方式"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "ドメイン名 www.sales.example.co.jp のうち、TLD（トップレベルドメイン）に当たる部分はどれか。",
+    "choices": [
+      "example",
+      "www",
+      "jp",
+      "co.jp"
+    ],
+    "answer": 2,
+    "stemPlain": "ドメイン名の中で、いちばん上の段（ルートのすぐ下）の名前に当たる部分を選ぶ問題。",
+    "explanation": "DNS の名前は、右から段に分けて管理する。www.sales.example.co.jp なら、右から jp → co → example → sales → www の順にたどる。いちばん右の jp が、ルートのすぐ下の段の名前で、TLD（Top Level Domain）。jp は国や地域を表す ccTLD（IANA の一覧）。",
+    "whyWrong": [
+      "example は、組織が登録して使う名前の段（co.jp の下）。右から3つ目の段で、TLD ではない。",
+      "www は、いちばん左の段で、example.co.jp の中のサーバ（ホスト）の名前。名前の木のいちばん下に近い段で、TLD とは反対の端。",
+      null,
+      "co.jp は、jp の下の段の co までを含めた名前。TLD は名前のいちばん右の1つの段だけを指すので、co は2段目（第2レベル）に当たる。"
+    ],
+    "memoryTip": "TLD＝いちばん右の1段（.jp・.com）。左へ行くほど細かい名前。",
+    "concepts": [
+      "C-A1-19-005",
+      "C-A1-19-006"
+    ],
+    "sources": [
+      {
+        "title": "IANA Root Zone Database（TLD の一覧と種類）",
+        "url": "https://www.iana.org/domains/root/db"
+      },
+      {
+        "title": "RFC 1034 Domain Names - Concepts and Facilities",
+        "url": "https://www.rfc-editor.org/rfc/rfc1034.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-023",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "データ通信と制御"
+    ],
+    "format": "not",
+    "difficulty": 1,
+    "stem": "ネットワークトポロジ（機器のつなぎ方の形）に関する記述のうち、適切でないものはどれか。",
+    "choices": [
+      "スター型は、中心の装置に各機器をつなぐ形で、中心の装置が壊れると全体が通信できなくなる。",
+      "メッシュ型は、機器どうしを複数の道でつなぐ形で、1本の線が切れても別の道で通信を続けやすい。",
+      "リング型は、機器を輪の形につなぐ形で、FDDI は輪を2重にした構成を使っている。",
+      "バス型は、機器ごとに専用の線で中心の装置へつなぐ形で、1本が切れても他に影響しない。"
+    ],
+    "answer": 3,
+    "stemPlain": "スター型・バス型・リング型・メッシュ型という機器のつなぎ方の説明のうち、誤っているものを選ぶ問題。",
+    "explanation": "適切でないのは、バス型の説明。バス型は、1本の幹線（バス）に全部の機器をぶら下げる形で、昔の同軸ケーブルのイーサネットがこれに当たる（RFC 1983 の用語集は、すべての機器が同軸ケーブルにつながって網の使用を競う、と説明している）。機器ごとに専用の線で中心へつなぐのはスター型の説明。バス型は幹線が切れると、その先の通信が止まる。",
+    "whyWrong": [
+      "正しい記述。スター型では全員が中心を通して話すので、中心が失われると全員が話せなくなる（NIST の用語集の centralized network の説明）。",
+      "正しい記述。複数の道があるので、1か所が失われても通信は止まりにくい（NIST の用語集の distributed network の説明）。そのかわり線と設定が増える。",
+      "正しい記述。FDDI は光ファイバを使う LAN の規格で、2重の逆回りのリングの形をとる（RFC 1983 の用語集）。",
+      null
+    ],
+    "memoryTip": "スター＝中心に集める、バス＝1本の幹線を共有、リング＝輪、メッシュ＝網の目で道が複数。",
+    "concepts": [
+      "C-A1-19-009"
+    ],
+    "sources": [
+      {
+        "title": "NIST CSRC Glossary: centralized network",
+        "url": "https://csrc.nist.gov/glossary/term/centralized_network"
+      },
+      {
+        "title": "NIST CSRC Glossary: distributed network",
+        "url": "https://csrc.nist.gov/glossary/term/distributed_network"
+      },
+      {
+        "title": "RFC 1983 Internet Users' Glossary",
+        "url": "https://www.rfc-editor.org/rfc/rfc1983.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-024",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "データ通信と制御"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "スイッチどうしを、1G ビット毎秒の線4本でつなぎ、リンクアグリゲーションで束ねた。この構成の説明として、最も適切なものはどれか。",
+    "choices": [
+      "4本を1本の論理的な線として扱うので、1本が切れても、残りの3本で通信を続けられる。",
+      "4本のうち1本だけを使い、残りの3本は、輪になってフレームが回り続けないように止めておく。",
+      "1つの通信（同じ送信元と宛先の組）が4本に分かれて流れ、その通信の速さが4倍になる。",
+      "4本の線それぞれに別の VLAN を割り当て、部署ごとの網を線ごとに分ける。"
+    ],
+    "answer": 0,
+    "stemPlain": "機器の間の4本の線を束ねて1本のように使うと、どうなるかを選ぶ問題。",
+    "explanation": "リンクアグリゲーション（IEEE 802.1AX）は、同じ速さの複数の線を束ねて、上の層からは1本の論理的な線に見せる技術。①複数の通信を4本に振り分けるので、全体で最大 4G ビット毎秒分を運べる ②1本が切れても残りの3本で続く。弱点を補う2つの効果（速さと止まりにくさ）を、線を増やすだけで得られる。",
+    "whyWrong": [
+      null,
+      "余分な線を止めて輪（ループ）を防ぐのは、スパニングツリーの働き。リンクアグリゲーションは、束ねた線を全部同時に使う。",
+      "1つの通信はふつう束の中のどれか1本に載るので、1つの通信の速さは1本分のまま。4倍になるのは、複数の通信を合わせた全体の量。",
+      "線ごとに網を分けるのは VLAN（IEEE 802.1Q）の使い方の話。リンクアグリゲーションは、複数の線を1本として束ねる技術で、網を分けるためのものではない。"
+    ],
+    "memoryTip": "リンクアグリゲーション＝束ねて太く、1本切れても続く。ただし1つの通信は1本に載る。",
+    "concepts": [
+      "C-A1-19-010"
+    ],
+    "sources": [
+      {
+        "title": "IEEE 802.1AX-2014 Link Aggregation（IEEE 802.1 のページ）",
+        "url": "https://www.ieee802.org/1/pages/802.1AX-2014.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-025",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "データ通信と制御"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "PPP を HDLC に似た形で運ぶ決まり（RFC 1662）では、各フレームの始まりと終わりに 01111110 というビットの並びを置き、受け手は常にこの並びを見張っている。この並びの主な役目はどれか。",
+    "choices": [
+      "フレームの宛先の機器を示し、同じ線の上の別の機器にフレームを受け取らせない。",
+      "受け手が、切れ目なく届くビットの流れの中で、1つのフレームの区切りを見つけて合わせる。",
+      "フレームの中で起きたビットの誤りを見つけ、1ビットの誤りならその場所を突き止めて直す。",
+      "送り手が、受け手の受け取れる量に合わせて、一度に送るデータの量を調整する。"
+    ],
+    "answer": 1,
+    "stemPlain": "データのかたまりの前後に決まった並びを置く理由を選ぶ問題。",
+    "explanation": "線の上ではビットが切れ目なく流れてくるので、受け手は『ここからがフレームの頭』と分からないと、中身を1ビットずれて読んでしまう。RFC 1662 は、各フレームがフラグシーケンス 01111110 で始まって終わり、実装は常にこのフラグを見張っていて、それをフレーム同期に使う、と書いている。これがフレーム同期。",
+    "whyWrong": [
+      "宛先の機器を示すのは、アドレスの欄（イーサネットなら宛先 MAC アドレス）。RFC 1662 の PPP では、アドレスの欄は全局あての 11111111 に決まっている。区切りの並びとは別の欄。",
+      null,
+      "誤りを見つけるのは、FCS（フレームの末尾に付ける誤り検出の値）やパリティの役目。01111110 の並びは、フレームの区切りを示すもので、誤りの場所は分からない。",
+      "受け手に合わせて送る量を調整するのは、TCP のウィンドウ制御のような流れの制御の役目。決まったビットの並びを前後に置くこととは関係ない。"
+    ],
+    "memoryTip": "フラグ 01111110＝フレームの区切りの目印（フレーム同期）。誤りの検出は FCS。",
+    "concepts": [
+      "C-A1-19-013",
+      "C-A1-19-012"
+    ],
+    "sources": [
+      {
+        "title": "RFC 1662 PPP in HDLC-like Framing",
+        "url": "https://www.rfc-editor.org/rfc/rfc1662.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-026",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "データ通信と制御"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "（ア）は、利用者の PC の側に置き、PC の代わりに外の Web サーバへ要求を出して、閲覧の記録や危ないサイトの遮断に使う。（イ）は、公開する Web サーバの手前に置き、外から来た要求をサーバの代わりに受けて、奥の複数のサーバへ振り分ける。（ア）（イ）に入れる語の組合せとして、適切なものはどれか。",
+    "choices": [
+      "（ア）NAPT　（イ）リバースプロキシサーバ",
+      "（ア）NAPT　（イ）L3 スイッチ",
+      "（ア）プロキシサーバ　（イ）リバースプロキシサーバ",
+      "（ア）プロキシサーバ　（イ）L3 スイッチ"
+    ],
+    "answer": 2,
+    "stemPlain": "利用者の代わりに外へ要求を出す中継役と、サーバの代わりに外からの要求を受ける中継役の名前を選ぶ問題。",
+    "explanation": "RFC 9110（HTTP の決まり）によると、プロキシはクライアントが選んで要求を転送させる中継役で、組織の要求をまとめて通し、セキュリティの検査や共有のキャッシュに使われる。ゲートウェイ（別名リバースプロキシ）は、外からはサーバとして振る舞い、受けた要求を奥の別のサーバへ渡す中継役で、高速化のキャッシュや、複数のサーバへの振り分けに使われる。だから（ア）はプロキシサーバ、（イ）はリバースプロキシサーバ。",
+    "whyWrong": [
+      "（ア）の NAPT は、送信元の IP アドレスとポート番号を書き換えて、1つのグローバルアドレスを分け合う仕組み。Web の要求を代わりに出したり、閲覧の記録を取ったりする中継役ではない。",
+      "（ア）の NAPT はアドレスとポート番号の書き換えで、利用者の代わりに要求を出す中継役ではない。（イ）の L3 スイッチも、VLAN の間を IP で中継する装置で、サーバの代わりに要求を受けない。",
+      null,
+      "（イ）の L3 スイッチは、IP アドレスを見て VLAN の間を中継するスイッチ。Web の要求をサーバの代わりに受けて、奥のサーバへ渡す働きは持たない。"
+    ],
+    "memoryTip": "プロキシ＝利用者の代理、リバースプロキシ＝サーバの代理。",
+    "concepts": [
+      "C-A1-19-020",
+      "C-A1-19-007",
+      "C-A1-19-019"
+    ],
+    "sources": [
+      {
+        "title": "RFC 9110 HTTP Semantics",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.txt"
+      },
+      {
+        "title": "RFC 3022 Traditional IP Network Address Translator (Traditional NAT)",
+        "url": "https://www.rfc-editor.org/rfc/rfc3022.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-027",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "データ通信と制御"
+    ],
+    "format": "combo",
+    "difficulty": 1,
+    "stem": "（ア）は、届いたフレームの宛先 MAC アドレスを見て、その機器がつながるポートにだけフレームを送る。（イ）は、パケットの宛先 IP アドレスを見て経路表から次の送り先を選び、別のネットワークへ中継する。（ア）（イ）に入れる装置の組合せとして、適切なものはどれか。",
+    "choices": [
+      "（ア）L2 スイッチ　（イ）ブリッジ",
+      "（ア）リピータハブ　（イ）ルータ",
+      "（ア）リピータハブ　（イ）ブリッジ",
+      "（ア）L2 スイッチ　（イ）ルータ"
+    ],
+    "answer": 3,
+    "stemPlain": "何の番号を見て中継するかで、LAN の装置を見分ける問題。",
+    "explanation": "L2 スイッチは、OSI 基本参照モデルの第2層（データリンク層）で働き、宛先 MAC アドレスとポートの対応表を見て、そのポートだけにフレームを送る。ルータは第3層（ネットワーク層）で働き、宛先 IP アドレスと経路表を見て、別のネットワークへパケットを中継する（NIST の用語集はルータを、2つの網の間の第3層の出入口としている）。",
+    "whyWrong": [
+      "（イ）のブリッジは、L2 スイッチと同じく MAC アドレスを見て中継する第2層の装置。IP アドレスを見て別のネットワークへ中継するのはルータ。",
+      "（ア）のリピータハブは、届いた電気信号をそのまま全部のポートへ写す第1層の装置で、宛先の MAC アドレスを見ない。宛先のポートだけに送るのは L2 スイッチ。",
+      "（ア）のリピータハブは宛先を見ずに全ポートへ写す。（イ）のブリッジは MAC アドレスで中継する装置で、IP アドレスを見て別の網へ中継しない。",
+      null
+    ],
+    "memoryTip": "リピータハブ＝1層（全部に写す）、L2 スイッチ・ブリッジ＝2層（MAC）、ルータ＝3層（IP）。",
+    "concepts": [
+      "C-A1-19-018",
+      "C-A1-19-017",
+      "C-A1-19-008"
+    ],
+    "sources": [
+      {
+        "title": "NIST CSRC Glossary: router",
+        "url": "https://csrc.nist.gov/glossary/term/router"
+      },
+      {
+        "title": "NIST CSRC Glossary: switch",
+        "url": "https://csrc.nist.gov/glossary/term/switch"
+      },
+      {
+        "title": "ITU-T X.200（07/94）Open Systems Interconnection - Basic Reference Model: The basic model",
+        "url": "https://www.itu.int/rec/T-REC-X.200-199407-I/en"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-028",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "データ通信と制御"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "無線 LAN（IEEE 802.11）のアクセス方式 CSMA/CA が、有線の CSMA/CD と違って、送る前に待ち時間を置いて衝突を避ける理由として、最も適切なものはどれか。",
+    "choices": [
+      "無線の端末は、自分が送っている間はほかの端末の電波を聞けず、送りながら衝突を見つけられないから。",
+      "無線 LAN では、アクセスポイントが送る権利（トークン）を順に配るので、端末はその順番を待つ必要があるから。",
+      "無線 LAN のフレームには宛先の MAC アドレスが無く、全部の端末が受け取ってから衝突を調べるから。",
+      "無線 LAN は送信と受信を同時に行う全二重で、衝突が起きても受け手が後からまとめて直せるから。"
+    ],
+    "answer": 0,
+    "stemPlain": "無線 LAN が『ぶつかってから直す』のではなく『ぶつからないよう待つ』やり方をとる理由を選ぶ問題。",
+    "explanation": "CSMA/CD は、送りながら線を聞き、衝突に気づいたら止めて送り直す。無線では、送りながら同時に聞くには特別な（全二重の）無線機が要り、離れた端末の電波は届かないこともあるので、この『送りながら見つける』が使えない。そこで CSMA/CA は、①送る前に電波を聞く ②空いていても端末ごとにばらばらの待ち時間（バックオフ）を置いてから送る ③受け手は届いたら確認の返事（ACK）を返す、の順で衝突を避ける。",
+    "whyWrong": [
+      null,
+      "送る権利（トークン）を順に回すのは、トークンパッシング方式。CSMA/CA は、決まった順番を持たず、空いていれば送る点では CSMA/CD と同じ仲間で、待つのは衝突を避けるため。",
+      "無線 LAN のフレームにも宛先と送信元の MAC アドレスが入る。待ち時間を置く理由は、宛先の有無ではなく、送りながら衝突を聞けないこと。",
+      "無線 LAN の端末は、同じ電波で送りながら他の電波を聞くことができない。だから衝突を見つけられず、受け手が確認の返事（ACK）を返して届いたことを知らせる。"
+    ],
+    "memoryTip": "無線は CA（避ける）、有線は CD（見つける）。無線は送りながら聞けないから避ける。",
+    "concepts": [
+      "C-A1-19-021",
+      "C-A1-19-011"
+    ],
+    "sources": [
+      {
+        "title": "IEEE 802.11 文書「Analyzing the RTS/CTS Mechanism」（1995年7月。CSMA/CA・RTS/CTS・隠れ端末）",
+        "url": "https://ieee802.org/11/Documents/DocumentArchives/1995_docs/51826.DOC"
+      },
+      {
+        "title": "RFC 1983 Internet Users' Glossary",
+        "url": "https://www.rfc-editor.org/rfc/rfc1983.txt"
+      },
+      {
+        "title": "P. Brenner（BreezeCOM）「A Technical Tutorial on the IEEE 802.11 Protocol」（1997年。sss-mag.com が掲載している写し）",
+        "url": "https://www.sss-mag.com/pdf/802_11tut.pdf"
+      },
+      {
+        "title": "IEEE 802.11 文書「802.11 Tutorial: MAC」（1996年3月。バックオフと ACK）",
+        "url": "https://www.ieee802.org/11/Tutorial/MAC.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-029",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "光回線のインターネット接続で使われる IPoE の説明として、最も適切なものはどれか。",
+    "choices": [
+      "家の中の電気の配線に信号を乗せて、コンセントにつないだ機器を LAN につなぐ方式。",
+      "ID とパスワードの PPP の手順を使わず、主に IPv6 でそのまま網につなぐ方式。",
+      "PPP の手順をイーサネットのフレームに入れて運び、ID とパスワードで認証してからつなぐ方式。",
+      "IP パケットを暗号化して包み、インターネットの上に拠点どうしを結ぶ専用の道を作る方式。"
+    ],
+    "answer": 1,
+    "stemPlain": "光回線でプロバイダにつなぐやり方の1つ IPoE が、どんな方式かを選ぶ問題。",
+    "explanation": "IPoE（IP over Ethernet）は、PPPoE のように ID とパスワードの PPP の手順を使わず、IPv6 でそのまま網につなぐ接続方式。PPPoE は事業者側の網終端装置を通るので、そこが混むと遅くなる。総務省の研究会に出された IPoE 協議会の資料でも、PPPoE の網終端装置の混雑が課題として挙がっている。IPv4 の通信は、IPv6 の中に入れて運ぶ（4 over 6）付加サービスで提供される（IPoE 協議会の資料）。",
+    "whyWrong": [
+      "電気の配線でデータを送るのは PLC（電力線通信）。光回線からプロバイダの網につなぐ方式の話ではない。",
+      null,
+      "PPP をイーサネットで運び、ID とパスワードで認証してつなぐのは PPPoE（PPP over Ethernet。RFC 2516）。IPoE は、その PPP の手順を使わない方式。",
+      "パケットを暗号化して包み、拠点どうしを結ぶのは、IPsec などを使うインターネット VPN（トンネリング）。回線の接続方式の IPoE とは別。"
+    ],
+    "memoryTip": "PPPoE＝ID・パスワードでつなぐ。IPoE＝PPP を使わず IPv6 でそのまま。",
+    "concepts": [
+      "C-A1-19-023",
+      "C-A1-19-053"
+    ],
+    "sources": [
+      {
+        "title": "総務省 PPPoE と IPoE の接続について（資料）",
+        "url": "https://www.soumu.go.jp/main_content/000514523.pdf"
+      },
+      {
+        "title": "一般社団法人IPoE協議会 インターネットトラヒック研究会 説明資料（2021年1月15日。総務省掲載）",
+        "url": "https://www.soumu.go.jp/main_content/000728318.pdf"
+      },
+      {
+        "title": "RFC 2516 A Method for Transmitting PPP Over Ethernet (PPPoE)",
+        "url": "https://www.rfc-editor.org/rfc/rfc2516.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-030",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "IEEE 802.1Q の VLAN について、最も適切なものはどれか。",
+    "choices": [
+      "同じスイッチにある別々の VLAN どうしは、ルータが無くても全員あてのフレームで通信できる。",
+      "VLAN のタグは IP ヘッダーの中に入り、ルータを越えても消えずに最後の宛先まで届く。",
+      "スイッチ間の線では、フレームに VLAN 番号のタグを入れて、どの VLAN のものかを見分ける。",
+      "VLAN の番号は 24 ビットあり、1つの網を約1600万個の VLAN に分けられる。"
+    ],
+    "answer": 2,
+    "stemPlain": "スイッチの中で網を論理的に分ける VLAN の決まり（IEEE 802.1Q）について、正しい説明を選ぶ問題。",
+    "explanation": "IEEE 802.1Q は VLAN（仮想 LAN）の規格。1台のスイッチを論理的に複数の LAN に分け、スイッチどうしを1本の線（トランク）でつなぐときは、フレームに VLAN の番号（VLAN ID）を書いたタグを入れて送る。受け取ったスイッチはタグを見て、どの VLAN のフレームかを見分ける。例：ポート1〜8 を VLAN10（営業）、9〜16 を VLAN20（経理）に分けると、VLAN10 の全員あてのフレームは VLAN20 には届かない。",
+    "whyWrong": [
+      "VLAN を分けると、全員あてのフレームはほかの VLAN へ届かない（それが分ける目的）。VLAN の間で通信するには、ルータか L3 スイッチが要る。",
+      "VLAN のタグはイーサネットのフレーム（第2層）に入る。IP ヘッダーの中ではなく、ルータを越えるとフレームは作り直される。",
+      null,
+      "IEEE 802.1Q の VLAN の番号は 12 ビットで、使えるのは 4094 個まで。24 ビットで約1600万個に分けられるのは、オーバーレイの VXLAN の識別子（RFC 7348）。"
+    ],
+    "memoryTip": "802.1Q＝フレームに VLAN のタグ（12 ビット、4094 個まで）。VLAN の間はルータか L3 スイッチ。",
+    "concepts": [
+      "C-A1-19-024",
+      "C-A1-19-004",
+      "C-A1-19-019"
+    ],
+    "sources": [
+      {
+        "title": "IEEE 802.1Q（IEEE 802.1 のページ。Virtual LANs and VLAN Bridges）",
+        "url": "https://www.ieee802.org/1/pages/802.1Q.html"
+      },
+      {
+        "title": "RFC 7348 Virtual eXtensible Local Area Network (VXLAN)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7348.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-031",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "tracert（他の OS では traceroute）は、宛先までに通るルータを調べるコマンドである。このコマンドが利用している仕組みとして、最も適切なものはどれか。",
+    "choices": [
+      "宛先に ICMP の Echo を1回だけ送り、宛先から返ってくる Echo Reply に書かれた経路の一覧を読み取る。",
+      "ARP で途中のすべてのルータの MAC アドレスを問い合わせ、返事が来た順に並べて表示する。",
+      "DNS の逆引きで宛先の名前を調べ、その名前を受け持つ権威 DNS サーバを順に表示する。",
+      "TTL を1から1ずつ増やして送り、0 になったルータが返す ICMP の Time Exceeded を集める。"
+    ],
+    "answer": 3,
+    "stemPlain": "宛先までの途中のルータを1台ずつ割り出すコマンドが、どんな仕組みを使っているかを選ぶ問題。",
+    "explanation": "Microsoft の tracert の説明によると、tracert は TTL（Time To Live）の値を1つずつ増やしながら ICMP の echo 要求を送る。ルータはパケットを転送するたびに TTL を少なくとも1減らし、0 になったら送り手に ICMP の Time Exceeded を返す。TTL＝1 なら1台目、TTL＝2 なら2台目のルータが返事をするので、返事の送り主を順に並べると、通った道が分かる。",
+    "whyWrong": [
+      "ICMP の Echo と Echo Reply（ping の仕組み）は、届くかと往復の時間を確かめるもので、返事に途中のルータの一覧は入っていない。",
+      "ARP は同じ LAN の中の相手の MAC アドレスを調べる仕組みで、ルータを越えた先の機器には届かない。途中のルータの並びは分からない。",
+      "DNS の逆引きは、IP アドレスから名前を調べるもの。tracert は見つけたルータのアドレスを名前で表示するために逆引きを使うことはあるが、ルータを割り出す仕組みそのものではない。",
+      null
+    ],
+    "memoryTip": "tracert＝TTL を1ずつ増やして、Time Exceeded を返したルータを並べる。",
+    "concepts": [
+      "C-A1-19-027",
+      "C-A1-19-026"
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Learn「tracert」（Windows のコマンド）",
+        "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert"
+      },
+      {
+        "title": "RFC 792 Internet Control Message Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc792.txt"
+      },
+      {
+        "title": "Microsoft Learn「arp」（Windows のコマンド）",
+        "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/arp"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-032",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "同じ IP アドレスを世界各地の複数のサーバに持たせ、送ったパケットが、経路の上でいちばん近いどれか1台に届くようにする送り方はどれか。",
+    "choices": [
+      "エニーキャスト",
+      "マルチキャスト",
+      "ブロードキャスト",
+      "ユニキャスト"
+    ],
+    "answer": 0,
+    "stemPlain": "同じ番号のサーバを何か所にも置き、近い1台に届ける送り方の名前を選ぶ問題。",
+    "explanation": "エニーキャストは、同じアドレスを複数の場所の機器に持たせ、ルーティングに任せて、いちばん近い1台に届ける送り方（RFC 4786）。DNS のルートサーバなどで使われる。1か所が止まっても経路が変わって別の場所に届くので止まりにくく、DDoS 攻撃の通信も各地に分散される。",
+    "whyWrong": [
+      null,
+      "マルチキャストは、グループのアドレスあてに1回送り、グループに入ったすべての機器に同じものを届ける送り方。1台だけに届くのではなく、グループ全員に届く。",
+      "ブロードキャストは、同じ網の中の全員に届ける送り方。ルータは全員あてのパケットを他の網へ転送しないので、世界各地のサーバのうち1台に届ける用途には使えない。",
+      "ユニキャストは、1つのアドレスを持つ1台あてに届ける、ふつうの送り方。同じアドレスを複数の場所のサーバに持たせ、近いものに届ける仕組みは含まない。"
+    ],
+    "memoryTip": "ユニ＝1台、マルチ＝グループ全員、ブロード＝網の全員、エニー＝候補のうち近い1台。",
+    "concepts": [
+      "C-A1-19-031",
+      "C-A1-19-030",
+      "C-A1-19-002"
+    ],
+    "sources": [
+      {
+        "title": "RFC 4786 Operation of Anycast Services",
+        "url": "https://www.rfc-editor.org/rfc/rfc4786.txt"
+      },
+      {
+        "title": "RFC 4291 IP Version 6 Addressing Architecture",
+        "url": "https://www.rfc-editor.org/rfc/rfc4291.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-033",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "（ア）は、通信の前に相手と接続を作り、確認応答と再送で、データを欠けずに順番どおりに届ける。（イ）は、UDP の上で動き、暗号化を接続の手順に組み込み、1つの接続の中に複数のストリームを持てるプロトコルで、HTTP/3 の土台になっている。（ア）（イ）に入れる語の組合せとして、適切なものはどれか。",
+    "choices": [
+      "（ア）UDP　（イ）TLS",
+      "（ア）TCP　（イ）QUIC",
+      "（ア）TCP　（イ）TLS",
+      "（ア）UDP　（イ）QUIC"
+    ],
+    "answer": 1,
+    "stemPlain": "確かに届ける昔からの運び方と、HTTP/3 を支える新しい運び方の名前を選ぶ問題。",
+    "explanation": "TCP（RFC 9293）は、3回のやり取りで接続を作り、順序番号と確認応答（ACK）と再送で、欠けずに順番どおりに届ける。QUIC（RFC 9000）は、UDP の上で動き、暗号化（TLS 1.3）を接続の手順に組み込み、1つの接続の中に複数のストリームを持つ。1つのストリームが待っても他は進めるので、HTTP/3 の土台に使われる。",
+    "whyWrong": [
+      "（ア）の UDP は確認も再送もしない。（イ）の TLS は暗号化の仕組みで、UDP の上で複数のストリームを持つ運び方ではない。",
+      null,
+      "（イ）の TLS は、通信を暗号化する仕組みで、ふつう TCP の上で使う。UDP の上で動き、1つの接続に複数のストリームを持つ運び方のプロトコルではない。QUIC は TLS 1.3 の暗号化を中に組み込んで使う（RFC 9001）。",
+      "（ア）の UDP は、接続を作らず、確認応答も再送もしない運び方（RFC 768）。データを欠けずに順番どおりに届ける仕組みは持たない。"
+    ],
+    "memoryTip": "TCP＝接続して確かめて送る。UDP＝送りっぱなし。QUIC＝UDP の上で暗号化と再送を自分でやる。",
+    "concepts": [
+      "C-A1-19-032",
+      "C-A1-19-034",
+      "C-A1-19-033",
+      "C-A1-03-048"
+    ],
+    "sources": [
+      {
+        "title": "RFC 9293 Transmission Control Protocol (TCP)",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.txt"
+      },
+      {
+        "title": "RFC 9000 QUIC: A UDP-Based Multiplexed and Secure Transport",
+        "url": "https://www.rfc-editor.org/rfc/rfc9000.txt"
+      },
+      {
+        "title": "RFC 9001 Using TLS to Secure QUIC",
+        "url": "https://www.rfc-editor.org/rfc/rfc9001.txt"
+      },
+      {
+        "title": "RFC 768 User Datagram Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc768.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-034",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "ファイアウォールで、社外から社内の Web サーバへの HTTPS の通信だけを通したい。通す宛先のポート番号として、最も適切なものはどれか。ここで、いずれも TCP のポート番号とする。",
+    "choices": [
+      "25",
+      "110",
+      "443",
+      "80"
+    ],
+    "answer": 2,
+    "stemPlain": "暗号化した Web の通信（HTTPS）がふつう使う番号を選ぶ問題。",
+    "explanation": "RFC 9110 は、https の URL でポートが書かれていなければ、TCP の 443 番（HTTP over TLS のために予約された番号）を使う、と決めている。だから HTTPS の Web サーバへの通信を通すには、宛先ポート 443 番を許可する。",
+    "whyWrong": [
+      "25 番は、メールを送るときに使う SMTP の番号。Web の通信ではない。",
+      "110 番は、メールを受け取る POP3 の番号（RFC 1939）。Web の通信ではない。",
+      null,
+      "80 番は、暗号化しない HTTP が使う番号。HTTPS の通信を通すには、HTTPS の番号を通す。"
+    ],
+    "memoryTip": "HTTP 80、HTTPS 443、SMTP 25、POP3 110、IMAP 143、DNS 53。",
+    "concepts": [
+      "C-A1-19-035",
+      "C-A1-19-037"
+    ],
+    "sources": [
+      {
+        "title": "RFC 9110 HTTP Semantics",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.txt"
+      },
+      {
+        "title": "RFC 6335 IANA Procedures for the Management of the Service Name and Transport Protocol Port Number Registry",
+        "url": "https://www.rfc-editor.org/rfc/rfc6335.txt"
+      },
+      {
+        "title": "RFC 1939 Post Office Protocol - Version 3",
+        "url": "https://www.rfc-editor.org/rfc/rfc1939.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-035",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "not",
+    "difficulty": 2,
+    "stem": "HTTPS（HTTP over TLS）に関する記述のうち、適切でないものはどれか。",
+    "choices": [
+      "URL にポート番号を書かなければ、ブラウザは TCP の 443 番でサーバに接続する。",
+      "サーバ証明書を使い、接続先のサーバが URL のドメイン名どおりの相手かを確かめる。",
+      "TLS で暗号化し、通信の途中で中身を盗み見られたり書き換えられたりすることを防ぐ。",
+      "鍵のマークが出ていれば、サイトの運営者が正当な事業者であることまで確かめられている。"
+    ],
+    "answer": 3,
+    "stemPlain": "暗号化した Web の通信 HTTPS で、何が守られ、何が守られないかの説明のうち、誤っているものを選ぶ問題。",
+    "explanation": "適切でないのは、鍵のマークで運営者の正当さまで確かめられる、という文。HTTPS が確かめるのは、つながった相手が URL の名前（例 example.jp）の持ち主であることと、通り道の秘匿・改ざん防止まで。偽物のサイトでも、その偽物の名前の証明書を取れば鍵のマークは出るので、運営者がまともな事業者かまでは分からない。だから HTTPS だけではフィッシングを防げない。",
+    "whyWrong": [
+      "正しい記述。https の URL でポートが無ければ、TCP の 443 番を使う（RFC 9110）。",
+      "正しい記述。RFC 9110 は、https で守られるとは、サーバが名乗りどおりの相手として認証されることを含む、としている。",
+      "正しい記述。HTTPS は、TLS で通信を秘匿し、改ざんから守る（RFC 9110）。",
+      null
+    ],
+    "memoryTip": "HTTPS が守るのは『名前どおりの相手か』と『通り道』。中身や運営者の善し悪しまでは保証しない。",
+    "concepts": [
+      "C-A1-19-037",
+      "C-A1-19-036"
+    ],
+    "sources": [
+      {
+        "title": "RFC 9110 HTTP Semantics",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.txt"
+      },
+      {
+        "title": "RFC 2818 HTTP Over TLS",
+        "url": "https://www.rfc-editor.org/rfc/rfc2818.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-036",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "LAN ケーブル（ツイストペアケーブル）を使い、毎秒1ギガビットで通信するイーサネットの規格はどれか。",
+    "choices": [
+      "1000BASE-T",
+      "100BASE-TX",
+      "10GBASE-T",
+      "IEEE 802.11ah"
+    ],
+    "answer": 0,
+    "stemPlain": "銅線の LAN ケーブルで、1秒に10億ビットを運ぶ有線 LAN の規格の名前を選ぶ問題。",
+    "explanation": "イーサネットの規格名は、先頭の数が速さ（毎秒メガビット）、BASE は信号をそのまま送る方式（ベースバンド）、末尾の T はツイストペアケーブルを表す。1000BASE-T は毎秒 1000 メガビット＝1ギガビット（IEEE 802.3 の 10GBASE-T のチュートリアルが、1000BASE-T と比べている）。",
+    "whyWrong": [
+      null,
+      "100BASE-TX は、先頭の 100 が表すとおり毎秒100メガビット（0.1ギガビット）の規格。1ギガビットの10分の1。",
+      "10GBASE-T は、毎秒10ギガビットの規格。同じツイストペアケーブルを使うが、速さは1ギガビットの10倍。",
+      "IEEE 802.11ah は、920MHz 帯の電波を使う無線 LAN の規格。ケーブルを使うイーサネットの規格ではない。"
+    ],
+    "memoryTip": "名前の先頭の数＝毎秒メガビット。100＝100M、1000＝1G、10G＝10G。",
+    "concepts": [
+      "C-A1-19-042",
+      "C-A1-19-040",
+      "C-A1-19-064"
+    ],
+    "sources": [
+      {
+        "title": "IEEE 802.3 10GBASE-T Tutorial（2003年11月。1000BASE-T との比較）",
+        "url": "https://www.ieee802.org/3/10GBT/public/nov03/10GBASE-T_tutorial.pdf"
+      },
+      {
+        "title": "総務省 報道資料「920MHz帯小電力無線システムの広帯域化に係る技術的条件」（令和4年3月22日）",
+        "url": "https://www.soumu.go.jp/menu_news/s-news/01kiban14_02000540.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-037",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "通信プロトコル"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "広い家で、1階のルータと2階・3階のアクセスポイントを無線で結び、スマートフォンが階を移っても同じ網のまま、条件のよいアクセスポイントへ自動で案内されるようにしたい。この仕組みはどれか。",
+    "choices": [
+      "カスケード接続",
+      "メッシュ Wi-Fi",
+      "リンクアグリゲーション",
+      "ハンドオーバー"
+    ],
+    "answer": 1,
+    "stemPlain": "何台かの無線の親機を協力させ、家じゅうを1つの Wi-Fi の網で覆う仕組みの名前を選ぶ問題。",
+    "explanation": "メッシュ Wi-Fi は、複数のアクセスポイントが協力して1つの網になり、端末をいちばん条件のよいアクセスポイントへ導き、状況に応じて網の形を変える仕組み（Wi-Fi Alliance の EasyMesh の説明）。ふつうは網の名前（SSID）も1つなので、階を移っても同じ網のまま使える。",
+    "whyWrong": [
+      "カスケード接続は、ハブやスイッチを有線で数珠つなぎにしてポートを増やすこと。無線で結んで端末を条件のよい親機へ案内する働きは持たない。",
+      null,
+      "リンクアグリゲーションは、機器の間の複数の線を束ねて1本の論理的な線にする技術。アクセスポイントどうしを網の目に結んで端末を案内する仕組みではない。",
+      "ハンドオーバーは、携帯電話の端末が通信をつないだまま基地局を乗り換えること。複数のアクセスポイントで家じゅうを1つの網にする仕組みの名前ではない。"
+    ],
+    "memoryTip": "メッシュ Wi-Fi＝親機たちが網の目でつながり、1つの網として家じゅうを覆う。",
+    "concepts": [
+      "C-A1-19-043",
+      "C-A1-19-041",
+      "C-A1-19-016",
+      "C-A1-19-010",
+      "C-A1-19-061"
+    ],
+    "sources": [
+      {
+        "title": "Wi-Fi Alliance「Wi-Fi EasyMesh」",
+        "url": "https://wi-fi.org/discover-wi-fi/wi-fi-easymesh"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-038",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク応用"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "600 バイトの画像を base64 で文字に変換して、電子メールに添付する。変換後の文字数として、最も適切なものはどれか。ここで、改行の文字は数えないものとする。",
+    "choices": [
+      "450",
+      "1,200",
+      "800",
+      "600"
+    ],
+    "answer": 2,
+    "stemPlain": "データを英数字と記号だけの文字にする変換 base64 で、600 バイトが何文字になるかを計算する問題。",
+    "explanation": "base64（RFC 4648）は、入力を3バイト（24 ビット）ずつ区切り、6 ビットずつ4つに分けて、それぞれを64種類の文字の1つに置き換える。つまり3バイトが4文字になる。600 バイトは 600÷3＝200 組なので、200×4＝800 文字。600 は3で割り切れるので、端数を埋める = は付かない。",
+    "whyWrong": [
+      "450 は、600 に 3/4 を掛けた値。3バイトが4文字になるので、掛けるのは 4/3（増える向き）で、3/4（減る向き）ではない。",
+      "1,200 は、1バイトを2文字にした値。これは 16 進数（base16）で表したときの文字数で、base64 ではない。",
+      null,
+      "600 は、変換しても大きさが変わらないとした値。base64 は 6 ビットを1文字にするので、8 ビットの1バイトより細かく刻むぶん、文字数は増える。"
+    ],
+    "memoryTip": "base64＝3バイト→4文字。大きさは約 4/3 倍。暗号化ではない。",
+    "concepts": [
+      "C-A1-19-046"
+    ],
+    "sources": [
+      {
+        "title": "RFC 4648 The Base16, Base32, and Base64 Data Encodings",
+        "url": "https://www.rfc-editor.org/rfc/rfc4648.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-039",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク応用"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "cookie の属性のうち、（ア）を付けた cookie は、暗号化した HTTPS の通信のときだけ送られ、（イ）を付けた cookie は、ページの JavaScript から読めなくなる。（ア）（イ）に入れる語の組合せとして、適切なものはどれか。",
+    "choices": [
+      "（ア）Secure　（イ）Max-Age",
+      "（ア）Domain　（イ）HttpOnly",
+      "（ア）Domain　（イ）Max-Age",
+      "（ア）Secure　（イ）HttpOnly"
+    ],
+    "answer": 3,
+    "stemPlain": "ログイン状態などを覚えるデータ cookie に付ける印のうち、暗号化した通信でだけ送る印と、スクリプトから読ませない印の名前を選ぶ問題。",
+    "explanation": "RFC 6265 の cookie の属性：Secure を付けると、ブラウザは安全な（暗号化した）通信のときだけ cookie を送る。HttpOnly を付けると、HTTP のやり取り以外（ページの JavaScript など）からは cookie を読めなくする。セッション ID の cookie に両方を付けると、回線の盗み見と、クロスサイトスクリプティングによる盗み出しの両方に強くなる。",
+    "whyWrong": [
+      "（イ）の Max-Age は、cookie の有効期限（何秒間保つか）を決める属性。JavaScript から読めなくする働きは無い。",
+      "（ア）の Domain は、どのドメインのサーバに cookie を送るかの範囲を決める属性。通信が暗号化されているかどうかでは送り分けない。",
+      "（ア）の Domain は送る相手の範囲、（イ）の Max-Age は有効期限を決める属性。暗号化した通信に限る働きも、スクリプトから隠す働きも無い。",
+      null
+    ],
+    "memoryTip": "Secure＝HTTPS のときだけ送る、HttpOnly＝スクリプトに見せない、Domain・Path＝送る範囲、Max-Age・Expires＝期限。",
+    "concepts": [
+      "C-A1-19-047",
+      "C-A1-19-037"
+    ],
+    "sources": [
+      {
+        "title": "RFC 6265 HTTP State Management Mechanism",
+        "url": "https://www.rfc-editor.org/rfc/rfc6265.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-040",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク応用"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "https://www.example.jp のページの JavaScript から、https://api.example.jp の API を呼び出し、その応答を読み取れるようにしたい。API のサーバ側で行う設定として、最も適切なものはどれか。",
+    "choices": [
+      "API の応答に Access-Control-Allow-Origin ヘッダーを付け、値に https://www.example.jp を指定する。",
+      "API が返す cookie に HttpOnly 属性を付け、ページの JavaScript から応答を読めるようにする。",
+      "API のサーバの DNS の名前を、www.example.jp の別名（CNAME）として登録し直す。",
+      "API への通信を、暗号化しない HTTP の 80 番に変え、TLS の手順を省いたぶん軽くして応答を返す。"
+    ],
+    "answer": 0,
+    "stemPlain": "ブラウザが別のサイトの応答を読むのを止めている制限を、API の持ち主が自分のページにだけゆるめる方法を選ぶ問題。",
+    "explanation": "ブラウザは、あるオリジン（スキーム・ホスト・ポートの組）のスクリプトが、別のオリジンの応答を読むことを制限している。www.example.jp と api.example.jp はホストが違うので別のオリジン。CORS（Cross-Origin Resource Sharing）は、応答に Access-Control-Allow-Origin を付けて、どのオリジンなら共有してよいかを応答の側が宣言する仕組み（Fetch Standard）。許可する側が明示する（オプトイン）形なので、API のサーバに設定する。",
+    "whyWrong": [
+      null,
+      "HttpOnly は、cookie を JavaScript から読めなく（隠す）するための属性で、別のオリジンの応答を読む許可にはならない。",
+      "DNS の別名は名前とアドレスの対応の話で、ブラウザがオリジン（スキーム・ホスト・ポートの組）で判断する読み取りの制限は変わらない。",
+      "ポートやスキームを変えても、ページとは別のオリジンのまま。しかも暗号化をやめると通信を盗み見られる。読み取りの許可にはならない。"
+    ],
+    "memoryTip": "CORS＝応答を出す側が Access-Control-Allow-Origin で『読んでよい相手』を名指しする。",
+    "concepts": [
+      "C-A1-19-048",
+      "C-A1-19-047"
+    ],
+    "sources": [
+      {
+        "title": "WHATWG Fetch Standard 3.3 CORS protocol",
+        "url": "https://fetch.spec.whatwg.org/#http-cors-protocol"
+      },
+      {
+        "title": "RFC 6265 HTTP State Management Mechanism",
+        "url": "https://www.rfc-editor.org/rfc/rfc6265.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-041",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク応用"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "API の作り方で、クライアントが1つの入口に『利用者 42 の名前と、最近の注文3件の金額だけ』のように欲しい項目を書いた問い合わせを送り、サーバがちょうどその形のデータを返す方式はどれか。",
+    "choices": [
+      "CoAP",
+      "GraphQL",
+      "REST",
+      "MQTT"
+    ],
+    "answer": 1,
+    "stemPlain": "欲しい項目を問い合わせの言葉で書いて送り、その項目だけを受け取る API の方式の名前を選ぶ問題。",
+    "explanation": "GraphQL は、クライアントが要る項目を問い合わせに書き、応答には頼んだものだけがちょうど入る、API のための問い合わせ言語（GraphQL の仕様書）。画面に要る項目を1回で集められ、要らない項目を受け取らずに済む。",
+    "whyWrong": [
+      "CoAP は、小さな IoT の機器のために UDP の上で HTTP に似た要求と応答をやり取りするプロトコル。問い合わせの言葉で欲しい項目を指定する API の方式ではない。",
+      null,
+      "REST は、データをリソースとして URL で指し、GET・POST・PUT・DELETE などの HTTP のメソッドで操作する設計の型。リソースごとに入口（URL）が分かれ、欲しい項目を問い合わせの言葉で書く形ではない。",
+      "MQTT は、仲介役（ブローカー）を通して、話題ごとにメッセージを出版・購読する IoT 向けの軽量プロトコル。欲しい項目を書いて API に問い合わせる方式ではない。"
+    ],
+    "memoryTip": "GraphQL＝欲しい形を書いて頼む。REST＝リソースごとの URL を HTTP のメソッドで操作。",
+    "concepts": [
+      "C-A1-19-050",
+      "C-A1-19-049"
+    ],
+    "sources": [
+      {
+        "title": "GraphQL Specification（October 2021）",
+        "url": "https://spec.graphql.org/October2021/"
+      },
+      {
+        "title": "Roy T. Fielding「Architectural Styles and the Design of Network-based Software Architectures」第5章 REST（2000年）",
+        "url": "https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-042",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク応用"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "取引先とファイルをやり取りするサーバを調べたところ、利用者名とパスワードが、回線の上を暗号化されずに流れていた。このサーバが使っているプロトコルとして、最も適切なものはどれか。",
+    "choices": [
+      "FTPS",
+      "HTTPS",
+      "FTP",
+      "SFTP"
+    ],
+    "answer": 2,
+    "stemPlain": "ファイルを送り受けするときに、パスワードまで暗号化せずに送ってしまう昔からのプロトコルを選ぶ問題。",
+    "explanation": "FTP（RFC 959）は、利用者名を USER、パスワードを PASS のコマンドで送り、ファイルの中身も含めて暗号化しない。制御の接続は TCP の 21 番。同じ回線を盗み見られると、パスワードがそのまま読まれる。名前の似た SFTP（SSH を使う）と FTPS（TLS を使う）は、どちらも暗号化する。",
+    "whyWrong": [
+      "FTPS は、FTP の通信を TLS で暗号化するやり方（RFC 4217）。パスワードは暗号化されて流れる。",
+      "HTTPS は、Web の通信を TLS で暗号化したもの。Web 経由でファイルを送り受けしても、パスワードは暗号化される。",
+      null,
+      "SFTP は、SSH の暗号化された接続の中でファイルを送り受けするプロトコル。利用者名やパスワードも暗号化された通り道を通る。"
+    ],
+    "memoryTip": "FTP＝平文、SFTP＝SSH で暗号化、FTPS＝TLS で暗号化。",
+    "concepts": [
+      "C-A1-19-051",
+      "C-A1-19-037"
+    ],
+    "sources": [
+      {
+        "title": "RFC 959 File Transfer Protocol (FTP)",
+        "url": "https://www.rfc-editor.org/rfc/rfc959.txt"
+      },
+      {
+        "title": "IETF Internet-Draft draft-ietf-secsh-filexfer-02 SSH File Transfer Protocol",
+        "url": "https://datatracker.ietf.org/doc/html/draft-ietf-secsh-filexfer-02"
+      },
+      {
+        "title": "RFC 4217 Securing FTP with TLS",
+        "url": "https://www.rfc-editor.org/rfc/rfc4217.txt"
+      },
+      {
+        "title": "RFC 9110 HTTP Semantics",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-043",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク応用"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "日本の IP 電話のうち、固定電話と同じ形の番号（0AB～J）を使う IP 電話の説明として、最も適切なものはどれか。",
+    "choices": [
+      "050 IP 電話と同じ品質の基準が使われ、番号の違いは料金の区別だけを表している。",
+      "通話のあいだは回線を1本占有する回線交換で声を運び、パケットには分けない。",
+      "声のパケットが届かなかったときは、すべて送り直してから再生するので、声が途切れない。",
+      "050 IP 電話よりも高いネットワーク品質と安定品質を、規則で求められている。"
+    ],
+    "answer": 3,
+    "stemPlain": "03 などで始まる番号の IP 電話が、050 で始まる IP 電話とどう違うかを選ぶ問題。",
+    "explanation": "総務省の資料（IP ネットワーク設備委員会 通信品質検討アドホックグループの報告）によると、事業用電気通信設備規則は、0AB～J IP 電話に、050 IP 電話よりも高いネットワーク品質（とくにパケット損失率）と安定品質を求めている。固定電話と同じ形の番号を使う以上、固定電話並みの品質を保つ、という考え方。",
+    "whyWrong": [
+      "総務省の資料によると、0AB～J IP 電話には 050 IP 電話よりも高いネットワーク品質と安定品質が求められている。番号を見れば品質の差が分かるようにしている。",
+      "回線を占有するのは昔の電話（回線交換）。IP 電話は、0AB～J でも 050 でも、声をパケットに分けて IP の網で運ぶ。",
+      "電話では、遅れて届いた声は使えないので、届かなかった声をすべて送り直すことはしない。パケットの消失や遅れが、声の途切れの原因になる。だから品質の基準でパケット損失率を決めている。",
+      null
+    ],
+    "memoryTip": "0AB～J IP 電話＝固定電話並みの品質を求められる。050 IP 電話＝基準がゆるい。",
+    "concepts": [
+      "C-A1-19-052"
+    ],
+    "sources": [
+      {
+        "title": "総務省 IP ネットワーク設備委員会 通信品質検討アドホックグループ 報告（0AB～J IP 電話と 050 IP 電話の品質基準）",
+        "url": "https://www.soumu.go.jp/main_content/000173852.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-044",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク応用"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "5G の網の作り方のうち、（ア）方式は、5G の基地局を、既存の 4G（LTE）の基地局とコアネットワークに組み合わせて使う。また、（イ）は、1つの物理的な網を、超低遅延・超高速など要件の違う複数の仮想的な網に切り分ける技術である。（ア）（イ）に入れる語の組合せとして、適切なものはどれか。",
+    "choices": [
+      "（ア）NSA　（イ）ネットワークスライシング",
+      "（ア）NSA　（イ）ビームフォーミング",
+      "（ア）SA　（イ）ネットワークスライシング",
+      "（ア）SA　（イ）ビームフォーミング"
+    ],
+    "answer": 0,
+    "stemPlain": "5G を 4G の設備に頼って始める作り方の名前と、1つの網を用途ごとに仮想的に分ける技術の名前を選ぶ問題。",
+    "explanation": "NSA（Non-Stand Alone）方式は、5G の基地局を 4G（LTE）の基地局とコアネットワークに組み合わせて使う構成で、網を入れ替えずに 5G の無線を使い始められる（3GPP の説明・総務省の白書）。ネットワークスライシングは、ネットワーク層を仮想的に薄切りにして別の層とする技術で、要求の違うサービスごとに通信を分けられる（総務省の白書）。",
+    "whyWrong": [
+      null,
+      "（イ）のビームフォーミングは、多数のアンテナ素子で電波の向きを絞って相手の端末へ向ける技術。網を用途ごとの仮想的な網に切り分ける技術ではない。",
+      "（ア）の SA（Stand Alone）方式は、5G の基地局を 5G 専用のコアネットワークにつなぎ、4G に頼らない作り方。4G の設備と組み合わせるのは NSA 方式。",
+      "（ア）の SA 方式は 4G に頼らない作り方で、（イ）のビームフォーミングは電波の向きを絞る技術。どちらも問題文の説明に当たらない。"
+    ],
+    "memoryTip": "NSA＝4G に乗っかる、SA＝5G だけで立つ。スライシング＝網を用途ごとに薄切り。",
+    "concepts": [
+      "C-A1-19-058",
+      "C-A1-19-057",
+      "C-A1-19-056",
+      "C-A1-19-062"
+    ],
+    "sources": [
+      {
+        "title": "総務省 令和2年版 情報通信白書「5Gの実現のために導入されている技術」",
+        "url": "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r02/html/nd111330.html"
+      },
+      {
+        "title": "3GPP「5G System Overview」（SA と NSA のアーキテクチャ）",
+        "url": "https://www.3gpp.org/technologies/5g-system-overview"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-045",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク応用"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "eSIM の説明として、最も適切なものはどれか。",
+    "choices": [
+      "電話番号を持たず、Wi-Fi の網だけを使って音声通話をするためのアプリの仕組み。",
+      "機器に組み込んだ部品に、事業者の契約の情報（プロファイル）を通信で書き込む。",
+      "自社では網を持たず、通信事業者の網を借りて携帯電話のサービスを提供する事業者の呼び名。",
+      "差し替えのカードを2枚同時に挿して、2つの事業者の網で同時に通信するための仕組み。"
+    ],
+    "answer": 1,
+    "stemPlain": "差し替えのカードではない SIM（eSIM）が、どんな仕組みかを選ぶ問題。",
+    "explanation": "GSMA（携帯電話の業界団体）の説明では、eSIM は、SIM を、機器に固定して組み込んだ安全な部品（セキュアエレメント）へ安全にダウンロードする方式。1台に複数の事業者のプロファイルを入れておき、遠隔で切り替えられる（同時に使えるのは1つ）。差し替えのカードが要らないので、IoT の機器にも向く。",
+    "whyWrong": [
+      "Wi-Fi で通話するアプリは、IP 電話の一種。eSIM は携帯電話の網に接続するための契約者の情報を入れる部品で、電話番号の有無とは関係ない。",
+      null,
+      "自社の網を持たず、MNO（移動体通信事業者）の網を借りてサービスを提供する事業者は MVNO（仮想移動体通信事業者）。SIM の仕組みの名前ではない。",
+      "GSMA の説明では、eSIM は1台に複数の事業者のプロファイルを入れて遠隔で切り替えられるが、同時に使えるのは1つ。差し替えのカードを挿す仕組みでもない。"
+    ],
+    "memoryTip": "eSIM＝契約の情報をダウンロードして書き込む組み込みの SIM。差し替え不要。",
+    "concepts": [
+      "C-A1-19-059",
+      "C-A1-19-054"
+    ],
+    "sources": [
+      {
+        "title": "GSMA「eSIM」",
+        "url": "https://www.gsma.com/solutions-and-impact/technologies/esim/"
+      },
+      {
+        "title": "総務省 MVNOに係る電気通信事業法及び電波法の適用関係に関するガイドラインの改定（MNO の説明）",
+        "url": "https://www.soumu.go.jp/menu_news/s-news/01kiban03_02001010.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-046",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク応用"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "電波の届きにくい家の中に置き、利用者の家のインターネット回線を通して通信事業者の網につながる、ごく小さな範囲の携帯電話の基地局はどれか。",
+    "choices": [
+      "無線アクセスネットワーク（RAN）",
+      "IEEE 802.11ah",
+      "フェムトセル",
+      "メッシュ Wi-Fi"
+    ],
+    "answer": 2,
+    "stemPlain": "家の中に置く、携帯電話用のとても小さい基地局の名前を選ぶ問題。",
+    "explanation": "NIST SP 800-187 によると、フェムトセルは家などに置く小さな基地局で、電波の弱い場所でも網に入れるようにする。端末は普通の基地局と同じようにつながり、フェムトセルは利用者の家のインターネット回線を通して事業者の中心の網へつながる。そのため、事業者の網への接続には IPsec での暗号化が義務づけられている。",
+    "whyWrong": [
+      "RAN は、基地局が集まって端末を通信事業者の網につなぐ部分全体の呼び名。家の中に置く1台の小さな基地局の名前ではない。",
+      "IEEE 802.11ah は、920MHz 帯を使う無線 LAN の規格。携帯電話の基地局ではない。",
+      null,
+      "メッシュ Wi-Fi は、複数の無線 LAN のアクセスポイントを網の目につなぎ、家じゅうを1つの Wi-Fi の網で覆う仕組み。携帯電話の基地局ではない。"
+    ],
+    "memoryTip": "フェムトセル＝家の中の小さな携帯の基地局（自宅の回線で事業者につながる）。",
+    "concepts": [
+      "C-A1-19-060",
+      "C-A1-19-043",
+      "C-A1-19-064"
+    ],
+    "sources": [
+      {
+        "title": "NIST SP 800-187 Guide to LTE Security（2017年12月）",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-187.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-047",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク応用"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "IoT の端末の電池を長持ちさせるため、待ち受けのあいだ基地局からの呼び出しを受信する間隔を、LTE の数秒から、数十分〜数時間まで広げる技術はどれか。",
+    "choices": [
+      "ビームフォーミング",
+      "ハンドオーバー",
+      "ネットワークスライシング",
+      "eDRX（拡張した間欠受信）"
+    ],
+    "answer": 3,
+    "stemPlain": "待ち受け中に耳を澄ます間隔を長くして電池を節約する技術の名前を選ぶ問題。",
+    "explanation": "総務省の資料によると、DRX（間欠受信）は、間欠的に信号を受信し、受信していない間は一部の機能を止めて消費電力を抑える技術。その受信の間隔を、LTE の最大 2.56 秒から、eMTC では最大 43 分、NB-IoT では最大 2.91 時間に広げるのが eDRX（extended Discontinuous Reception）。広げるほど電池は持つが、呼び出しに気づくまでは遅くなる。",
+    "whyWrong": [
+      "ビームフォーミングは、多数のアンテナ素子で電波の向きを相手の端末へ絞る技術。電波を効率よく使うためのもので、受信の間隔を広げる技術ではない。",
+      "ハンドオーバーは、移動中の端末が通信をつないだまま基地局を乗り換えること。待ち受けの受信の間隔とは関係ない。",
+      "ネットワークスライシングは、5G の網を用途ごとの仮想的な網に切り分ける技術。端末の電池を節約するための受信の工夫ではない。",
+      null
+    ],
+    "memoryTip": "間欠受信（DRX）＝ときどきだけ聞く。eDRX＝その間隔をさらに長く。",
+    "concepts": [
+      "C-A1-19-062",
+      "C-A1-19-063",
+      "C-A1-19-061",
+      "C-A1-19-057"
+    ],
+    "sources": [
+      {
+        "title": "総務省 新世代モバイル通信システム委員会「IoT時代の無線通信システムの検討状況」（平成29年3月31日。eDRX）",
+        "url": "https://www.soumu.go.jp/main_content/000477037.pdf"
+      },
+      {
+        "title": "総務省 令和2年版 情報通信白書「5Gの実現のために導入されている技術」",
+        "url": "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r02/html/nd111330.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-048",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク応用"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "920MHz 帯の電波を使い、ふつうの Wi-Fi（2.4GHz 帯・5GHz 帯）よりも遠くまで届く、IoT 向けの無線 LAN の規格はどれか。",
+    "choices": [
+      "IEEE 802.11ah",
+      "IEEE 802.11ax",
+      "IEEE 802.1Q",
+      "IEEE 802.3af"
+    ],
+    "answer": 0,
+    "stemPlain": "低い周波数の電波で遠くまで届く、IoT 向けの無線 LAN の規格の番号を選ぶ問題。",
+    "explanation": "総務省の報道資料（令和4年3月22日）は、920MHz 帯の小電力無線システムで、映像の伝送やファームウェアの更新のような広帯域の通信の需要が高まり、国際標準の規格として IEEE802.11ah が作られた、としている。周波数の低い電波は、遠くまで届きやすく、障害物も回り込みやすい。",
+    "whyWrong": [
+      null,
+      "IEEE 802.11ax（Wi-Fi 6）は、2.4GHz 帯・5GHz 帯などで、混んだ場所での効率を上げた無線 LAN の規格。920MHz 帯を使う規格ではない。",
+      "IEEE 802.1Q は、スイッチの中で網を VLAN に分け、フレームにタグを入れる規格。無線の規格ではない。",
+      "IEEE 802.3af は、LAN ケーブルで機器に電力を送る PoE の規格。無線の規格ではない。"
+    ],
+    "memoryTip": "802.11ah＝920MHz 帯の無線 LAN（遠くまで届く IoT 向け）。802.11ax＝Wi-Fi 6。",
+    "concepts": [
+      "C-A1-19-064",
+      "C-A1-19-063",
+      "C-A1-19-041",
+      "C-A1-19-024"
+    ],
+    "sources": [
+      {
+        "title": "総務省 報道資料「920MHz帯小電力無線システムの広帯域化に係る技術的条件」（令和4年3月22日）",
+        "url": "https://www.soumu.go.jp/menu_news/s-news/01kiban14_02000540.html"
+      },
+      {
+        "title": "Wi-Fi Alliance「Wi-Fi CERTIFIED 6」（OFDMA・MU-MIMO）",
+        "url": "https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-6"
+      },
+      {
+        "title": "IEEE 802.1Q（IEEE 802.1 のページ。Virtual LANs and VLAN Bridges）",
+        "url": "https://www.ieee802.org/1/pages/802.1Q.html"
+      },
+      {
+        "title": "IEEE 802.3af DTE Power via MDI Task Force（IEEE 802.3 のページ）",
+        "url": "https://www.ieee802.org/3/af/"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-049",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク応用"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "工場の温度センサーが、『工場1/温度』という話題に測った値を送ると、その話題を登録しておいた監視画面とアラーム装置の両方に、仲介役のサーバを通して値が届く。センサーは、誰が受け取るかを知らなくてよい。この仕組みに使われる軽量プロトコルはどれか。",
+    "choices": [
+      "FTP",
+      "MQTT",
+      "CoAP",
+      "SNMP"
+    ],
+    "answer": 1,
+    "stemPlain": "センサーが話題ごとに値を出し、その話題を登録した相手に仲介役が配る、IoT 向けの通信の決まりの名前を選ぶ問題。",
+    "explanation": "MQTT（OASIS の標準 MQTT v5.0）は、軽く作りやすい出版・購読（publish/subscribe）型のメッセージのプロトコルで、TCP/IP の上で動く。仲介役のサーバ（ブローカー）が、出版されたメッセージを受け取り、その話題を購読している相手に配る。だから送る側のセンサーは、受け取る相手を知らなくてよい。",
+    "whyWrong": [
+      "FTP は、ファイルを送り受けするプロトコル。センサーの値を話題ごとに、登録した相手へ配る仕組みは持たない。",
+      null,
+      "CoAP は、UDP の上で、HTTP に似た要求と応答（GET など）を機器どうしでやり取りする軽量プロトコル。話題ごとに仲介役が配る出版・購読の形が基本ではない。",
+      "SNMP は、管理用の機器が、ルータやサーバの状態（MIB の項目の値）を問い合わせて監視するプロトコル。センサーの値を話題ごとに配る仕組みではない。"
+    ],
+    "memoryTip": "MQTT＝ブローカー経由の出版・購読（TCP）。CoAP＝UDP の上の要求と応答。",
+    "concepts": [
+      "C-A1-19-065",
+      "C-A1-19-063"
+    ],
+    "sources": [
+      {
+        "title": "OASIS MQTT Version 5.0（OASIS Standard）",
+        "url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html"
+      },
+      {
+        "title": "RFC 7252 The Constrained Application Protocol (CoAP)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7252.txt"
+      },
+      {
+        "title": "RFC 1157 A Simple Network Management Protocol (SNMP)",
+        "url": "https://www.rfc-editor.org/rfc/rfc1157.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-050",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク管理"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "ITU-T X.700 は、ネットワークの管理の仕事を5つの機能分野に分けている。（ア）は、異常な動作を見つけ、どこで起きたかを切り分け、直すことであり、（イ）は、統計の情報を集め、記録をたどって、網の資源や通信がどれだけよく働いているかを評価することである。（ア）（イ）に入れる語の組合せとして、適切なものはどれか。",
+    "choices": [
+      "（ア）構成管理　（イ）性能管理",
+      "（ア）構成管理　（イ）課金管理",
+      "（ア）障害管理　（イ）性能管理",
+      "（ア）障害管理　（イ）課金管理"
+    ],
+    "answer": 2,
+    "stemPlain": "ネットワークを運用する仕事のうち、『壊れたら見つけて直す』仕事と、『どれだけよく動いているかを測る』仕事の名前を選ぶ問題。",
+    "explanation": "ITU-T X.700 は、OSI の管理の機能分野を、障害管理（fault）・課金管理（accounting）・構成管理（configuration）・性能管理（performance）・セキュリティ管理（security）の5つに分けている（頭文字で FCAPS）。X.700 は、障害管理を『異常な動作の検出・切り分け・修正』、性能管理を『資源のふるまいと通信の有効性を評価できるようにする』もので、統計の情報を集め、状態の履歴の記録を保って調べることを含む、と説明している。",
+    "whyWrong": [
+      "（ア）の構成管理（configuration）は、機器の設定値を決め、状態の情報を集め、構成を変える管理。異常を見つけて直す管理ではない。",
+      "（ア）の構成管理は設定とつながりを決める管理、（イ）の課金管理は使った量の記録。どちらも問題文の説明に当たらない。",
+      null,
+      "（イ）の課金管理（accounting）は、網の資源をどれだけ使ったかを記録して、費用や使用量を割り当てる管理。網がどれだけよく働いているかを評価する管理ではない。"
+    ],
+    "memoryTip": "FCAPS：F 障害（見つけて直す）、C 構成（設定とつながり）、P 性能（測って評価）、A 課金、S セキュリティ。",
+    "concepts": [
+      "C-A1-19-066",
+      "C-A1-19-067"
+    ],
+    "sources": [
+      {
+        "title": "ITU-T X.700（09/92）Management framework for Open Systems Interconnection (OSI) for CCITT applications",
+        "url": "https://www.itu.int/rec/T-REC-X.700-199209-I/en"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-051",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク管理"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "トンネリングの説明として、最も適切なものはどれか。",
+    "choices": [
+      "複数の物理的な線を束ねて1本の論理的な線にし、速さを足し合わせて、1本が切れても通信を続けること。",
+      "送信元の IP アドレスとポート番号を書き換え、1つのグローバルアドレスを複数の機器で分け合うこと。",
+      "網の制御の働きと転送の働きを分け、ソフトウェアのコントローラから網全体の転送をまとめて決めること。",
+      "あるプロトコルのパケットを丸ごと別のプロトコルのパケットの中身として包み、別の網の上を運ぶこと。"
+    ],
+    "answer": 3,
+    "stemPlain": "ネットワークの『トンネル』が何をすることかを選ぶ問題。",
+    "explanation": "NIST の用語集は、トンネリングを『あるプロトコルのパケットを、別のプロトコルのパケットの中身に入れて運ぶこと』とし、ある網が別の網の接続を使ってデータを送れるようにする、と書いている。例：IP in IP（RFC 2003）、GRE（RFC 2784）、IPsec のトンネルモード（RFC 4301）。包むだけで暗号化するとは限らない（GRE や IP in IP は暗号化しない）。",
+    "whyWrong": [
+      "線を束ねて1本の論理的な線にするのはリンクアグリゲーション（IEEE 802.1AX）。パケットを別のパケットで包むトンネリングとは別。",
+      "アドレスとポート番号を書き換えて1つのアドレスを分け合うのは NAPT（IP マスカレード）。パケットを包まず、ヘッダーの値を書き換える。",
+      "制御と転送を分けてコントローラから集中して制御するのは SDN。トンネリングは、パケットを包んで運ぶことそのもの。",
+      null
+    ],
+    "memoryTip": "トンネリング＝包んで運ぶ。暗号化は別（IPsec や TLS を足す）。",
+    "concepts": [
+      "C-A1-19-068",
+      "C-A1-19-010",
+      "C-A1-19-007",
+      "C-A1-19-069"
+    ],
+    "sources": [
+      {
+        "title": "NIST CSRC Glossary: tunneling",
+        "url": "https://csrc.nist.gov/glossary/term/tunneling"
+      },
+      {
+        "title": "RFC 2003 IP Encapsulation within IP",
+        "url": "https://www.rfc-editor.org/rfc/rfc2003.txt"
+      },
+      {
+        "title": "RFC 2784 Generic Routing Encapsulation (GRE)",
+        "url": "https://www.rfc-editor.org/rfc/rfc2784.txt"
+      },
+      {
+        "title": "RFC 3022 Traditional IP Network Address Translator (Traditional NAT)",
+        "url": "https://www.rfc-editor.org/rfc/rfc3022.txt"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-19-052",
+    "syllabus": [
+      "デジタル技術",
+      "ネットワーク",
+      "ネットワーク管理"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "本社と全国の支店を結ぶ網で、閉域網とインターネット回線の両方を引き、その上に仮想的な網を重ねた。本部の管理画面から方針を配り、テレビ会議は閉域網へ、クラウドのメールは支店のインターネット回線から直接出すように、アプリごとに使う回線を決めている。この仕組みはどれか。",
+    "choices": [
+      "SD-WAN",
+      "NFV",
+      "リンクアグリゲーション",
+      "IEEE 802.1Q"
+    ],
+    "answer": 0,
+    "stemPlain": "拠点どうしを結ぶ広い網を、ソフトウェアでまとめて制御し、アプリごとに回線を選ぶ仕組みの名前を選ぶ問題。",
+    "explanation": "SD-WAN（Software-Defined WAN）は、拠点どうしを結ぶ広域の網（WAN）を、ソフトウェアで集中して制御する仕組み。下に複数の回線（アンダーレイ）を並べ、その上に仮想の網（オーバーレイ）を作り、方針に沿ってアプリごとに回線を選ぶ。MEF（いまは Mplify Alliance）は SD-WAN のサービスの世界標準 MEF 70 を定め、標準化したオーバーレイとアンダーレイの組み合わせとして説明している。",
+    "whyWrong": [
+      null,
+      "NFV は、ルータやファイアウォールなどの網の機能を、専用の機械ではなく汎用のサーバの上のソフトウェアで動かす考え方。拠点の間で回線をアプリごとに選び分ける仕組みの名前ではない。",
+      "リンクアグリゲーションは、同じ機器どうしの間の複数の線を束ねて1本の論理的な線にする技術。種類の違う回線の上に仮想的な網を重ね、アプリごとに使い分けるものではない。",
+      "IEEE 802.1Q は、LAN の中をタグで VLAN に分ける規格。拠点どうしを結ぶ広域の網を、方針に沿ってまとめて制御する仕組みではない。"
+    ],
+    "memoryTip": "SD-WAN＝拠点の間の回線をソフトウェアでまとめて操り、アプリごとに道を選ぶ。",
+    "concepts": [
+      "C-A1-19-071",
+      "C-A1-19-069",
+      "C-A1-19-068",
+      "C-A1-19-070",
+      "C-A1-19-010",
+      "C-A1-19-024"
+    ],
+    "sources": [
+      {
+        "title": "Mplify Alliance（旧 MEF）「SD-WAN」（MEF 70）",
+        "url": "https://www.mef.net/service-standards/overlay-services/sd-wan/"
+      },
+      {
+        "title": "ETSI Network Functions Virtualisation – Introductory White Paper（2012年10月）",
+        "url": "https://portal.etsi.org/NFV/NFV_White_Paper.pdf"
+      }
+    ],
+    "status": "verified"
+  }
+]

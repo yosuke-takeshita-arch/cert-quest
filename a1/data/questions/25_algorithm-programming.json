@@ -1,0 +1,3640 @@
+[
+  {
+    "id": "A1-25-001",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "コンピュータによる伝票処理システムがある。このシステムは，伝票データをためる待ち行列をもち，M/M/1の待ち行列モデルが適用できるものとする。平均待ち時間がT秒以上となるのは，システムの利用率が少なくとも何％以上となったときか。ここで，伝票データをためる待ち行列の特徴は次のとおりである。\n・伝票データは，ポアソン分布に従って到着する。\n・伝票データをためる数に制限はない。\n・1件の伝票データの処理時間は，平均T秒の指数分布に従う。",
+    "choices": [
+      "33",
+      "50",
+      "67",
+      "80"
+    ],
+    "answer": 1,
+    "stemPlain": "1台の窓口で伝票を1件ずつ処理し、待っている伝票は列に並ぶ。1件の処理に平均T秒かかるとき、列で待つ時間の平均がT秒以上になるのは、窓口が忙しい割合（利用率）が何％以上のときかを問う。",
+    "explanation": "M/M/1 は、到着がでたらめ（ポアソン到着）、処理時間もばらつく（指数分布）、窓口が1つ、という待ち行列のモデル。このモデルでは、列で待つ時間の平均（処理を受けている時間は含まない）は、ことばの式で「平均待ち時間 ＝ 利用率 ÷（1 － 利用率）× 平均処理時間」になる。利用率をρ（ロー）と書くと W ＝ ρ／(1－ρ) × T。問題は W ≧ T となる条件なので、ρ／(1－ρ) × T ≧ T。両辺を T で割ると ρ／(1－ρ) ≧ 1、つまり ρ ≧ 1－ρ、2ρ ≧ 1、ρ ≧ 0.5。利用率が50％で、待ち時間の平均がちょうど処理時間と同じ T 秒になる。例：T＝2秒で利用率50％なら、待ち時間は 0.5÷0.5×2＝2秒。",
+    "whyWrong": [
+      "33％は、ρ／(1－ρ)＝0.33÷0.67≒0.5 となり、待ち時間の平均は処理時間の約半分（T＝2秒なら約1秒）にしかならない。T秒には届かない。",
+      null,
+      "67％は、ρ／(1－ρ)＝0.67÷0.33≒2 で、待ち時間の平均は処理時間の約2倍（2T）。T秒以上ではあるが、問いは『少なくとも何％以上』なので、T秒に届く最小の利用率である50％のほうが答え。",
+      "80％は、ρ／(1－ρ)＝0.8÷0.2＝4 で、待ち時間の平均は 4T。これも T 以上だが、最小の値ではない。利用率が高いほど待ち時間が急に延びることの例になる。"
+    ],
+    "memoryTip": "M/M/1 の待ち時間＝ρ/(1−ρ)×処理時間。ρ＝0.5 で「待ち＝処理」。0.8 で4倍、0.9 で9倍。",
+    "concepts": [
+      "C-A1-25-015"
+    ],
+    "pastExam": {
+      "year": "令和7年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 1,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和7年度 秋期 高度試験 午前Ⅰ 問題冊子（問1）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和7年度 秋期 高度試験 午前Ⅰ 解答例（問1：イ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "MIT OpenCourseWare 2.854 Introduction to Manufacturing Systems（Fall 2016）M/M/1 Queue",
+        "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-002",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "異なるn個のデータが昇順に整列された表がある。この表をm個のデータごとのブロックに分割し，各ブロックの最後尾のデータだけを線形探索することによって，目的のデータの存在するブロックを探し出す。次に，当該ブロック内を線形探索して目的のデータを探し出す。このときの平均比較回数を表す式はどれか。ここで，mは十分に大きく，nはmの倍数とし，目的のデータは必ず表の中に存在するものとする。",
+    "choices": [
+      "m＋n／m",
+      "m／2＋n／(2m)",
+      "n／m",
+      "n／(2m)"
+    ],
+    "answer": 1,
+    "stemPlain": "小さい順に並んだ n 個のデータを m 個ずつの箱（ブロック）に分ける。まず各箱の最後のデータだけを先頭から順に見て目的の箱を決め、次にその箱の中を先頭から順に見る。比べる回数の平均を表す式を選ぶ。",
+    "explanation": "2段に分けて数える。①箱を探す段：箱は n／m 個ある。各箱の最後尾を先頭から順に比べ、目的のデータが入っている箱で止まる。目的の箱はどれも同じくらいの確率なので、平均すると箱の数の半分、(n／m)÷2 ＝ n／(2m) 回比べる。②箱の中を探す段：箱には m 個あり、先頭から順に比べると、平均して半分の m／2 回で見つかる。合わせて m／2 ＋ n／(2m)。例：n＝10,000、m＝100 なら、箱は100個で①は平均50回、②は平均50回、合計100回。全部を先頭から順に見る線形探索の平均 n／2＝5,000回より大きく減る。※本試験の選択肢は分数の式で印刷されている。アプリでは1行で書き、分母の 2m を括弧で囲んだため、出典に『一部改変』を付けている（印刷どおりの形は問題文の下の図）。",
+    "whyWrong": [
+      "m＋n／m は、①の箱探しで最後の箱まで全部比べ（n／m 回）、②でも箱の中を全部比べた（m 回）ときの、いちばん多い回数（最悪の場合）。問いは平均なので、どちらも半分になる。",
+      null,
+      "n／m は箱の数そのもので、①で最後の箱まで全部比べたときの回数。平均なら半分になり、しかも②の箱の中を探す回数が入っていない。",
+      "n／(2m) は①の箱探しの平均だけ。目的の箱が分かったあと、その箱の中を探す②の m／2 回が抜けている。"
+    ],
+    "memoryTip": "2段の探索は「段ごとに平均＝半分」を足す。箱探し n/(2m)＋箱の中 m/2。",
+    "concepts": [
+      "C-A1-25-051",
+      "C-A1-25-021"
+    ],
+    "stemFigures": [
+      "fig-a1-algo-r07a-q03"
+    ],
+    "pastExam": {
+      "year": "令和7年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 3,
+      "modified": true
+    },
+    "sources": [
+      {
+        "title": "IPA 令和7年度 秋期 高度試験 午前Ⅰ 問題冊子（問3）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和7年度 秋期 高度試験 午前Ⅰ 解答例（問3：イ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「linear search」",
+        "url": "https://xlinux.nist.gov/dads/HTML/linearSearch.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-003",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "組込みシステムのプログラムで，放された状態では0になり，押された状態では1になるスイッチの値を読み込んでいる。このプログラムによって，スイッチの値は周期的に適切なタイミングで読み込まれ，チャタリング処理などの適切な処理が行われるものとし，aが今回の値で，bが前回の値とする。このスイッチが放された状態から押された状態に変化したことを検出するための論理式はどれか。ここで，“・”は論理積，“＋”は論理和，“￣”は論理否定を表す。",
+    "choices": [
+      "a・b̄",
+      "ā・b",
+      "a＋b̄",
+      "ā＋b"
+    ],
+    "answer": 0,
+    "stemPlain": "スイッチを読むたびに、今回の値 a と前回の値 b がある（押していれば1、放していれば0）。前回は放していて、今回は押している、という変化だけを見つける式を選ぶ。",
+    "explanation": "「放された状態から押された状態に変わった」は、前回 b＝0（放す）で、今回 a＝1（押す）のこと。2つが両方そろったときだけ1にしたいので、論理積（・、かつ）を使う。b＝0 を「1のとき真」の形にするには否定を付けて b̄（b でない）とする。よって a・b̄。真理値表で確かめると、(a,b)＝(1,0) のときだけ 1・1＝1、(0,0)・(0,1)・(1,1) はどれも0になる。",
+    "whyWrong": [
+      null,
+      "ā・b は、今回 a＝0（放す）かつ前回 b＝1（押す）のときだけ1になる式。押された状態から放された状態への変化（指を離した瞬間）を見つける式で、向きが逆。",
+      "a＋b̄ は論理和（または）なので、今回押されているか、前回放されていたか、どちらか一方でも1になる。(a,b)＝(1,1)（押しっぱなし）や (0,0)（放しっぱなし）でも1になり、変化だけを見つけられない。",
+      "ā＋b も論理和で、(a,b)＝(0,0)・(0,1)・(1,1) の3通りで1になる。変化した瞬間を1つに絞れない。"
+    ],
+    "memoryTip": "「変化した瞬間」＝今回と前回の両方の条件をそろえる論理積。押した瞬間は 今回1・前回0 → a・b̄。",
+    "concepts": [
+      "C-A1-25-006",
+      "C-A1-25-005"
+    ],
+    "pastExam": {
+      "year": "令和7年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 7,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和7年度 秋期 高度試験 午前Ⅰ 問題冊子（問7）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和7年度 秋期 高度試験 午前Ⅰ 解答例（問7：ア）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "Python 標準ライブラリ operator — Standard operators as functions",
+        "url": "https://docs.python.org/3/library/operator.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-004",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "0≦x≦1の範囲で単調に増加する連続関数f(x)がf(0)＜0≦f(1)を満たすときに，区間内でf(x)＝0であるxの値を近似的に求めるアルゴリズムにおいて，（2）は何回実行されるか。\n\n〔アルゴリズム〕\n（1）x₀←0，x₁←1とする。\n（2）x←(x₀＋x₁)／2とする。\n（3）x₁－x＜0.001ならばxの値を近似値として終了する。\n（4）f(x)≧0ならばx₁←xとして，そうでなければx₀←xとする。\n（5）（2）に戻る。",
+    "choices": [
+      "10",
+      "20",
+      "100",
+      "1,000"
+    ],
+    "answer": 0,
+    "stemPlain": "0から1の範囲で、f(x)＝0 になる x を探す。範囲の真ん中を取り、答えがある側に範囲を半分ずつ縮めていく。範囲の幅が0.001未満になったら止まる。真ん中を取る手順（2）を何回行うかを問う。",
+    "explanation": "この手順は二分法。（2）で範囲の真ん中 x を取り、（3）で「右端 x₁ と真ん中 x の差」を調べ、（4）で答えのある側に範囲を縮める。範囲の幅は（2）を1回行うごとに半分になる。最初の範囲は 0〜1（幅1）。1回目の（2）では x＝0.5 で、x₁－x＝1－0.5＝0.5。つまり k 回目の（2）を行った直後の x₁－x は、幅1を k 回半分にした 1÷2ᵏ になる。止まる条件は 1÷2ᵏ ＜ 0.001、つまり 2ᵏ ＞ 1,000。2⁹＝512 では足りず、2¹⁰＝1,024 で初めて1,000を超える。よって（2）は10回行われる。10回目の（2）のあとの（3）で 1÷1,024≒0.00098＜0.001 となって終わる。※本試験の（2）の式は分数で印刷されている。アプリでは1行で書き、分子に括弧を付け、添字は小さな数字で書いたため、出典に『一部改変』を付けている（印刷どおりの形は問題文の下の図）。",
+    "whyWrong": [
+      null,
+      "20回は、2²⁰（約100万）分の1まで幅を縮めた回数で、0.000001 程度の細かさまで求めることになる。0.001 未満なら 2¹⁰＝1,024 で足りるので、10回目で止まる。",
+      "100回は、幅を1回に0.01ずつ同じ量だけ減らすと考えたときの回数に近い。二分法は毎回半分に縮めるので、減り方は一定の量ではなく割合で、回数はずっと少なくて済む。",
+      "1,000回は、幅1を0.001ずつ等しく区切って端から順に調べる（線形に探す）ときの回数。範囲を半分ずつにする二分法では、回数は 1,000 の2を底とする対数（約10）になる。"
+    ],
+    "memoryTip": "二分法の回数は「2ⁿ が 1/精度 を超える最小の n」。0.001 なら 2¹⁰＝1,024 で10回。",
+    "concepts": [
+      "C-A1-25-013",
+      "C-A1-25-012"
+    ],
+    "stemFigures": [
+      "fig-a1-algo-r07h-q01"
+    ],
+    "pastExam": {
+      "year": "令和7年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 1,
+      "modified": true
+    },
+    "sources": [
+      {
+        "title": "IPA 令和7年度 春期 高度試験 午前Ⅰ 問題冊子（問1）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和7年度 春期 高度試験 午前Ⅰ 解答例（問1：ア）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「binary search」",
+        "url": "https://xlinux.nist.gov/dads/HTML/binarySearch.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-005",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "データ構造"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "A，B，Cの順序で入力されるデータがある。各データについてスタックへの挿入と取出しを1回ずつ行うことができる場合，データの出力順序は何通りあるか。",
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "stemPlain": "A、B、C の順に届くデータを、1つの口から出し入れする入れ物（スタック）に入れたり出したりする。どのデータも入れるのと出すのは1回ずつ。出てくる順番は全部で何通りあり得るかを問う。",
+    "explanation": "スタックは、最後に入れたものから先に出す（LIFO：Last In, First Out）入れ物。入れる順は A→B→C に決まっているが、いつ出すかは自由に選べる。全部書き出すと、①A入→A出→B入→B出→C入→C出で ABC、②A入→A出→B入→C入→C出→B出で ACB、③A入→B入→B出→A出→C入→C出で BAC、④A入→B入→B出→C入→C出→A出で BCA、⑤A入→B入→C入→C出→B出→A出で CBA。残る CAB は作れない。C を最初に出すには A と B がまだ中にあり、上にあるのは B なので、次に出せるのは B だけで A は出せないから。よって5通り。",
+    "whyWrong": [
+      "3通りは、入れてすぐ出す（ABC）、全部入れてから出す（CBA）など、目立つ出し方だけを数えた数。途中で出し入れを混ぜる ACB・BAC・BCA もある。",
+      "4通りは、5通りのうち1つを数え落とした数。たとえば B を先に出してから C を入れ、C・A の順に出す BCA は見落としやすい。",
+      null,
+      "6通りは、A・B・C の並べ方の全部（3×2×1）。スタックでは、上にある B を出さないと下の A は出せないので、C の次に A が出る CAB だけは作れない。"
+    ],
+    "memoryTip": "スタックで作れない並びは「大きいものの直後に、間を飛ばして小さいものが出る」形。3個なら CAB だけがダメで5通り。",
+    "concepts": [
+      "C-A1-25-027"
+    ],
+    "stemFigures": [
+      "fig-a1-algo-r07h-q03"
+    ],
+    "pastExam": [
+      {
+        "year": "令和7年度",
+        "period": "春期",
+        "exam": "情報処理安全確保支援士試験",
+        "part": "午前Ⅰ",
+        "no": 3,
+        "modified": false
+      },
+      {
+        "year": "令和3年度",
+        "period": "春期",
+        "exam": "情報処理安全確保支援士試験",
+        "part": "午前Ⅰ",
+        "no": 2,
+        "modified": false
+      }
+    ],
+    "sources": [
+      {
+        "title": "IPA 令和7年度 春期 高度試験 午前Ⅰ 問題冊子（問3）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和7年度 春期 高度試験 午前Ⅰ 解答例（問3：ウ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "IPA 令和3年度 春期 高度試験 午前Ⅰ 問題冊子（問2）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和3年度 春期 高度試験 午前Ⅰ 解答例（問2：ウ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「stack」",
+        "url": "https://xlinux.nist.gov/dads/HTML/stack.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-006",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "データ構造"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "式A＋B×Cの逆ポーランド表記法による表現として，適切なものはどれか。",
+    "choices": [
+      "＋×CBA",
+      "×＋ABC",
+      "ABC×＋",
+      "CBA＋×"
+    ],
+    "answer": 2,
+    "stemPlain": "A＋B×C という式を、演算子を数の後ろに書く書き方（逆ポーランド表記法）で書くとどうなるかを問う。",
+    "explanation": "逆ポーランド表記法（後置記法）は、演算子を、計算に使う2つの値の後ろに書く書き方。A＋B×C は、掛け算が先なので A＋(B×C)。まず B×C を後置にすると BC×。次に A と（BC×）を足すので、A の後ろに BC× を書き、最後に＋を置いて ABC×＋。確かめ方：左から読み、値はスタックに積み、演算子が来たら上の2つを取り出して計算して積み戻す。A、B、C を積み、×で B×C を計算して積み、＋で A＋(B×C) になる。",
+    "whyWrong": [
+      "＋×CBA は、演算子を先に書く前置記法（ポーランド表記法）のような形だが、値の順が逆になっている。正しい前置記法なら ＋A×BC。",
+      "×＋ABC は、演算子を先に書く前置記法として読むと ×(＋AB)C、つまり (A＋B)×C を表す。掛け算を先に行う元の式とは計算の順が違う。",
+      null,
+      "CBA＋× は、後ろから読むと C、B、A を積み、＋で B＋A、×で C×(B＋A) を計算する式になる。足し算が先になり、元の式とは違う。"
+    ],
+    "memoryTip": "後置記法は「値を並べて、演算子はあと」。先に計算する部分（B×C→BC×）から作り、外側の演算子を最後に置く。",
+    "concepts": [
+      "C-A1-25-029",
+      "C-A1-25-027"
+    ],
+    "pastExam": {
+      "year": "令和6年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 2,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和6年度 秋期 高度試験 午前Ⅰ 問題冊子（問2）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和6年度 秋期 高度試験 午前Ⅰ 解答例（問2：ウ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「stack」",
+        "url": "https://xlinux.nist.gov/dads/HTML/stack.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-007",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "自然数をキーとするデータを，ハッシュ表を用いて管理する。キーxのハッシュ関数h(x)を\nh(x)＝x mod n\nとすると，任意のキーaとbが衝突する条件はどれか。ここで，nはハッシュ表の大きさであり，x mod nはxをnで割った余りを表す。",
+    "choices": [
+      "a＋bがnの倍数",
+      "a－bがnの倍数",
+      "nがa＋bの倍数",
+      "nがa－bの倍数"
+    ],
+    "answer": 1,
+    "stemPlain": "データの置き場所を「キーを表の大きさ n で割った余り」で決める。2つのキー a と b が同じ置き場所に当たってしまう（衝突する）のは、どんなときかを問う。",
+    "explanation": "衝突は、違うキーが同じハッシュ値（置き場所）になること。h(a)＝h(b) は「a と b を n で割った余りが等しい」ということ。a＝q₁n＋r、b＝q₂n＋r（r は同じ余り）と書けるので、引き算すると a－b＝(q₁－q₂)n となり、a－b は n の倍数になる。逆に a－b が n の倍数なら余りは等しい。例：n＝7 で a＝23、b＝9 なら、23÷7＝3余り2、9÷7＝1余り2 で衝突する。差 23－9＝14 は7の倍数。",
+    "whyWrong": [
+      "a＋b が n の倍数になるのは、余りを足すと n（または0）になるとき。例：n＝7、a＝3、b＝4 なら和は7だが、余りは3と4で別の場所になり、衝突しない。",
+      null,
+      "n が a＋b の倍数というのは、表の大きさが和で割り切れるということで、余りが等しいかとは関係が無い。例：n＝8、a＝1、b＝3 なら 8 は 4 の倍数だが、余りは1と3で衝突しない。",
+      "n が a－b の倍数というのは、差が n の約数になるということ。例：n＝8、a＝5、b＝3 なら差2は8を割り切るが、余りは5と3で衝突しない。向きが逆で、正しくは差が n の倍数。"
+    ],
+    "memoryTip": "余りが同じ⇔差が割る数の倍数。「x mod n で衝突」→「a－b が n の倍数」。",
+    "concepts": [
+      "C-A1-25-053",
+      "C-A1-25-054"
+    ],
+    "pastExam": [
+      {
+        "year": "令和6年度",
+        "period": "秋期",
+        "exam": "情報処理安全確保支援士試験",
+        "part": "午前Ⅰ",
+        "no": 3,
+        "modified": false
+      },
+      {
+        "year": "令和4年度",
+        "period": "秋期",
+        "exam": "情報処理安全確保支援士試験",
+        "part": "午前Ⅰ",
+        "no": 3,
+        "modified": false
+      }
+    ],
+    "sources": [
+      {
+        "title": "IPA 令和6年度 秋期 高度試験 午前Ⅰ 問題冊子（問3）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和6年度 秋期 高度試験 午前Ⅰ 解答例（問3：イ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "IPA 令和4年度 秋期 高度試験 午前Ⅰ 問題冊子（問3）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和4年度 秋期 高度試験 午前Ⅰ 解答例（問3：イ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「hash table」",
+        "url": "https://xlinux.nist.gov/dads/HTML/hashtab.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「collision」",
+        "url": "https://xlinux.nist.gov/dads/HTML/collision.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-008",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "手続型言語のコンパイラがコード生成までに行う処理のうち，最後に行うものはどれか。",
+    "choices": [
+      "意味解析",
+      "構文解析",
+      "最適化",
+      "字句解析"
+    ],
+    "answer": 2,
+    "stemPlain": "手続型言語（C などの、命令を順に書く言語）のプログラムを機械の命令に翻訳するコンパイラが、命令を作る（コード生成）より前に行う処理のうち、いちばん最後に行うものを問う。",
+    "explanation": "コンパイラは、ふつう次の順で処理する。①字句解析：文字の並びを、名前・数・記号などの単語（トークン）に区切る。②構文解析：単語の並びが文法に合っているかを調べ、文の組み立て（構文木）を作る。③意味解析：型が合っているか、名前が宣言されているかなど、意味のつじつまを確かめる。④最適化：同じ計算をまとめる、使わない命令を消すなど、速く小さく動くように直す。⑤コード生成：機械の命令を作る。よってコード生成の直前、最後に行うのは最適化。IPA の応用情報技術者試験のシラバスも、コンパイルの過程として字句解析・構文解析・意味解析・コード生成・最適化を挙げている。",
+    "whyWrong": [
+      "意味解析は、構文解析で作った構文木について、変数の型が合っているかなどを確かめる段階。最適化より前に行う。",
+      "構文解析は、字句解析で区切った単語の並びが文法どおりかを調べ、文の構造を組み立てる段階。意味解析より前。",
+      null,
+      "字句解析は、プログラムの文字の並びを単語に区切る、コンパイラの最初の段階。最後ではない。"
+    ],
+    "memoryTip": "字句→構文→意味→最適化→コード生成。「字・構・意・最・コ」。",
+    "concepts": [
+      "C-A1-25-020",
+      "C-A1-25-019"
+    ],
+    "pastExam": {
+      "year": "令和6年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 7,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和6年度 秋期 高度試験 午前Ⅰ 問題冊子（問7）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和6年度 秋期 高度試験 午前Ⅰ 解答例（問7：ウ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-009",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "ATM（現金自動預払機）が1台ずつ設置してある二つの支店を統合し，統合後の支店にはATMを1台設置する。統合後のATMの平均待ち時間を求める式はどれか。ここで，待ち時間はM/M/1の待ち行列モデルに従い，平均待ち時間にはサービス時間を含まず，ATMを1台に統合しても十分に処理できるものとする。\n\n〔条件〕\n（1）統合後の平均サービス時間：Tₛ\n（2）統合前のATMの利用率：両支店ともρ\n（3）統合後の利用者数：統合前の両支店の利用者数の合計",
+    "choices": [
+      "ρ／(1－ρ)×Tₛ",
+      "ρ／(1－2ρ)×Tₛ",
+      "2ρ／(1－ρ)×Tₛ",
+      "2ρ／(1－2ρ)×Tₛ"
+    ],
+    "answer": 3,
+    "stemPlain": "ATM が1台ずつある2つの支店をまとめ、1台の ATM に2支店分の客が来るようにする。まとめる前はどちらの ATM も忙しい割合（利用率）がρだった。まとめた後の、客が待つ時間の平均の式を選ぶ。",
+    "explanation": "利用率は「客が来る割合 × 1人の平均の処理時間」。まとめた後は客の数が2支店の合計で2倍になり、1人の処理時間は同じなので、利用率は 2ρ になる。M/M/1 の平均待ち時間（処理の時間を含まない）は「利用率 ÷（1 － 利用率）× 平均サービス時間」。ここに利用率 2ρ を入れると 2ρ／(1－2ρ) × Tₛ。例：ρ＝0.3 なら、まとめる前の待ちは 0.3÷0.7×Tₛ≒0.43Tₛ、まとめた後は 0.6÷0.4×Tₛ＝1.5Tₛ で、3倍以上に延びる。※本試験の選択肢は分数の式で印刷されている。アプリでは1行で書き、分母を括弧で囲み、添字は小さな文字で書いたため、出典に『一部改変』を付けている（印刷どおりの形は問題文の下の図）。",
+    "whyWrong": [
+      "ρ／(1－ρ)×Tₛ は、まとめる前の1台の ATM の待ち時間の式。客が2倍になって利用率が 2ρ に上がったことを入れていない。",
+      "ρ／(1－2ρ)×Tₛ は、分母だけを 2ρ に直し、分子を ρ のまま残した式。式の中の利用率は、分子も分母も同じ 2ρ にそろえる。",
+      "2ρ／(1－ρ)×Tₛ は、分子だけを 2ρ にし、分母を 1－ρ のまま残した式。分母の 1－利用率 も 1－2ρ にする。",
+      null
+    ],
+    "memoryTip": "窓口をまとめて客が2倍→利用率も2倍。式の ρ をまるごと 2ρ に置き換える。",
+    "concepts": [
+      "C-A1-25-015"
+    ],
+    "stemFigures": [
+      "fig-a1-algo-r06h-q01"
+    ],
+    "pastExam": {
+      "year": "令和6年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 1,
+      "modified": true
+    },
+    "sources": [
+      {
+        "title": "IPA 令和6年度 春期 高度試験 午前Ⅰ 問題冊子（問1）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和6年度 春期 高度試験 午前Ⅰ 解答例（問1：エ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "MIT OpenCourseWare 2.854 Introduction to Manufacturing Systems（Fall 2016）M/M/1 Queue",
+        "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-010",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "符号長7ビット，情報ビット数4ビットのハミング符号による誤り訂正の方法を，次のとおりとする。\n受信した7ビットの符号語x₁ x₂ x₃ x₄ x₅ x₆ x₇（xₖ＝0又は1）に対して\nc₀＝x₁＋x₃＋x₅＋x₇\nc₁＝x₂＋x₃＋x₆＋x₇\nc₂＝x₄＋x₅＋x₆＋x₇\n（いずれもmod 2での計算）\nを計算し，c₀，c₁，c₂の中に少なくとも一つは0でないものがある場合には，\ni＝c₀＋c₁×2＋c₂×4\nを求めて，左からiビット目を反転することによって誤りを訂正する。\n受信した符号語が1000101であった場合，誤り訂正後の符号語はどれか。",
+    "choices": [
+      "1000001",
+      "1000101",
+      "1001101",
+      "1010101"
+    ],
+    "answer": 3,
+    "stemPlain": "7ビットの符号を受け取ったら、決められた3つの足し算（2で割った余り）で c₀・c₁・c₂ を計算し、どこか0でなければ、c₀＋c₁×2＋c₂×4 番目のビットを反転して誤りを直す。1000101 を受け取ったとき、直した後の符号を問う。",
+    "explanation": "受信語 1000101 を左から x₁＝1、x₂＝0、x₃＝0、x₄＝0、x₅＝1、x₆＝0、x₇＝1 とする。c₀＝x₁＋x₃＋x₅＋x₇＝1＋0＋1＋1＝3、2で割った余りは1。c₁＝x₂＋x₃＋x₆＋x₇＝0＋0＋0＋1＝1。c₂＝x₄＋x₅＋x₆＋x₇＝0＋1＋0＋1＝2、余りは0。0でないものがあるので i＝c₀＋c₁×2＋c₂×4＝1＋2＋0＝3。左から3ビット目（0）を反転して1にすると 1010101。確かめ：1010101 で計算し直すと c₀＝1＋1＋1＋1＝4→0、c₁＝0＋1＋0＋1＝2→0、c₂＝0＋1＋0＋1＝2→0 で、全部0になり誤りが無い。",
+    "whyWrong": [
+      "1000001 は、左から5ビット目を反転した符号。計算した i は3なので、反転するのは3ビット目。1000001 で c を計算し直すと c₁＝1、c₂＝1 となり、0にならない（直っていない）。",
+      "1000101 は受け取った符号のまま。c₀ と c₁ が1で0でないので、誤りがあり、直す必要がある。",
+      "1001101 は、左から4ビット目を反転した符号。i＝c₀＋c₁×2＋c₂×4＝1＋2＋0＝3 なので4ではない。1001101 で計算し直すと c₀・c₁・c₂ がすべて1になり、直っていない。",
+      null
+    ],
+    "memoryTip": "ハミング符号は「検査の結果をつなげた数＝誤りの位置」。c₀＋c₁×2＋c₂×4 を出して、その位置を反転。",
+    "concepts": [
+      "C-A1-25-016"
+    ],
+    "pastExam": {
+      "year": "令和6年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 2,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和6年度 春期 高度試験 午前Ⅰ 問題冊子（問2）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和6年度 春期 高度試験 午前Ⅰ 解答例（問2：エ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-011",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "データ構造"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "各ノードがもつデータを出力する再帰処理f(ノードn)を定義した。この処理を，図の2分木の根（最上位のノード）から始めたときの出力はどれか。\n\n〔f(ノードn)の定義〕\n1．ノードnの右に子ノードrがあれば，f(ノードr)を実行\n2．ノードnの左に子ノードlがあれば，f(ノードl)を実行\n3．再帰処理f(ノードr)，f(ノードl)を未実行の子ノード，又は子ノードがなければ，ノード自身がもつデータを出力\n4．終了",
+    "choices": [
+      "＋÷－ED×CBA",
+      "ABC×DE－÷＋",
+      "E－D÷C×B＋A",
+      "ED－CB×÷A＋"
+    ],
+    "answer": 3,
+    "stemPlain": "図の木の一番上から始めて、「右の子を先に処理し、次に左の子を処理し、最後に自分のデータを出す」を、子についても同じように繰り返す。出てくる文字の順を問う。",
+    "explanation": "定義は「右の子 → 左の子 → 自分」の順。左右の順が逆なだけで、子を全部処理してから自分を出す後行順（後置順）と同じ形になる。根の＋から始めると：＋の右の子÷へ → ÷の右の子－へ → －の右の E を出す → －の左の D を出す → －自身を出す（ここまで E D －）。÷の左の子×へ → ×の右の C、左の B、×自身（C B ×）。÷自身（÷）。＋の左の子 A（A）。最後に＋自身（＋）。並べると ED－CB×÷A＋。",
+    "whyWrong": [
+      "＋÷－ED×CBA は、自分を先に出してから右の子・左の子へ進む順（自分 → 右 → 左）で読んだもの。定義の3番目にあるとおり、自分のデータは子を処理し終わってから出す。",
+      "ABC×DE－÷＋ は、左の子を先に、右の子を後に処理する、ふつうの後行順で読んだもの。定義は右の子を先に処理するので、左右の順が逆。",
+      "E－D÷C×B＋A は、右の子 → 自分 → 左の子 の順（中間順を左右逆にしたもの）で読んだもの。この定義では、自分は2つの子を処理した後に出す。",
+      null
+    ],
+    "memoryTip": "「自分」をいつ出すかで名前が決まる。最初＝先行順、間＝中間順、最後＝後行順。左右の順は別に見る。",
+    "concepts": [
+      "C-A1-25-034",
+      "C-A1-25-030",
+      "C-A1-25-041"
+    ],
+    "stemFigures": [
+      "fig-a1-algo-r06h-q03"
+    ],
+    "figures": [
+      "fig-a1-algo-traversal"
+    ],
+    "pastExam": {
+      "year": "令和6年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 3,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和6年度 春期 高度試験 午前Ⅰ 問題冊子（問3）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和6年度 春期 高度試験 午前Ⅰ 解答例（問3：エ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「postorder traversal」",
+        "url": "https://xlinux.nist.gov/dads/HTML/postorderTraversal.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「preorder traversal」",
+        "url": "https://xlinux.nist.gov/dads/HTML/preorderTraversal.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「in-order traversal」",
+        "url": "https://xlinux.nist.gov/dads/HTML/inorderTraversal.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-012",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "プログラミング"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "オブジェクト指向におけるクラス間の関係のうち，適切なものはどれか。",
+    "choices": [
+      "クラス間の関連は，二つのクラス間でだけ定義できる。",
+      "サブクラスではスーパークラスの操作を再定義することができる。",
+      "サブクラスのインスタンスが，スーパークラスで定義されている操作を実行するときは，スーパークラスのインスタンスに操作を依頼する。",
+      "二つのクラスに集約の関係があるときには，集約オブジェクトは部分となるオブジェクトと，属性及び操作を共有する。"
+    ],
+    "answer": 1,
+    "stemPlain": "オブジェクト指向で、クラスどうしの関係（関連・継承・集約）についての説明のうち、正しいものを選ぶ。",
+    "explanation": "親のクラス（スーパークラス）を受け継いだ子のクラス（サブクラス）は、受け継いだ操作（メソッド）を、同じ名前・同じ引数の形のまま中身だけ書き直せる。これをオーバーライド（再定義）という。Java の言語仕様は、サブクラスで宣言したメソッドがスーパークラスのメソッドと同じシグネチャ（名前と引数の型の並び）のとき、それを上書きする（overrides）と定めている。Python のチュートリアルも、派生クラスは基底クラスのメソッドを上書きできると書いている。例：「図形」クラスの「面積を求める」を、「円」クラスでは半径×半径×円周率に書き直す。",
+    "whyWrong": [
+      "クラス間の関連は2つのクラスの間に限らない。UML（オブジェクト指向の設計図の書き方の規格）は、3つ以上のクラスを結ぶ関連（ternary や n-ary の関連）も定めている。",
+      null,
+      "サブクラスのインスタンス（実体）は、スーパークラスの操作を受け継いで自分の操作として持っているので、自分で実行する。別にスーパークラスのインスタンスを作って頼むわけではない。Python のチュートリアルも、属性がそのクラスに無ければ基底クラスを探しにいく、と説明している（探すのはクラスの定義で、別の実体ではない）。",
+      "集約は「全体と部分」の関係（例：車とタイヤ）を表すもので、部分のオブジェクトは自分の属性と操作を持ったまま全体に含まれる。全体と部分が属性や操作を共有するわけではない。属性と操作を受け継ぐのは継承（汎化）の関係。"
+    ],
+    "memoryTip": "オーバーライド＝子が親の操作を「同じ形のまま中身だけ」書き直す。継承は受け継ぐ、集約は全体と部分。",
+    "concepts": [
+      "C-A1-25-062",
+      "C-A1-25-061"
+    ],
+    "pastExam": {
+      "year": "令和6年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 16,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和6年度 春期 高度試験 午前Ⅰ 問題冊子（問16）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和6年度 春期 高度試験 午前Ⅰ 解答例（問16：イ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "The Java Language Specification, Java SE 21 Edition, Chapter 8 Classes（8.4.8.1 Overriding・8.4.9 Overloading）",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html"
+      },
+      {
+        "title": "Python チュートリアル 9. Classes（Inheritance）",
+        "url": "https://docs.python.org/3/tutorial/classes.html"
+      },
+      {
+        "title": "OMG Unified Modeling Language Version 2.5.1（11.5 Associations ほか）",
+        "url": "https://www.omg.org/spec/UML/2.5.1/PDF"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-013",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "データ構造"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "逆ポーランド表記法（後置記法）で表現されている式ABCD－×＋において，A＝16，B＝8，C＝4，D＝2のときの演算結果はどれか。逆ポーランド表記法による式AB＋は，中置記法による式A＋Bと同一である。",
+    "choices": [
+      "32",
+      "46",
+      "48",
+      "94"
+    ],
+    "answer": 0,
+    "stemPlain": "演算子を数の後ろに書く式 ABCD－×＋ に、A＝16、B＝8、C＝4、D＝2 を入れて計算した結果を問う。",
+    "explanation": "後置記法は、左から読み、値はスタックに積み、演算子が来たら上の2つを取り出して計算し、結果を積み戻す。A(16)、B(8)、C(4)、D(2) を順に積む。－：上の2つ C と D を取り出し C－D＝4－2＝2 を積む（スタックは 16、8、2）。×：B×2＝8×2＝16 を積む（16、16）。＋：A＋16＝16＋16＝32。中置記法に直すと A＋B×(C－D)＝16＋8×2＝32。",
+    "whyWrong": [
+      null,
+      "46 は、式を左から中置記法のように読み、A＋B×C－D＝16＋32－2 と計算した値。後置記法では、－は直前の C と D にかかるので、C－D を先に計算する。",
+      "48 は、A＋B×C＝16＋8×4 で、D と－を使わずに計算した値。後置記法の式 ABCD－×＋ には D も－も入っており、C－D＝2 を先に計算してから掛ける。",
+      "94 は、×と＋の順を取り違え、(A＋B)×C－D＝24×4－2＝94 のように、左から順に計算した値。後置記法では、書かれた順にスタックで処理する。"
+    ],
+    "memoryTip": "後置記法の計算＝スタック。値は積む、演算子は上の2つを取り出す（先に積んだほうが左）。",
+    "concepts": [
+      "C-A1-25-029",
+      "C-A1-25-027"
+    ],
+    "pastExam": {
+      "year": "令和5年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 1,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和5年度 秋期 高度試験 午前Ⅰ 問題冊子（問1）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和5年度 秋期 高度試験 午前Ⅰ 解答例（問1：ア）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「stack」",
+        "url": "https://xlinux.nist.gov/dads/HTML/stack.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-014",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "あるデータ列を整列したら状態0から順に状態1，2，・・・，Nへと推移した。整列に使ったアルゴリズムはどれか。\n\n状態0　3，5，9，6，1，2\n状態1　3，5，6，1，2，9\n状態2　3，5，1，2，6，9\n・\n・\n・\n状態N　1，2，3，5，6，9",
+    "choices": [
+      "クイックソート",
+      "挿入ソート",
+      "バブルソート",
+      "ヒープソート"
+    ],
+    "answer": 2,
+    "stemPlain": "3，5，9，6，1，2 を並べ替える途中の様子が示されている。1回目の後に最大の9がいちばん右に移り、2回目の後に2番目に大きい6がその左に来ている。使った並べ替えの方法を問う。",
+    "explanation": "状態0→1 を見ると、3，5 はそのまま、9 が 6・1・2 と順に入れ替わって右端まで動いている。隣どうしを比べて、左が大きければ入れ替える操作を左から右へ1往復すると、いちばん大きい値が右端まで運ばれる。これがバブルソート。状態1→2 でも同じく、6 が 1・2 と入れ替わって、右から2番目に来ている。1回ごとに大きい値が1つずつ右端にそろっていくのがバブルソートの特徴。",
+    "whyWrong": [
+      "クイックソートは、基準値（例：先頭の3）を決め、それより小さい値と大きい値のグループに分ける。1回目の後は 1，2 が3の左に、5，9，6 が右に集まるはずで、9 だけが右端へ移る様子にはならない。",
+      "挿入ソートは、左から順に、整列済みの部分の正しい位置へ1つずつ差し込む。状態0では 3，5，9 が既に順に並んでいるので、次に6を差し込むと 3，5，6，9，1，2 になる。9 が一気に右端まで運ばれる状態1の並びにはならない。",
+      null,
+      "ヒープソートは、まず全体をヒープ（親が子以上になる木）に組み替えてから最大値を取り出す。組み替えで先頭付近の並びも大きく変わるので、3，5 がそのまま残り9だけが右へ順にずれる動きにはならない。"
+    ],
+    "memoryTip": "バブル＝泡が浮くように、1周ごとに最大が右端へ。途中の状態で「右端から大きい順にそろう」ならバブル。",
+    "concepts": [
+      "C-A1-25-044",
+      "C-A1-25-043",
+      "C-A1-25-048",
+      "C-A1-25-046",
+      "C-A1-25-050"
+    ],
+    "pastExam": {
+      "year": "令和5年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 3,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和5年度 秋期 高度試験 午前Ⅰ 問題冊子（問3）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和5年度 秋期 高度試験 午前Ⅰ 解答例（問3：ウ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「bubble sort」",
+        "url": "https://xlinux.nist.gov/dads/HTML/bubblesort.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「quicksort」",
+        "url": "https://xlinux.nist.gov/dads/HTML/quicksort.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「insertion sort」",
+        "url": "https://xlinux.nist.gov/dads/HTML/insertionSort.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「heapsort」",
+        "url": "https://xlinux.nist.gov/dads/HTML/heapSort.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-015",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "0以上255以下の整数nに対して，\n\nnext(n)＝｛\n　n＋1　（0≦n＜255）\n　0　（n＝255）\n\nと定義する。next(n)と等しい式はどれか。ここで，x AND y及びx OR yは，それぞれxとyを2進数表現にして，桁ごとの論理積及び論理和をとったものとする。",
+    "choices": [
+      "（n＋1）AND 255",
+      "（n＋1）AND 256",
+      "（n＋1）OR 255",
+      "（n＋1）OR 256"
+    ],
+    "answer": 0,
+    "stemPlain": "0〜255 の整数 n について、255 未満なら1を足し、255 なら0に戻す関数 next(n) がある。これと同じ結果になる式を、2進数で桁ごとに AND（両方1で1）や OR（どちらか1で1）をとる式から選ぶ。",
+    "explanation": "255 は2進数で 11111111（8桁すべて1）、256 は 100000000（9桁目だけ1）。n＋1 は1〜256 になる。(n＋1) AND 255 は、n＋1 の下8桁だけを残し、9桁目から上を0にする（マスクする）計算。n＋1 が255以下（n が254以下）なら下8桁にそのまま収まるので n＋1 のまま。n＝255 のときは n＋1＝256＝100000000 で、下8桁はすべて0なので結果は0。どちらも next(n) と一致する。※本試験の next(n) の定義は、2行を大きな括弧1つでくくった式で印刷されている。アプリでは括弧を1字にして行を分けて書いたため、出典に『一部改変』を付けている（印刷どおりの形は問題文の下の図）。",
+    "whyWrong": [
+      null,
+      "(n＋1) AND 256 は、256＝100000000 の9桁目だけを残す。n＋1 が255以下なら9桁目は0なので結果は0、n＝255 なら256 になる。next(n) とはほぼ逆の結果になる。",
+      "(n＋1) OR 255 は、下8桁をすべて1にする。n＋1 が255以下なら結果はいつも255、n＝255 なら 256 OR 255＝511 になり、1を足す働きをしない。",
+      "(n＋1) OR 256 は、9桁目を1にする。結果は n＋1＋256（n＋1 が255以下のとき）か 256（n＝255 のとき）で、0に戻らない。"
+    ],
+    "memoryTip": "「AND 255」＝下8桁だけ残すマスク。256 になったら0に戻る＝8ビットの数え直し。",
+    "concepts": [
+      "C-A1-25-008",
+      "C-A1-25-006"
+    ],
+    "stemFigures": [
+      "fig-a1-algo-r05h-q01"
+    ],
+    "pastExam": {
+      "year": "令和5年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 1,
+      "modified": true
+    },
+    "sources": [
+      {
+        "title": "IPA 令和5年度 春期 高度試験 午前Ⅰ 問題冊子（問1）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和5年度 春期 高度試験 午前Ⅰ 解答例（問1：ア）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "Python 標準ライブラリ Built-in Types（Bitwise Operations on Integer Types ほか）",
+        "url": "https://docs.python.org/3/library/stdtypes.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-016",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "配列に格納されたデータ2，3，5，4，1に対して，クイックソートを用いて昇順に並べ替える。2回目の分割が終わった状態はどれか。ここで，分割は基準値より小さい値と大きい値のグループに分けるものとする。また，分割のたびに基準値はグループ内の配列の左端の値とし，グループ内の配列の値の順番は元の配列と同じとする。",
+    "choices": [
+      "1，2，3，5，4",
+      "1，2，5，4，3",
+      "2，3，1，4，5",
+      "2，3，4，5，1"
+    ],
+    "answer": 0,
+    "stemPlain": "2，3，5，4，1 をクイックソートで小さい順に並べる。グループの左端を基準にして、基準より小さいグループと大きいグループに分ける。分ける操作を2回した後の並びを問う。",
+    "explanation": "クイックソートは、基準値（ピボット）を決めて、それより小さい値のグループと大きい値のグループに分け、それぞれで同じことを繰り返す方法。1回目：全体の左端の2が基準。小さいのは1、大きいのは 3，5，4（元の順のまま）。並びは「1｜2｜3，5，4」。2回目：小さいほうのグループは1だけで分ける必要が無いので、大きいほうのグループ 3，5，4 を分ける。左端の3が基準で、小さいものは無く、大きいのは 5，4。並びは「1｜2｜3｜5，4」で、1，2，3，5，4。このあと 5，4 を分けると 4，5 になり整列が終わる。",
+    "whyWrong": [
+      null,
+      "1，2，5，4，3 は、2回目に基準の3を、大きいグループ（5，4）の後ろに置いた並び。基準値は、小さいグループと大きいグループの間に置く。",
+      "2，3，1，4，5 は、基準の2より小さい1が、2の右側に残っている並び。1回目の分割で、1は2の左側のグループに入るので、この並びにはならない。",
+      "2，3，4，5，1 は、1だけが右端に残った並び。基準の2より小さい1は、1回目の分割で2の左側のグループに入る。"
+    ],
+    "memoryTip": "クイック＝基準で「小｜基準｜大」に分け、両側で繰り返す。要素1つのグループはもう分けない。",
+    "concepts": [
+      "C-A1-25-048",
+      "C-A1-25-040"
+    ],
+    "pastExam": {
+      "year": "令和5年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 3,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和5年度 春期 高度試験 午前Ⅰ 問題冊子（問3）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和5年度 春期 高度試験 午前Ⅰ 解答例（問3：ア）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「quicksort」",
+        "url": "https://xlinux.nist.gov/dads/HTML/quicksort.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「divide and conquer」",
+        "url": "https://xlinux.nist.gov/dads/HTML/divideAndConquer.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-017",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "ハッシュ表の理論的な探索時間を示すグラフはどれか。ここで，複数のデータが同じハッシュ値になることはないものとする。",
+    "choices": [
+      "（グラフ）はじめはゆるやかに増え，右へ行くほど急に増える曲線",
+      "（グラフ）右上がりの直線",
+      "（グラフ）はじめは増え，やがて平らになる曲線",
+      "（グラフ）横に平らな直線"
+    ],
+    "answer": 3,
+    "stemPlain": "表に入っているデータの数が増えたとき、ハッシュ表でデータ1個を探す時間がどう変わるかを、グラフから選ぶ。異なるデータが同じ場所に当たる（衝突する）ことは無いとする。",
+    "explanation": "ハッシュ表は、キーをハッシュ関数で計算して、置き場所（配列の何番目か）を直接求める。衝突が無ければ、キーを1回計算して1か所を見るだけで見つかるので、表に何個データが入っていても、1個を探す時間は同じ。グラフは、データの個数を増やしても高さが変わらない、横に平らな直線になる。オーダ記法では O(1)（データの数に左右されない）と書く。※本試験の選択肢はア〜エの4つのグラフで、このアプリでは図の形を文で書き表した（一部改変）。グラフは問題の図に描き直してある。",
+    "whyWrong": [
+      "右へ行くほど急に増える曲線は、データの個数の2乗などに比例して時間が延びる形。たとえば総当たりで全部の組を比べる処理に当たる。ハッシュ表は1か所を見るだけなので、こうは増えない。",
+      "右上がりの直線は、データの個数に比例して時間が延びる形（O(n)）。先頭から順に比べる線形探索がこれに当たる。",
+      "はじめは増えてやがて平らになる曲線は、ハッシュ表の性質ではない。データの数に比例して増えるわけでも一定でもなく、この問題の前提（衝突が無い）では出てこない形。比べると、2分探索は O(log n) で、増え方がだんだん鈍るが、平らにはならずに増え続ける。",
+      null
+    ],
+    "memoryTip": "ハッシュ表（衝突なし）＝計算1回で場所が分かる＝データが何個でも一定、O(1)。",
+    "concepts": [
+      "C-A1-25-053",
+      "C-A1-25-021"
+    ],
+    "stemFigures": [
+      "fig-a1-algo-r05h-q06"
+    ],
+    "pastExam": {
+      "year": "令和5年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 6,
+      "modified": true
+    },
+    "sources": [
+      {
+        "title": "IPA 令和5年度 春期 高度試験 午前Ⅰ 問題冊子（問6）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和5年度 春期 高度試験 午前Ⅰ 解答例（問6：エ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「hash table」",
+        "url": "https://xlinux.nist.gov/dads/HTML/hashtab.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「big-O notation」",
+        "url": "https://xlinux.nist.gov/dads/HTML/bigOnotation.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「linear search」",
+        "url": "https://xlinux.nist.gov/dads/HTML/linearSearch.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「binary search」",
+        "url": "https://xlinux.nist.gov/dads/HTML/binarySearch.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-018",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "A，B，C，Dを論理変数とするとき，次のカルノー図と等価な論理式はどれか。ここで，・は論理積，＋は論理和，X̄はXの否定を表す。",
+    "choices": [
+      "A・B・C̄・D＋B̄・D̄",
+      "Ā・B̄・C̄・D̄＋B・D",
+      "A・B・D＋B̄・D̄",
+      "Ā・B̄・D̄＋B・D"
+    ],
+    "answer": 3,
+    "stemPlain": "4つの変数 A・B・C・D の値の組み合わせごとに、結果が1か0かを表にしたもの（カルノー図）がある。これと同じ結果になる論理式を選ぶ。",
+    "explanation": "カルノー図は、隣り合うマスが1つの変数だけ違うように並べた表で、1が並ぶかたまりを見つけて式を短くする。①中央の4マス：AB が 01 と 11 の行、CD が 01 と 11 の列。この4マスで変わらないのは B＝1 と D＝1 だけ（A と C は0も1もある）ので、B・D。②AB＝00 の行の左端（CD＝00）と右端（CD＝10）：図の左右の端はつながっている（10 と 00 は C だけが違う）ので、この2マスで変わらないのは A＝0、B＝0、D＝0。式は Ā・B̄・D̄。2つを論理和でつなぐと Ā・B̄・D̄＋B・D。1のマスは全部で6つで、①の4つと②の2つでちょうど全部を覆う。",
+    "whyWrong": [
+      "A・B・C̄・D＋B̄・D̄ は、前半が AB＝11・CD＝01 の1マスだけを表し、中央のほかの3マスを落としている。後半の B̄・D̄ は A を問わないので、AB＝10 の行（図ではすべて0）でも1になってしまう。",
+      "Ā・B̄・C̄・D̄＋B・D は、前半が AB＝00・CD＝00 の1マスだけ。AB＝00・CD＝10 のマスの1を表せていない。",
+      "A・B・D＋B̄・D̄ は、前半が AB＝11 の行の2マスだけで、AB＝01 の行の2マスを落としている。後半は AB＝10 の行の0のマスまで1にしてしまう。",
+      null
+    ],
+    "memoryTip": "カルノー図は「1のかたまりで、変わらない変数だけ残す」。表の左右・上下の端はつながっている。",
+    "concepts": [
+      "C-A1-25-007",
+      "C-A1-25-006"
+    ],
+    "stemFigures": [
+      "fig-a1-algo-r04a-q01"
+    ],
+    "pastExam": {
+      "year": "令和4年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 1,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和4年度 秋期 高度試験 午前Ⅰ 問題冊子（問1）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和4年度 秋期 高度試験 午前Ⅰ 解答例（問1：エ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      },
+      {
+        "title": "Python 標準ライブラリ operator — Standard operators as functions",
+        "url": "https://docs.python.org/3/library/operator.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-019",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "顧客に，A～Zの英大文字26種類を用いた顧客コードを割り当てたい。現在の顧客総数は8,000人であって，毎年，前年対比で2割ずつ顧客が増えていくものとする。3年後まで全顧客にコードを割り当てられるようにするためには，顧客コードは少なくとも何桁必要か。",
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 0,
+    "stemPlain": "A〜Z の26文字で顧客コードを作る。いまの顧客は8,000人で、毎年2割ずつ増える。3年後の人数まで割り当てられるには、コードは少なくとも何文字（桁）要るかを問う。",
+    "explanation": "まず3年後の人数：1年に1.2倍なので、8,000×1.2×1.2×1.2＝8,000×1.728＝13,824人。次に、26文字で作れるコードの数：1桁なら26通り、2桁なら26×26＝676通り、3桁なら26×26×26＝17,576通り。各桁に26文字のどれでも使えるので、桁が1つ増えるたびに26倍になる。13,824 以上を作れる最小の桁数は、17,576 通りの3桁。",
+    "whyWrong": [
+      null,
+      "4桁なら 26⁴＝456,976 通りで足りるが、3桁の 17,576 通りでも 13,824 人に足りるので、「少なくとも」の答えにはならない。",
+      "5桁は 26⁵＝11,881,376 通りで、必要な数よりずっと多い。13,824 を10進数で書くと5けたになるので、数字0〜9の10種類で考えると5桁に見えるが、使うのは26種類の英大文字。",
+      "6桁は 26⁶＝308,915,776 通りで、3年後の 13,824 人に比べて桁違いに多い。各桁に26種類が使えるので、3桁の 17,576 通りで足りる。"
+    ],
+    "memoryTip": "k種類の記号で n 桁なら kⁿ 通り。必要な数を超える最小の n を探す。26³＝17,576。",
+    "concepts": [
+      "C-A1-25-024"
+    ],
+    "pastExam": {
+      "year": "令和4年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 8,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和4年度 秋期 高度試験 午前Ⅰ 問題冊子（問8）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和4年度 秋期 高度試験 午前Ⅰ 解答例（問8：ア）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-020",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "ハミング符号とは，データに冗長ビットを付加して，1ビットの誤りを訂正できるようにしたものである。ここでは，X₁，X₂，X₃，X₄の4ビットから成るデータに，3ビットの冗長ビットP₃，P₂，P₁を付加したハミング符号X₁ X₂ X₃ P₃ X₄ P₂ P₁を考える。付加したビットP₁，P₂，P₃は，それぞれ\nX₁⊕X₃⊕X₄⊕P₁＝0\nX₁⊕X₂⊕X₄⊕P₂＝0\nX₁⊕X₂⊕X₃⊕P₃＝0\nとなるように決める。ここで，⊕は排他的論理和を表す。\n　ハミング符号1110011には1ビットの誤りが存在する。誤りビットを訂正したハミング符号はどれか。",
+    "choices": [
+      "0110011",
+      "1010011",
+      "1100011",
+      "1110111"
+    ],
+    "answer": 0,
+    "stemPlain": "4ビットのデータ X₁〜X₄ に、検査用の3ビット P₁〜P₃ を付けた7ビットの符号がある。3つの検査の式（排他的論理和が0になる）を使って、1ビットだけ誤った符号 1110011 を直すとどうなるかを問う。",
+    "explanation": "符号の並びは X₁ X₂ X₃ P₃ X₄ P₂ P₁ なので、1110011 は X₁＝1、X₂＝1、X₃＝1、P₃＝0、X₄＝0、P₂＝1、P₁＝1。排他的論理和（⊕）は「1の個数が奇数なら1、偶数なら0」。3つの検査を計算する。①X₁⊕X₃⊕X₄⊕P₁＝1⊕1⊕0⊕1＝1（1が3個）。②X₁⊕X₂⊕X₄⊕P₂＝1⊕1⊕0⊕1＝1。③X₁⊕X₂⊕X₃⊕P₃＝1⊕1⊕1⊕0＝1。3つとも0にならない。3つの式すべてに入っているビットは X₁ だけなので、誤りは X₁。X₁ を0に直すと 0110011。確かめると ①0⊕1⊕0⊕1＝0、②0⊕1⊕0⊕1＝0、③0⊕1⊕1⊕0＝0 で、全部0になる。",
+    "whyWrong": [
+      null,
+      "1010011 は X₂ を直した符号。X₂ が入っているのは②と③の式だけで、X₂ が誤りなら①は0のまま。3つとも1になったので X₂ ではない。",
+      "1100011 は X₃ を直した符号。X₃ は①と③の式にしか入っておらず、X₃ が誤りなら②は0になる。",
+      "1110111 は X₄ を直した符号。X₄ は①と②の式にしか入っておらず、X₄ が誤りなら③は0になる。"
+    ],
+    "memoryTip": "ハミング符号の訂正＝「0にならなかった検査の式すべてに入っていて、0になった式には入っていないビット」が誤り。",
+    "concepts": [
+      "C-A1-25-016",
+      "C-A1-25-006"
+    ],
+    "pastExam": {
+      "year": "令和4年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 1,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和4年度 春期 高度試験 午前Ⅰ 問題冊子（問1）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和4年度 春期 高度試験 午前Ⅰ 解答例（問1：ア）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      },
+      {
+        "title": "Python 標準ライブラリ operator — Standard operators as functions",
+        "url": "https://docs.python.org/3/library/operator.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-021",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "データ構造"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "リストには，配列で実現する場合とポインタで実現する場合とがある。リストを配列で実現した場合の特徴として，適切なものはどれか。ここで，配列を用いたリストは配列に要素を連続して格納することによってリストを構成し，ポインタを用いたリストは要素と次の要素へのポインタを用いることによってリストを構成するものとする。",
+    "choices": [
+      "リストにある実際の要素数にかかわらず，リストに入れられる要素の最大個数に対応した領域を確保し，実際には使用されない領域が発生する可能性がある。",
+      "リストの中間要素を参照するには，リストの先頭から順番に要素をたどっていくことから，要素数に比例した時間が必要となる。",
+      "リストの要素を格納する領域の他に，次の要素を指し示すための領域が別途必要となる。",
+      "リストへの挿入位置が分かる場合には，リストにある実際の要素数にかかわらず，要素の挿入を一定時間で行うことができる。"
+    ],
+    "answer": 0,
+    "stemPlain": "並んだデータ（リスト）を作るのに、配列に順に詰めて置く方法と、各データに次のデータの場所（ポインタ）を持たせる方法がある。配列で作った場合の特徴を選ぶ。",
+    "explanation": "配列で作るリストは、データを連続した場所に順に詰めて置く。配列は、最初に「最大で何個入るか」の大きさの場所をまとめて取ることが多いので、実際のデータが少ないと使わない場所が残る。米国 NIST のアルゴリズムとデータ構造の辞典も、配列を「添字（番号）で好きな位置をすぐ取り出せる入れ物」としている。いっぽうポインタで作るリスト（連結リスト）は、データ1つごとに場所を取り、次のデータの場所を指すので、無駄な場所はできにくいが、ポインタの分の場所が要る。",
+    "whyWrong": [
+      null,
+      "先頭から順にたどらないと中間の要素に行けないのは、ポインタで作ったリスト（連結リスト）の特徴。配列なら「何番目」と番号を指定してすぐ取り出せる。NIST の辞典も、連結リストは線形探索でたどる必要があるとしている。",
+      "次の要素を指す場所が別に要るのは、ポインタで作ったリストの特徴。配列のリストは、次の要素は隣の番号に置かれているので、指す場所は要らない。",
+      "挿入位置が分かれば要素数に関係なく一定の時間で挿入できるのは、ポインタで作ったリストの特徴（ポインタを2か所つなぎ替えるだけ）。配列では、挿入位置より後ろの要素を1つずつずらす必要があり、要素が多いほど時間がかかる。"
+    ],
+    "memoryTip": "配列＝番号ですぐ取れるが、挿入はずらす手間・場所は先取り。連結リスト＝挿入は速いが、たどるのに時間・ポインタの場所。",
+    "concepts": [
+      "C-A1-25-026",
+      "C-A1-25-025"
+    ],
+    "pastExam": {
+      "year": "令和4年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 2,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和4年度 春期 高度試験 午前Ⅰ 問題冊子（問2）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和4年度 春期 高度試験 午前Ⅰ 解答例（問2：ア）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「array」",
+        "url": "https://xlinux.nist.gov/dads/HTML/array.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「linked list」",
+        "url": "https://xlinux.nist.gov/dads/HTML/linkedList.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-022",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "プログラミング"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "プログラム言語のうち，ブロックの範囲を指定する方法として特定の記号や予約語を用いず，等しい文字数の字下げを用いるという特徴をもつものはどれか。",
+    "choices": [
+      "C",
+      "Java",
+      "PHP",
+      "Python"
+    ],
+    "answer": 3,
+    "stemPlain": "プログラムのまとまり（ブロック）の範囲を、波括弧などの記号や特別な単語ではなく、行頭の字下げ（同じ数の空白）だけで表す言語を選ぶ。",
+    "explanation": "Python は、行の先頭の字下げ（インデント）でブロックを表す。Python の言語リファレンスは、論理行の先頭の空白（スペースとタブ）を、その行の字下げの深さを決めるのに使い、それが文のまとまりを決める、と定めている。例：if 文の中で実行する行は、if の行より深く字下げして並べる。字下げがずれると、そのこと自体が文法の誤りになる。",
+    "whyWrong": [
+      "C は、ブロックの範囲を波括弧 { } で囲んで表す。字下げは読みやすさのためで、意味は持たない。",
+      "Java も C と同じく、ブロックを波括弧 { } で表す。字下げを変えても動きは変わらない。",
+      "PHP も、ブロックを波括弧 { } で表す（if：〜endif; のような予約語で閉じる書き方もある）。どちらも記号や予約語で範囲を示す。",
+      null
+    ],
+    "memoryTip": "字下げが文法なのは Python。C・Java・PHP は波括弧 { }。",
+    "concepts": [
+      "C-A1-25-066"
+    ],
+    "pastExam": {
+      "year": "令和4年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 3,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和4年度 春期 高度試験 午前Ⅰ 問題冊子（問3）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和4年度 春期 高度試験 午前Ⅰ 解答例（問3：エ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "Python 言語リファレンス 2. Lexical analysis（Indentation）",
+        "url": "https://docs.python.org/3/reference/lexical_analysis.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-023",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "非線形方程式f(x)＝0の近似解法であり，次の手順によって解を求めるものはどれか。ここで，y＝f(x)には接線が存在するものとし，（3）でx₀と新たなx₀の差の絶対値がある値以下になった時点で繰返しを終了する。\n\n〔手順〕\n（1）解の近くの適当なx軸の値を定め，x₀とする。\n（2）曲線y＝f(x)の，点(x₀，f(x₀))における接線を求める。\n（3）求めた接線と，x軸の交点を新たなx₀とし，手順（2）に戻る。",
+    "choices": [
+      "オイラー法",
+      "ガウスの消去法",
+      "シンプソン法",
+      "ニュートン法"
+    ],
+    "answer": 3,
+    "stemPlain": "f(x)＝0 となる x を近似で求める方法のうち、「答えに近い点を決め、そこでの接線を引き、接線が x 軸と交わる点を次の点にする」を繰り返す方法の名前を問う。",
+    "explanation": "接線と x 軸の交点を次の近似値にしていく方法はニュートン法。曲線は答えの近くではほぼまっすぐなので、接線（その点での傾きの直線）が x 軸と交わる点は、答えにぐっと近づく。米国 NIST の数学関数の手引き（DLMF）は、ニュートン法（Newton’s rule）を、方程式 f(z)＝0 の解を求める反復の方法として、次の点を「いまの点 －（f の値 ÷ f の傾き）」で求める式で示している。これは接線が x 軸と交わる点を求める式と同じ。答えに十分近い点から始めると、ふつうは繰り返すたびに正しい桁が急に増えるが、始める点が悪いと答えに近づかない（収束しない）こともある。",
+    "whyWrong": [
+      "オイラー法は、微分方程式（変化の割合の式）を、少しずつ進めて数で解く方法。f(x)＝0 の解を接線で探す方法ではない。",
+      "ガウスの消去法は、連立一次方程式を、式どうしを足し引きして変数を1つずつ消していき解く方法。曲線の接線は使わない。",
+      "シンプソン法は、定積分（グラフの下の面積）を、区間を区切って放物線で近似して求める方法。方程式の解を探す方法ではない。",
+      null
+    ],
+    "memoryTip": "ニュートン法＝接線と x 軸の交点へジャンプを繰り返す。速いが、出発点が悪いと外れる。",
+    "concepts": [
+      "C-A1-25-012",
+      "C-A1-25-013"
+    ],
+    "pastExam": {
+      "year": "令和3年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 1,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和3年度 秋期 高度試験 午前Ⅰ 問題冊子（問1）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和3年度 秋期 高度試験 午前Ⅰ 解答例（問1：エ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "NIST Digital Library of Mathematical Functions §3.8 Nonlinear Equations（3.8(ii) Newton’s Rule）",
+        "url": "https://dlmf.nist.gov/3.8"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-024",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "バブルソートの説明として，適切なものはどれか。",
+    "choices": [
+      "ある間隔おきに取り出した要素から成る部分列をそれぞれ整列し，更に間隔を詰めて同様の操作を行い，間隔が1になるまでこれを繰り返す。",
+      "中間的な基準値を決めて，それよりも大きな値を集めた区分と，小さな値を集めた区分に要素を振り分ける。次に，それぞれの区分の中で同様の操作を繰り返す。",
+      "隣り合う要素を比較して，大小の順が逆であれば，それらの要素を入れ替えるという操作を繰り返す。",
+      "未整列の部分を順序木にし，そこから最小値を取り出して整列済の部分に移す。この操作を繰り返して，未整列の部分を縮めていく。"
+    ],
+    "answer": 2,
+    "stemPlain": "並べ替えの方法「バブルソート」の説明を、4つの説明から選ぶ。",
+    "explanation": "バブルソートは、隣り合う2つを比べ、順番が逆なら入れ替える、を繰り返す方法。米国 NIST のアルゴリズムとデータ構造の辞典も、リストの隣り合う組を順に比べて必要なら入れ替え、入れ替えが起きなくなるまで繰り返す並べ替え、と定義している。1周ごとに大きい値が泡のように端へ運ばれる。計算量は O(n²)（データが2倍になると時間は約4倍）。",
+    "whyWrong": [
+      "間隔をあけて取り出した部分ごとに整列し、間隔を詰めていって最後は間隔1にするのはシェルソート。離れた要素どうしを先に動かすので、挿入ソートより速くなりやすい。",
+      "基準値を決めて大きい区分と小さい区分に振り分け、それぞれで繰り返すのはクイックソート。",
+      null,
+      "未整列の部分を順序木（ヒープ）にし、最大値や最小値を取り出して整列済みの部分に移すのはヒープソート。"
+    ],
+    "memoryTip": "バブル＝隣と比べて交換。シェル＝間隔を詰める。クイック＝基準で分ける。ヒープ＝木から最大（最小）を取り出す。",
+    "concepts": [
+      "C-A1-25-044",
+      "C-A1-25-047",
+      "C-A1-25-048",
+      "C-A1-25-050"
+    ],
+    "pastExam": {
+      "year": "令和3年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 3,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和3年度 秋期 高度試験 午前Ⅰ 問題冊子（問3）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和3年度 秋期 高度試験 午前Ⅰ 解答例（問3：ウ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「bubble sort」",
+        "url": "https://xlinux.nist.gov/dads/HTML/bubblesort.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「Shell sort」",
+        "url": "https://xlinux.nist.gov/dads/HTML/shellsort.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「quicksort」",
+        "url": "https://xlinux.nist.gov/dads/HTML/quicksort.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「heapsort」",
+        "url": "https://xlinux.nist.gov/dads/HTML/heapSort.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-025",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "演算レジスタが16ビットのCPUで符号付き16ビット整数x1，x2を16ビット符号付き加算（x1＋x2）するときに，全てのx1，x2の組合せにおいて加算結果がオーバフローしないものはどれか。ここで，|x|はxの絶対値を表し，負数は2の補数で表すものとする。",
+    "choices": [
+      "|x1|＋|x2|≦32,768の場合",
+      "|x1|及び|x2|がともに32,767未満の場合",
+      "x1×x2＞0の場合",
+      "x1とx2の符号が異なる場合"
+    ],
+    "answer": 3,
+    "stemPlain": "16ビットの符号付き整数 x1 と x2 を足すとき、どんな値の組でも結果が表せる範囲（－32,768〜32,767）からはみ出さない（オーバフローしない）条件を選ぶ。",
+    "explanation": "16ビットの2の補数で表せるのは －32,768（－2¹⁵）から 32,767（2¹⁵－1）まで。x1 と x2 の符号が異なる（片方が正か0、もう片方が負）なら、和は「正のほうより大きくならず、負のほうより小さくならない」。つまり和は x1 と x2 の間に入り、x1 と x2 はどちらも範囲内なので、和も必ず範囲内に収まる。例：32,767＋(－1)＝32,766、－32,768＋1＝－32,767。Java の言語仕様も、整数の足し算があふれると結果の符号が本当の和と逆になると書いており、あふれるのは同じ符号の数を足したときに限られる。",
+    "whyWrong": [
+      "|x1|＋|x2|≦32,768 でも、x1＝x2＝16,384（どちらも正）のとき和は 32,768 で、正の最大 32,767 を1つ超えてオーバフローする。",
+      "|x1| と |x2| がともに 32,767 未満でも、x1＝x2＝20,000 なら和は 40,000 で、正の最大を超える。同じ符号どうしを足すとあふれ得る。",
+      "x1×x2＞0 は、2つの符号が同じ（どちらも正、またはどちらも負）ということ。同じ符号どうしを足すときこそオーバフローし得る（例：30,000＋30,000）。",
+      null
+    ],
+    "memoryTip": "符号が違う数の足し算はあふれない（和は2数の間）。あふれるのは同じ符号どうし。",
+    "concepts": [
+      "C-A1-25-001"
+    ],
+    "pastExam": {
+      "year": "令和3年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 4,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和3年度 秋期 高度試験 午前Ⅰ 問題冊子（問4）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和3年度 秋期 高度試験 午前Ⅰ 解答例（問4：エ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "The Java Language Specification, Java SE 21 Edition, Chapter 15 Expressions（15.18.2 Additive Operators）",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html"
+      },
+      {
+        "title": "The Java Language Specification, Java SE 21 Edition, Chapter 4 Types, Values, and Variables",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-026",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "任意のオペランドに対するブール演算Aの結果とブール演算Bの結果が互いに否定の関係にあるとき，AはBの（又は，BはAの）相補演算であるという。排他的論理和の相補演算はどれか。",
+    "choices": [
+      "等価演算（ベン図：二つの円の外側と，二つの円が重なる部分に斜線）",
+      "否定論理和（ベン図：二つの円の外側だけに斜線）",
+      "論理積（ベン図：二つの円が重なる部分だけに斜線）",
+      "論理和（ベン図：二つの円の内側全体に斜線）"
+    ],
+    "answer": 0,
+    "stemPlain": "どんな入力でも結果がちょうど逆（0と1が入れ替わる）になる2つの演算を、互いに相補演算という。排他的論理和（2つが違うときだけ1）と、ちょうど逆の結果になる演算を選ぶ。",
+    "explanation": "排他的論理和（XOR）は、2つの入力が異なるときだけ1。入力 (0,0)→0、(0,1)→1、(1,0)→1、(1,1)→0。これを全部ひっくり返すと (0,0)→1、(0,1)→0、(1,0)→0、(1,1)→1 で、2つが等しいときだけ1になる。これが等価演算（一致、XNOR）。ベン図では、XOR は2つの円の重ならない部分（片方だけの部分）で、その残り、つまり2つの円の外側と重なる部分が等価演算になる。※本試験の選択肢は、演算の名前の後ろにベン図を描いている。アプリではベン図の形を文で書き表したため、出典に『一部改変』を付けている（ベン図は問題文の下の図）。",
+    "whyWrong": [
+      null,
+      "否定論理和（NOR）は、どちらも0のときだけ1。(1,1) でも0になるので、XOR の逆（(1,1) で1）にはならない。ベン図では円の外側だけで、重なる部分が入らない。",
+      "論理積（AND）は、どちらも1のときだけ1。(0,0) で0になるので、XOR の逆（(0,0) で1）にならない。ベン図では重なる部分だけ。",
+      "論理和（OR）は、どちらか一方でも1なら1。(1,0) で1になり、XOR と同じ結果の所があるので、逆の関係ではない。ベン図では2つの円の内側全体。"
+    ],
+    "memoryTip": "XOR＝違えば1。その逆＝同じなら1＝等価（XNOR）。ベン図は「外側＋真ん中」。",
+    "concepts": [
+      "C-A1-25-006",
+      "C-A1-25-004"
+    ],
+    "stemFigures": [
+      "fig-a1-algo-r03h-q01"
+    ],
+    "pastExam": {
+      "year": "令和3年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 1,
+      "modified": true
+    },
+    "sources": [
+      {
+        "title": "IPA 令和3年度 春期 高度試験 午前Ⅰ 問題冊子（問1）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和3年度 春期 高度試験 午前Ⅰ 解答例（問1：ア）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "Python 標準ライブラリ operator — Standard operators as functions",
+        "url": "https://docs.python.org/3/library/operator.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-027",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "アルゴリズム設計としての分割統治法に関する記述として，適切なものはどれか。",
+    "choices": [
+      "与えられた問題を直接解くことが難しいときに，幾つかに分割した一部分に注目し，とりあえず粗い解を出し，それを逐次改良して精度の良い解を得る方法である。",
+      "起こり得る全てのデータを組み合わせ，それぞれの解を調べることによって，データの組合せのうち無駄なものを除き，実際に調べる組合せ数を減らす方法である。",
+      "全体を幾つかの小さな問題に分割して，それぞれの小さな問題を独立に処理した結果をつなぎ合わせて，最終的に元の問題を解決する方法である。",
+      "まずは問題全体のことは考えずに，問題をある尺度に沿って分解し，各時点で最良の解を選択し，これを繰り返すことによって，全体の最適解を得る方法である。"
+    ],
+    "answer": 2,
+    "stemPlain": "アルゴリズムを考える方法の1つ「分割統治法」の説明を選ぶ。",
+    "explanation": "分割統治法は、大きな問題を小さな問題に分け、それぞれを解いて、その結果を合わせて元の問題の答えを作る考え方。米国 NIST の辞典は、問題がやさしければ直接解き、そうでなければ2つ以上の小さな問題に分けて、それぞれを再帰的に解き、その解を組み合わせて元の問題の解を作る、と定義している。例：マージソートは、列を半分に分けてそれぞれを整列し、最後に併合して全体を整列する。クイックソートや2分探索も分割統治法の仲間。",
+    "whyWrong": [
+      "とりあえず粗い解を出し、それを少しずつ改良して精度を上げるのは、逐次改良（反復改善）の考え方。ニュートン法のような近似解法がこれに当たる。分けて解いた結果を合わせる分割統治法とは違う。",
+      "組合せを調べる途中で、無駄な組合せを除いて調べる数を減らすのは、分枝限定法などの「枝刈り」の考え方。分けた小問題の答えを合わせて解くことは述べていない。",
+      null,
+      "各時点で最良に見える選択をし、それを繰り返すのは貪欲法。NIST の辞典は、貪欲法はいつもその場で最良の解を取るが、問題によっては全体の最適解にならないことがあるとしている。説明にある「全体の最適解を得る」も、いつも成り立つわけではない。"
+    ],
+    "memoryTip": "分割統治＝分けて、解いて、合わせる（マージソート）。貪欲＝その場の最善。動的計画＝小問題の答えを覚えて使い回す。",
+    "concepts": [
+      "C-A1-25-040",
+      "C-A1-25-039",
+      "C-A1-25-038"
+    ],
+    "pastExam": {
+      "year": "令和3年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 3,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和3年度 春期 高度試験 午前Ⅰ 問題冊子（問3）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和3年度 春期 高度試験 午前Ⅰ 解答例（問3：ウ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「divide and conquer」",
+        "url": "https://xlinux.nist.gov/dads/HTML/divideAndConquer.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「greedy algorithm」",
+        "url": "https://xlinux.nist.gov/dads/HTML/greedyalgo.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「merge」",
+        "url": "https://xlinux.nist.gov/dads/HTML/merge.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-028",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "IEEE 754 の単精度（32ビット）の浮動小数点数で，符号部，指数部，仮数部に割り当てるビット数の組合せとして，適切なものはどれか。",
+    "choices": [
+      "符号部 1，指数部 5，仮数部 10",
+      "符号部 1，指数部 7，仮数部 24",
+      "符号部 1，指数部 8，仮数部 23",
+      "符号部 1，指数部 11，仮数部 52"
+    ],
+    "answer": 2,
+    "stemPlain": "国際規格 IEEE 754 の単精度（32ビット）で、符号・指数・仮数にそれぞれ何ビットずつ使うかを選ぶ。",
+    "explanation": "単精度は合計32ビットで、符号1・指数8・仮数23ビット（1＋8＋23＝32）。NumPy（Python の数値計算の部品）の説明も、単精度の float32 をふつう符号1ビット・指数8ビット・仮数23ビットとしている。Java の言語仕様も、float は IEEE 754 の binary32（単精度）と一致すると定めている。半精度（16ビット）は 1・5・10、倍精度（64ビット）は 1・11・52 で、ビット数が増えるほど、表せる範囲（指数）も細かさ（仮数）も大きくなる。",
+    "whyWrong": [
+      "符号1・指数5・仮数10 は、合計16ビットの半精度の割り当て。単精度は32ビットなので、合計が足りない。",
+      "符号1・指数7・仮数24 は、合計は32ビットになるが、IEEE 754 の単精度の割り当てではない。単精度の指数は8ビットで、仮数（表に書く部分）は23ビット。",
+      null,
+      "符号1・指数11・仮数52 は、合計64ビットの倍精度の割り当て。単精度の32ビットの2倍の大きさになる。"
+    ],
+    "memoryTip": "半 1・5・10（16）、単 1・8・23（32）、倍 1・11・52（64）。足して16・32・64 になるかで確かめる。",
+    "concepts": [
+      "C-A1-25-002",
+      "C-A1-25-003"
+    ],
+    "figures": [
+      "fig-a1-algo-float"
+    ],
+    "sources": [
+      {
+        "title": "NumPy User Guide「Data types」",
+        "url": "https://numpy.org/doc/stable/user/basics.types.html"
+      },
+      {
+        "title": "The Java Language Specification, Java SE 21 Edition, Chapter 4 Types, Values, and Variables",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-029",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "1億個の実数を倍精度（64ビット）の浮動小数点数で保存すると 800 M バイトの領域を使う。同じ1億個を半精度（16ビット）で保存したときに使う領域は何 M バイトか。ここで，1 M バイトは 10⁶ バイトとし，実数を並べる以外の領域は考えない。",
+    "choices": [
+      "100",
+      "200",
+      "400",
+      "1,600"
+    ],
+    "answer": 1,
+    "stemPlain": "1億個の数を、倍精度（1個8バイト）から半精度（1個2バイト）に変えると、使うメモリがどれだけになるかを計算する。",
+    "explanation": "1個あたりの大きさは、倍精度が64ビット＝8バイト、半精度が16ビット＝2バイト。計算：①倍精度での確かめ　1億個×8バイト＝8億バイト＝800 M バイト（問題文と一致）。②半精度　1億個×2バイト＝2億バイト＝200 M バイト。別の確かめ方：16ビットは64ビットの4分の1なので、800÷4＝200。NumPy の説明も、半精度は符号1・指数5・仮数10 の16ビットとしている。ビット数を減らすとメモリは減るが、表せる範囲と細かさも小さくなる。",
+    "whyWrong": [
+      "100 M バイトは、1個を1バイト（8ビット）として計算した値。半精度は16ビット＝2バイトなので、その2倍になる。",
+      null,
+      "400 M バイトは、単精度（32ビット＝4バイト）で保存したときの値。1億×4バイト＝4億バイト。半精度は単精度のさらに半分になる。",
+      "1,600 M バイトは、800 に 64÷16＝4 を掛けるのではなく、逆に2倍した値。ビット数を減らすと領域は減るので、800 より大きくはならない。"
+    ],
+    "memoryTip": "倍精度8バイト・単精度4バイト・半精度2バイト。半精度は倍精度の4分の1。",
+    "concepts": [
+      "C-A1-25-002"
+    ],
+    "figures": [
+      "fig-a1-algo-float"
+    ],
+    "sources": [
+      {
+        "title": "NumPy User Guide「Data types」",
+        "url": "https://numpy.org/doc/stable/user/basics.types.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-030",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "数値計算の誤差に関する次の記述中の（ア），（イ）に入れる字句の組合せとして，適切なものはどれか。\n\n（ア）は，本来は無限に続く計算を，決めた回数や精度で途中で止めたために生じる誤差である。（イ）は，誤差の大きさを真の値の大きさで割った値であり，値の大きさが違うものどうしの誤差を比べるときに使う。",
+    "choices": [
+      "（ア）丸め誤差　（イ）絶対誤差",
+      "（ア）丸め誤差　（イ）相対誤差",
+      "（ア）打切り誤差　（イ）絶対誤差",
+      "（ア）打切り誤差　（イ）相対誤差"
+    ],
+    "answer": 3,
+    "stemPlain": "（ア）は無限に続く計算を途中で止めたために出る誤差の名前、（イ）は誤差を本当の値で割った値の名前。組を選ぶ。",
+    "explanation": "（ア）打切り誤差は、ニュートン法の反復や、無限に続く式の計算を、途中で打ち切ったために残るずれ。（イ）相対誤差は、誤差を真の値で割ったもの。例：真の値10 を 10.2 と計算した（誤差0.2、相対誤差 0.2÷10＝2％）のと、真の値1,000 を 1,000.2 と計算した（誤差0.2、相対誤差 0.02％）のとでは、誤差の大きさ（絶対誤差）は同じ0.2でも、相対誤差で比べると後者のほうがずっと正確だと分かる。IPA の応用情報技術者試験のシラバスも、絶対誤差・相対誤差・丸め誤差・打切り誤差を挙げている。",
+    "whyWrong": [
+      "（ア）（イ）の両方が誤り。丸め誤差は、決まった桁数に収めるために端数を切り捨てたり四捨五入したりして出るずれで、計算を途中で止めたことによるものではない。絶対誤差は、誤差の大きさそのもの（計算値と真の値の差）で、真の値で割っていない。",
+      "（ア）の丸め誤差が誤り。丸め誤差は、1回1回の計算で桁に収めるときに出るずれ（例：0.1 を2進数で表すとぴったりにならない）。無限に続く計算を途中で止めたずれは打切り誤差。",
+      "（イ）の絶対誤差が誤り。絶対誤差は、計算値と真の値の差の大きさそのもの（例：10 を 10.2 としたら 0.2）。真の値で割って比べやすくした値は相対誤差。",
+      null
+    ],
+    "memoryTip": "打切り＝途中で止めた。丸め＝桁に収めた。絶対＝差そのもの。相対＝差÷真の値。",
+    "concepts": [
+      "C-A1-25-003",
+      "C-A1-25-012"
+    ],
+    "sources": [
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      },
+      {
+        "title": "Python チュートリアル 15. Floating-Point Arithmetic: Issues and Limitations",
+        "url": "https://docs.python.org/3/tutorial/floatingpoint.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-031",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "8ビットの2の補数表現で，10進数の －6 を表したものはどれか。",
+    "choices": [
+      "00000110",
+      "10000110",
+      "11111001",
+      "11111010"
+    ],
+    "answer": 3,
+    "stemPlain": "負の数を「2の補数」で表すとき、－6 は8ビットでどう書くかを選ぶ。",
+    "explanation": "2の補数で －6 を作る手順：①＋6 を8ビットで書く　00000110。②全部のビットを反転する（0と1を入れ替える）　11111001。③1を足す　11111001＋1＝11111010。確かめ：11111010 に ＋6 の 00000110 を足すと 1 00000000 となり、8ビットからあふれた先頭の1を捨てると 00000000（＝0）になる。Java の言語仕様も、整数型を符号付きの2の補数の整数と定めている。",
+    "whyWrong": [
+      "00000110 は ＋6。先頭のビットが0なので正の数を表し、負の数にはなっていない。",
+      "10000110 は、先頭のビットを符号（1＝負）にし、残りに6をそのまま書く「符号と絶対値」の表し方。2の補数ではない。2の補数で 10000110 を読むと －122 になる。",
+      "11111001 は、＋6 の全ビットを反転しただけの「1の補数」。2の補数にするには、さらに1を足す必要がある。",
+      null
+    ],
+    "memoryTip": "2の補数＝反転して＋1。足して0になるか（あふれた桁は捨てる）で確かめる。",
+    "concepts": [
+      "C-A1-25-001",
+      "C-A1-25-065"
+    ],
+    "sources": [
+      {
+        "title": "The Java Language Specification, Java SE 21 Edition, Chapter 4 Types, Values, and Variables",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-032",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "8ビットの2の補数で表した整数どうしの加算のうち，結果が表せる範囲を超えて，あふれ（オーバフロー）が起きるものはどれか。",
+    "choices": [
+      "(－100)＋50",
+      "60＋(－70)",
+      "(－60)＋(－60)",
+      "100＋50"
+    ],
+    "answer": 3,
+    "stemPlain": "8ビットの2の補数で表せる整数の範囲（－128〜＋127）を、足し算の結果がはみ出すものを選ぶ。",
+    "explanation": "8ビットの2の補数で表せるのは －128〜＋127（－2⁷〜2⁷－1）。各式の結果：(－100)＋50＝－50、60＋(－70)＝－10、(－60)＋(－60)＝－120、100＋50＝150。範囲を超えるのは 150 だけ。Java の言語仕様は、整数の足し算があふれると、結果の符号が本当の和と逆になると書いている。実際に 100＋50 を8ビットで計算すると 10010110 になり、2の補数で読むと －106（正の数どうしを足したのに負の数）になる。押さえどころ：符号が違う数どうしの和は、2つの数の間に入るので、あふれない。",
+    "whyWrong": [
+      "(－100)＋50＝－50 は、－128〜＋127 の範囲に入る。符号が違う数どうしの和は2つの数の間に入るので、あふれない。",
+      "60＋(－70)＝－10 も、符号が違う数どうしの和で、範囲に入る。",
+      "(－60)＋(－60)＝－120 は、同じ符号どうしの和だが、－128 より大きいので範囲に収まる。負の側は ＋127 より1つ多い －128 まで表せる。",
+      null
+    ],
+    "memoryTip": "8ビットは －128〜＋127。あふれるのは同じ符号どうしを足したときだけ。",
+    "concepts": [
+      "C-A1-25-001",
+      "C-A1-25-065"
+    ],
+    "sources": [
+      {
+        "title": "The Java Language Specification, Java SE 21 Edition, Chapter 4 Types, Values, and Variables",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html"
+      },
+      {
+        "title": "The Java Language Specification, Java SE 21 Edition, Chapter 15 Expressions（15.18.2 Additive Operators）",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-033",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "集合 A＝{1，2，3，4}，B＝{3，4，5} について，A と B のどちらか一方だけに属する要素の集合はどれか。",
+    "choices": [
+      "1 と 2 と 5",
+      "1 と 2",
+      "3 と 4",
+      "1 と 2 と 3 と 4 と 5"
+    ],
+    "answer": 0,
+    "stemPlain": "A にだけある要素と、B にだけある要素を集める。両方にある要素は入れない。",
+    "explanation": "A にだけある要素は 1・2、B にだけある要素は 5。合わせて {1，2，5}。これは「A と B の和集合 {1，2，3，4，5}」から「積集合 {3，4}」を除いたもので、ベン図では2つの円の重ならない部分、論理演算では排他的論理和（XOR）に当たる。IPA の応用情報技術者試験のシラバスも、集合と命題の用語例に和集合・積集合・補集合を挙げている。",
+    "whyWrong": [
+      null,
+      "{1，2} は A から B の要素を除いた差集合（A－B）。B にだけある 5 が入っていない。",
+      "{3，4} は A と B の両方に属する積集合（A∩B）。「どちらか一方だけ」とは逆に、両方に入っている要素。",
+      "{1，2，3，4，5} は、どちらかに属する要素をすべて集めた和集合（A∪B）。両方に属する 3・4 も入ってしまう。"
+    ],
+    "memoryTip": "一方だけ＝和集合－積集合＝ベン図の重ならない所＝XOR。",
+    "concepts": [
+      "C-A1-25-004",
+      "C-A1-25-006"
+    ],
+    "sources": [
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      },
+      {
+        "title": "Python 標準ライブラリ Built-in Types（Bitwise Operations on Integer Types ほか）",
+        "url": "https://docs.python.org/3/library/stdtypes.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-034",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "命題「すべての社員がパスワードを変更した」の否定として，適切なものはどれか。",
+    "choices": [
+      "パスワードを変更していない社員が1人だけいる",
+      "パスワードを変更した社員が少なくとも1人いる",
+      "すべての社員がパスワードを変更していない",
+      "パスワードを変更していない社員が少なくとも1人いる"
+    ],
+    "answer": 3,
+    "stemPlain": "「全員が変えた」が成り立たないのはどんな場合かを表す文を選ぶ。",
+    "explanation": "「すべての社員が変更した」が誤りになるのは、変更していない社員が1人でもいるとき。だから否定は「変更していない社員が少なくとも1人いる」。述語論理の記号では、∀（すべての）の否定は ∃（ある〜が存在する）と「でない」の組になる。Stanford 哲学百科事典の「古典論理」の項は、∀ を全称量化子、∃ を存在量化子と説明している。押さえどころ：否定は、元の文と「ちょうど反対の場合」をすべて含む必要がある。",
+    "whyWrong": [
+      "「1人だけいる」は狭すぎる。変更していない社員が2人以上いる場合も、元の文「すべての社員が変更した」は誤りになるが、この文はその場合を含まない。",
+      "「変更した社員が少なくとも1人いる」は、元の文が正しいときにも成り立つ（全員が変更していれば、変更した社員はいる）。否定は、元の文と同時に正しくなってはいけない。",
+      "「すべての社員が変更していない」は、一部の社員だけが変更した場合を含まない。その場合も元の文は誤りなのに、この文も誤りになるので、否定にならない。",
+      null
+    ],
+    "memoryTip": "「すべて〜だ」の否定は「〜でないものが少なくとも1つある」。",
+    "concepts": [
+      "C-A1-25-018",
+      "C-A1-25-005"
+    ],
+    "sources": [
+      {
+        "title": "Stanford Encyclopedia of Philosophy「Classical Logic」",
+        "url": "https://plato.stanford.edu/entries/logic-classical/"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-035",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "8ビットのデータ x の上位4ビットをすべて0にし，下位4ビットはそのまま残したい。x に対して行う演算として，適切なものはどれか。",
+    "choices": [
+      "x と 00001111 の論理和をとる",
+      "x と 00001111 の論理積をとる",
+      "x と 00001111 の排他的論理和をとる",
+      "x と 11110000 の論理積をとる"
+    ],
+    "answer": 1,
+    "stemPlain": "8ビットの左半分を0にし、右半分は変えないためのビット演算（マスク）を選ぶ。",
+    "explanation": "論理積（AND）は、相手のビットが0の所を必ず0にし、相手のビットが1の所は元のまま残す。だから、残したい下位4ビットを1、消したい上位4ビットを0にした 00001111 と AND をとればよい。例：x＝10110110 なら、10110110 AND 00001111＝00000110。Python の組み込み型の説明でも、整数のビットごとの AND・OR・XOR が別の演算として定められている。",
+    "whyWrong": [
+      "論理和（OR）は、相手が1の所を必ず1にする。00001111 と OR をとると、下位4ビットがすべて1になり、上位4ビットは元のまま残る（例：10110110 → 10111111）。",
+      null,
+      "排他的論理和（XOR）は、相手が1の所を反転する。00001111 と XOR をとると、下位4ビットが反転し、上位4ビットは元のまま（例：10110110 → 10111001）。",
+      "11110000 と AND をとると、上位4ビットが残り、下位4ビットが0になる（例：10110110 → 10110000）。残す側と消す側が逆。"
+    ],
+    "memoryTip": "残す所を1、消す所を0にして AND。立てたいなら OR、反転なら XOR。",
+    "concepts": [
+      "C-A1-25-008",
+      "C-A1-25-006"
+    ],
+    "sources": [
+      {
+        "title": "Python 標準ライブラリ Built-in Types（Bitwise Operations on Integer Types ほか）",
+        "url": "https://docs.python.org/3/library/stdtypes.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-036",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "行列 A と B が次のとき，行列の積 AB はどれか。\n\nA の1行目（1，2），2行目（0，1）\nB の1行目（3，0），2行目（1，2）",
+    "choices": [
+      "1行目（3，0），2行目（0，2）",
+      "1行目（3，6），2行目（1，4）",
+      "1行目（4，2），2行目（1，3）",
+      "1行目（5，4），2行目（1，2）"
+    ],
+    "answer": 3,
+    "stemPlain": "2行2列の行列どうしの掛け算。「A の行」と「B の列」の数を順に掛けて足す。",
+    "explanation": "積 AB の i 行 j 列は、A の i 行目と B の j 列目の対応する数を掛けて足したもの。B の1列目は（3，1）、2列目は（0，2）。①1行1列：1×3＋2×1＝5。②1行2列：1×0＋2×2＝4。③2行1列：0×3＋1×1＝1。④2行2列：0×0＋1×2＝2。よって AB は 1行目（5，4）、2行目（1，2）。NumPy の matmul の説明も、この計算を行列の積として定めている。押さえどころ：行列の積は掛ける順で結果が変わる（BA は 1行目（3，6）、2行目（1，4）で、AB と違う）。",
+    "whyWrong": [
+      "1行目（3，0）、2行目（0，2）は、同じ位置の数どうしを掛けただけ（1×3、2×0、0×1、1×2）。行列の積は、行と列の数を掛けて足す。",
+      "1行目（3，6）、2行目（1，4）は、掛ける順を逆にした BA。例えば BA の1行1列は B の1行目と A の1列目で 3×1＋0×0＝3 になり、AB の 5 と違う。",
+      "1行目（4，2）、2行目（1，3）は、同じ位置の数どうしを足した A＋B（1＋3、2＋0、0＋1、1＋2）。積ではなく和。",
+      null
+    ],
+    "memoryTip": "積は「左の行 × 右の列」を掛けて足す。順を逆にすると別の答えになる。",
+    "concepts": [
+      "C-A1-25-009",
+      "C-A1-25-010"
+    ],
+    "sources": [
+      {
+        "title": "NumPy API numpy.matmul",
+        "url": "https://numpy.org/doc/stable/reference/generated/numpy.matmul.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-037",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "行列 A の1行目が（3，1），2行目が（2，1）のとき，A の逆行列はどれか。",
+    "choices": [
+      "1行目（1，－1），2行目（－2，3）",
+      "1行目（3，2），2行目（1，1）",
+      "1行目（1/3，1），2行目（1/2，1）",
+      "1行目（－3，－1），2行目（－2，－1）"
+    ],
+    "answer": 0,
+    "stemPlain": "A に掛けると単位行列（対角が1、ほかが0）になる行列を選ぶ。",
+    "explanation": "逆行列は、元の行列に掛けると単位行列（1行目（1，0）、2行目（0，1））になる行列。NumPy の linalg.inv の説明も、a と ainv を掛けると単位行列になる ainv を逆行列としている。2行2列の行列（a，b／c，d）の逆行列は、(ad－bc) で割った（d，－b／－c，a）。ここでは ad－bc＝3×1－1×2＝1 なので、逆行列は（1，－1／－2，3）。確かめ：A×逆行列の1行1列＝3×1＋1×(－2)＝1、1行2列＝3×(－1)＋1×3＝0、2行1列＝2×1＋1×(－2)＝0、2行2列＝2×(－1)＋1×3＝1 で、単位行列になる。",
+    "whyWrong": [
+      null,
+      "1行目（3，2）、2行目（1，1）は、行と列を入れ替えた転置行列。A に掛けると1行1列が 3×3＋1×1＝10 になり、単位行列にならない。",
+      "1行目（1／3，1）、2行目（1／2，1）は、各数の逆数を並べただけ。数の割り算の考えをそのまま当てはめても、行列の逆行列にはならない（A に掛けると1行1列が 3×1／3＋1×1／2＝1.5）。",
+      "1行目（－3，－1）、2行目（－2，－1）は、各数の符号を変えた －A。A に足すと0になる行列で、掛けて単位行列になる行列ではない。"
+    ],
+    "memoryTip": "逆行列＝掛けて単位行列になる相手。2行2列は「a と d を入れ替え、b と c の符号を変え、ad－bc で割る」。",
+    "concepts": [
+      "C-A1-25-010",
+      "C-A1-25-009"
+    ],
+    "sources": [
+      {
+        "title": "NumPy API numpy.linalg.inv",
+        "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.inv.html"
+      },
+      {
+        "title": "NumPy API numpy.identity",
+        "url": "https://numpy.org/doc/stable/reference/generated/numpy.identity.html"
+      },
+      {
+        "title": "NumPy API numpy.transpose",
+        "url": "https://numpy.org/doc/stable/reference/generated/numpy.transpose.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-038",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "2つのベクトル A＝(1，2，2)，B＝(2，1，2) のコサイン類似度はどれか。",
+    "choices": [
+      "約0.11（1/9）",
+      "約0.89（8/9）",
+      "約1.41（√2）",
+      "8"
+    ],
+    "answer": 1,
+    "stemPlain": "2つの数の並び（ベクトル）が、どれだけ同じ向きかを表す値を計算する。内積を、それぞれの長さの積で割る。",
+    "explanation": "コサイン類似度＝内積÷（A の長さ×B の長さ）。scikit-learn の説明も、2つのベクトルの内積を、それぞれの長さ（L2 ノルム）の積で割ったものとしている。①内積＝1×2＋2×1＋2×2＝2＋2＋4＝8。②A の長さ＝√(1²＋2²＋2²)＝√9＝3。③B の長さ＝√(2²＋1²＋2²)＝√9＝3。④8÷(3×3)＝8/9（約0.89）。1 に近いので、ほぼ同じ向きを向いている。",
+    "whyWrong": [
+      "約0.11（1/9）は、1 から 8/9 を引いた値（コサイン距離と呼ばれることがある値）。似ているほど0に近づく値で、コサイン類似度そのものではない。",
+      null,
+      "約1.41（√2）は、2つのベクトルの差 (－1，1，0) の長さ（ユークリッド距離）。向きではなく、点どうしの離れ具合を表す。",
+      "8 は内積だけの値。ベクトルの長さで割っていないので、長いベクトルほど大きくなり、向きの近さだけを比べることができない。"
+    ],
+    "memoryTip": "コサイン類似度＝内積÷長さの積。同じ向き1、直角0、逆向き－1。",
+    "concepts": [
+      "C-A1-25-011",
+      "C-A1-25-009"
+    ],
+    "sources": [
+      {
+        "title": "scikit-learn User Guide「Pairwise metrics, Affinities and Kernels（Cosine similarity）」",
+        "url": "https://scikit-learn.org/stable/modules/metrics.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-039",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "f(x)＝x²－3 の正の解をニュートン法で求める。最初の近似値を x＝2 としたとき，1回目の反復で得られる次の近似値はどれか。",
+    "choices": [
+      "1.5",
+      "1.732",
+      "1.75",
+      "2.25"
+    ],
+    "answer": 2,
+    "stemPlain": "x＝2 の点で曲線に接線を引き、その接線が x 軸と交わる点を求める。",
+    "explanation": "ニュートン法の1回の反復は「次の値＝いまの値 －（関数の値 ÷ 傾き）」。米国 NIST の数学関数の手引き（DLMF）も、この式でニュートン法を示している。①いまの値 x＝2 での関数の値：2²－3＝1。②傾き（f(x) を微分した 2x）：2×2＝4。③1÷4＝0.25。④次の値：2－0.25＝1.75。確かめ：点 (2，1) を通る傾き4の接線は y＝4(x－2)＋1 で、y＝0 とおくと x＝2－1／4＝1.75。本当の解 √3≒1.732 に近づいている。",
+    "whyWrong": [
+      "1.5 は、区間の真ん中を取る二分法の考え方（例えば 1 と 2 の真ん中）の値。ニュートン法は接線と x 軸の交点を使う。",
+      "1.732 は本当の解 √3 の近い値。1回の反復ではここまで届かず、反復をくり返して近づいていく。",
+      null,
+      "2.25 は、関数の値÷傾き（0.25）を引くのではなく足した値。正しくは引くので、解に近づく向き（2 より小さい側）へ進む。"
+    ],
+    "memoryTip": "次＝いま－値÷傾き。接線と x 軸の交点に飛ぶ。",
+    "concepts": [
+      "C-A1-25-012",
+      "C-A1-25-013"
+    ],
+    "sources": [
+      {
+        "title": "NIST Digital Library of Mathematical Functions §3.8 Nonlinear Equations（3.8(ii) Newton’s Rule）",
+        "url": "https://dlmf.nist.gov/3.8"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-040",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "区間 [0，2] で解を持つ連続関数について，二分法で解を求める。1回の操作で区間の幅を半分にするとき，区間の幅が初めて 0.01 未満になるのは何回目の操作の後か。",
+    "choices": [
+      "7",
+      "8",
+      "100",
+      "200"
+    ],
+    "answer": 1,
+    "stemPlain": "幅2の区間を、1回ごとに半分にしていく。幅が0.01より小さくなるのは何回目かを数える。",
+    "explanation": "n 回の操作の後の幅は 2÷2ⁿ。これが 0.01 未満になるには 2ⁿ＞2÷0.01＝200。2⁷＝128 では足りず（幅 2÷128≒0.0156）、2⁸＝256 で初めて超える（幅 2÷256≒0.0078）。よって8回。別の確かめ：幅は 2 → 1 → 0.5 → 0.25 → 0.125 → 0.0625 → 0.03125 → 0.015625 → 0.0078125 と、8回目で 0.01 を下回る。IPA の応用情報技術者試験のシラバスも、数値解析の例に二分法を挙げている。",
+    "whyWrong": [
+      "7回では幅は 2÷128≒0.0156 で、まだ 0.01 以上。最初の幅が1なら7回で足りるが、ここでは幅2から始まるので1回多く要る。",
+      null,
+      "100 は、幅を毎回 0.02 ずつ減らすと考えたときの回数（2÷0.02）。二分法は幅を半分ずつにするので、回数はずっと少ない。",
+      "200 は、2÷0.01 をそのまま回数とした値。2ⁿ がこの値を超える n を求めるのが正しい。"
+    ],
+    "memoryTip": "二分法の回数＝2 を何回掛けると「最初の幅÷精度」を超えるか。",
+    "concepts": [
+      "C-A1-25-013",
+      "C-A1-25-012"
+    ],
+    "sources": [
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-041",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "頂点 A，B，C，D から成る無向グラフの隣接行列が次のとき，このグラフの辺の数はどれか。ここで，行と列は A，B，C，D の順とし，1 は辺があることを表す。\n\nA の行（0，1，1，0）\nB の行（1，0，1，1）\nC の行（1，1，0，1）\nD の行（0，1，1，0）",
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "10"
+    ],
+    "answer": 1,
+    "stemPlain": "頂点どうしのつながりを表にした隣接行列から、線（辺）が何本あるかを数える。",
+    "explanation": "辺を書き出すと、A－B、A－C、B－C、B－D、C－D の5本。無向グラフでは、A－B の辺は「A の行の B 列」と「B の行の A 列」の2か所に1が入るので、行列の1の数（2＋3＋3＋2＝10）を2で割ると辺の数（5）になる。米国 NIST の辞典は、隣接行列を、頂点の数×頂点の数の表で、i から j へ辺があればその所に印を入れるグラフの表し方と説明している。",
+    "whyWrong": [
+      "4 は、5本のうち1本を数え落とした値。A－B、A－C、B－C、B－D、C－D の5本を、表の右上の半分（対角より上）だけで数えると漏れが無い。",
+      null,
+      "6 は、頂点4つの間に引ける辺の最大の数（4×3÷2）。この表では A－D の所が0なので、A と D は直接つながっていない。",
+      "10 は、行列の1の数をそのまま数えた値。無向グラフでは1本の辺が2か所に現れるので、2で割る必要がある。"
+    ],
+    "memoryTip": "無向グラフの辺の数＝隣接行列の1の数÷2（対角より上だけ数えてもよい）。",
+    "concepts": [
+      "C-A1-25-014",
+      "C-A1-25-009"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「adjacency-matrix representation」",
+        "url": "https://xlinux.nist.gov/dads/HTML/adjacencyMatrixRep.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「graph」",
+        "url": "https://xlinux.nist.gov/dads/HTML/graph.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-042",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "1台の窓口に，客がでたらめな間隔で到着し，M/M/1 の待ち行列モデルに従う。平均サービス時間が2分，窓口の利用率が 0.8 のとき，客が窓口のサービスを受け始めるまでの平均待ち時間は何分か。",
+    "choices": [
+      "1.6",
+      "4",
+      "8",
+      "10"
+    ],
+    "answer": 2,
+    "stemPlain": "窓口1つで、利用率0.8、1人の処理が平均2分のとき、列で待つ時間の平均を計算する。処理されている時間は含めない。",
+    "explanation": "M/M/1 の平均待ち時間（サービスの時間を含まない）＝利用率÷(1－利用率)×平均サービス時間。MIT の講義資料は、列で待つ平均時間を λ／(μ(μ－λ))（λ＝到着率、μ＝処理率）と導いており、利用率 ρ＝λ／μ、平均サービス時間＝1／μ で書き直すと ρ／(1－ρ)×平均サービス時間になる。計算：0.8÷(1－0.8)＝0.8÷0.2＝4。4×2分＝8分。押さえどころ：サービス時間を含めた平均（応答時間）なら 8＋2＝10分。",
+    "whyWrong": [
+      "1.6 は、利用率×平均サービス時間（0.8×2）。(1－利用率）で割っていないので、利用率が高いほど待ちが急に延びる性質が表れていない。",
+      "4 は、利用率÷(1－利用率）の値（0.8÷0.2）。平均サービス時間の2分を掛けていない。",
+      null,
+      "10 は、待ち時間8分にサービスの2分を足した、窓口を離れるまでの時間（応答時間）。問題はサービスを受け始めるまでの時間なので、2分は含めない。"
+    ],
+    "memoryTip": "待ち時間＝ρ÷(1－ρ)×サービス時間。応答時間はそこにサービス時間を足す。",
+    "concepts": [
+      "C-A1-25-015"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare 2.854 Introduction to Manufacturing Systems（Fall 2016）M/M/1 Queue",
+        "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-043",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "7ビットのデータに偶数パリティのビットを1ビット付けて送った。通信の途中で，8ビットのうち2ビットが反転した。受信側で行うパリティチェックの結果として，適切なものはどれか。",
+    "choices": [
+      "誤りは検出されるが，どのビットが誤りかは分からない",
+      "誤りが検出され，反転したビットの位置も分かる",
+      "1ビットの誤りとして検出され，1ビットだけ訂正される",
+      "1の個数が偶数のままなので，誤りは検出されない"
+    ],
+    "answer": 3,
+    "stemPlain": "「1の個数が偶数になるように1ビット足す」方式で、2ビットが同時に入れ替わると、チェックで見つかるかを考える。",
+    "explanation": "偶数パリティは、8ビット全体の1の個数が偶数になるように検査用のビットを付ける。受信側は1の個数が偶数かどうかだけを調べる。2ビットが反転すると、1の個数は「2増える」「2減る」「1増えて1減る」のどれかになり、どの場合も偶数のまま変わらない。だから誤りは検出されない。（この結論は、パリティの仕組みから導いた帰結。）IPA の応用情報技術者試験のシラバスも、誤り検出・訂正の用語例にパリティチェックとハミング符号を挙げている。押さえどころ：パリティで見つかるのは、反転したビットが奇数個のとき。",
+    "whyWrong": [
+      "「検出されるが位置は分からない」は、1ビット（奇数個）が反転したときの結果。2ビットの反転では1の個数が偶数のままなので、そもそも検出されない。",
+      "反転したビットの位置まで分かるのは、検査ビットを複数持つハミング符号などの仕組み。パリティは1ビットだけなので、位置は分からない。",
+      "パリティには訂正の機能が無い。1ビットの誤りの訂正は、ハミング符号のように、どのビットが誤りかを指す検査ビットを持つ符号で行う。",
+      null
+    ],
+    "memoryTip": "パリティは「奇数個の反転」だけ見つかる。2個の反転は素通り。位置は分からない。",
+    "concepts": [
+      "C-A1-25-016"
+    ],
+    "sources": [
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-044",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "4種類の文字 A，B，C，D の出現の割合が，A 40％，B 30％，C 20％，D 10％ である。ハフマン符号で符号化したとき，1文字あたりの平均の符号の長さは何ビットか。",
+    "choices": [
+      "1.9",
+      "2.0",
+      "2.25",
+      "2.6"
+    ],
+    "answer": 0,
+    "stemPlain": "よく出る文字ほど短い符号にするハフマン符号を作り、1文字あたりの平均の長さを計算する。",
+    "explanation": "ハフマン符号は、割合の最も小さい2つをまとめる、を1つになるまでくり返して木を作る（米国 NIST の辞典）。①最も小さい C（20％）と D（10％）をまとめる → CD 30％。②残りは A 40％、B 30％、CD 30％。小さい B と CD をまとめる → 60％。③A 40％ と 60％ をまとめて完成。木の深さが符号の長さになり、A＝1ビット、B＝2ビット、C＝3ビット、D＝3ビット（例：A＝0、B＝10、C＝110、D＝111）。平均＝0.4×1＋0.3×2＋0.2×3＋0.1×3＝0.4＋0.6＋0.6＋0.3＝1.9ビット。4文字を同じ長さの2ビットで表すより短い。",
+    "whyWrong": [
+      null,
+      "2.0 は、4文字をすべて2ビットの同じ長さで表したときの長さ。出現の割合に合わせて長さを変えるハフマン符号は、これより短くなる。",
+      "2.25 は、符号の長さ 1・2・3・3 をそのまま平均した値（9÷4）。出現の割合で重みを付けて平均する必要がある。",
+      "2.6 は、長さを逆に割り当てた（よく出る A を3ビット、まれな D を1ビットにした）ときの平均（0.4×3＋0.3×3＋0.2×2＋0.1×1）。ハフマン符号は、よく出る文字ほど短くする。"
+    ],
+    "memoryTip": "ハフマン＝小さい2つをまとめる、をくり返す。平均の長さ＝割合×長さの合計。",
+    "concepts": [
+      "C-A1-25-017",
+      "C-A1-25-039",
+      "C-A1-25-016"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「Huffman coding」",
+        "url": "https://xlinux.nist.gov/dads/HTML/huffmanCoding.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-045",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "次の BNF で定義される〈数〉として，正しく生成されるものはどれか。\n\n〈数字〉::＝ 0｜1｜2｜3｜4｜5｜6｜7｜8｜9\n〈数〉::＝ 〈数字〉｜〈数〉〈数字〉",
+    "choices": [
+      "－26",
+      "20.26",
+      "（空の文字列）",
+      "2026"
+    ],
+    "answer": 3,
+    "stemPlain": "「〈数〉は、数字1つか、〈数〉の後ろに数字を1つ付けたもの」という規則で作れる文字列を選ぶ。",
+    "explanation": "規則を読むと、〈数〉はまず〈数字〉1つ（例：2）で、それに〈数字〉を後ろに1つずつ付けていける（2 → 20 → 202 → 2026）。だから、数字だけが1文字以上並んだ文字列が〈数〉になる。2026 は「2」から始めて 0・2・6 を順に付ければ作れる。BNF（Backus-Naur Form）は、記号を何に置き換えられるかを並べて文法を書く書き方で、IPA の応用情報技術者試験のシラバスも、形式言語・文法の表記法の項で BNF を挙げている。",
+    "whyWrong": [
+      "－26 は、先頭の「－」がどの規則にも無い記号なので作れない。符号を許すには、〈数〉の前に「－」を置ける規則が別に要る。",
+      "20.26 は、途中の「.」（小数点）がどの規則にも無いので作れない。小数を許すには、小数点を含む規則が要る。",
+      "空の文字列は作れない。〈数〉はいちばん短くても〈数字〉1つなので、少なくとも1文字の数字を含む。",
+      null
+    ],
+    "memoryTip": "「〈数〉::＝〈数字〉｜〈数〉〈数字〉」は「数字が1文字以上並んだもの」。規則に無い記号は作れない。",
+    "concepts": [
+      "C-A1-25-019",
+      "C-A1-25-020"
+    ],
+    "sources": [
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      },
+      {
+        "title": "Python 言語リファレンス 1. Introduction（Notation）",
+        "url": "https://docs.python.org/3/reference/introduction.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-046",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "n＝1,000 のデータを1秒で処理するアルゴリズムがある。このアルゴリズムの時間計算量が O(n²) のとき，n＝3,000 のデータの処理にかかる時間はおよそ何秒か。ここで，処理時間は計算量の式に比例するものとする。",
+    "choices": [
+      "3",
+      "3.5",
+      "9",
+      "27"
+    ],
+    "answer": 2,
+    "stemPlain": "データの数の2乗に比例して時間が増えるとき、データが3倍になると時間は何倍になるかを計算する。",
+    "explanation": "O(n²) では、時間は n² に比例する。n が 1,000 から 3,000 へ3倍になると、時間は 3²＝9倍になり、1秒×9＝9秒。別の確かめ：3,000²÷1,000²＝9,000,000÷1,000,000＝9。米国 NIST の辞典は、O 記法を、問題の大きさ n に対する時間やメモリの目安と説明している。",
+    "whyWrong": [
+      "3秒は、時間が n に比例する O(n) のアルゴリズムの場合（データが3倍なら時間も3倍）。",
+      "3.5秒は、O(n log n) の場合の値（3,000×log₂3,000÷(1,000×log₂1,000)≒3×11.55÷9.97≒3.5）。",
+      null,
+      "27秒は、時間が n³ に比例する O(n³) の場合（3³＝27倍）。"
+    ],
+    "memoryTip": "データが k 倍なら、O(n) は k 倍、O(n²) は k² 倍、O(n³) は k³ 倍。",
+    "concepts": [
+      "C-A1-25-021",
+      "C-A1-25-022"
+    ],
+    "figures": [
+      "fig-a1-algo-bigo"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「big-O notation」",
+        "url": "https://xlinux.nist.gov/dads/HTML/bigOnotation.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-047",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "Unicode と UTF-8 の関係を説明したものとして，適切なものはどれか。",
+    "choices": [
+      "UTF-8 は，Unicode の各文字の番号を，1文字あたり1〜4バイトの並びで表す符号化方式である",
+      "UTF-8 は，Unicode の各文字の番号を，16ビットの単位1つか2つで表す符号化方式である",
+      "UTF-8 は，日本語の文字に番号を割り当てたシフトJISを，世界の文字に広げた文字集合である",
+      "Unicode は，UTF-8 で使う文字の形（字体）を描くための図形の決まりである"
+    ],
+    "answer": 0,
+    "stemPlain": "世界中の文字に番号を付けた Unicode と、その番号をバイトの並びにする UTF-8 が、それぞれ何かを選ぶ。",
+    "explanation": "Unicode は、世界中の文字に1つずつ番号（コードポイント、U+0000〜U+10FFFF）を割り当てた文字の表。その番号をコンピュータで保存・送信するためのバイトの並びにする方法が UTF-8・UTF-16・UTF-32 などの符号化方式。Unicode のよくある質問は、UTF-8 では1文字を1〜4バイト、UTF-16 では16ビットの単位1つか2つ、UTF-32 では32ビット1つで表すと説明している。Python の Unicode の説明によると、UTF-8 では番号が128未満の文字（英数字など）は1バイトのまま、128以上の文字は2〜4バイトになる。",
+    "whyWrong": [
+      null,
+      "16ビットの単位1つか2つで表すのは UTF-16。UTF-8 は8ビット（1バイト）を単位にし、英数字を1バイトで表せる。",
+      "シフトJIS は日本語の文字コードで、Unicode とは別の番号の付け方をしている。UTF-8 はシフトJIS を広げたものではなく、Unicode の番号をバイトにする方法。",
+      "Unicode は文字の番号の表（文字集合）で、文字の形を描く決まりではない。文字の形を決めるのはフォント。"
+    ],
+    "memoryTip": "Unicode＝番号の表。UTF-8＝番号を1〜4バイトにする方法。UTF-16＝16ビット単位。",
+    "concepts": [
+      "C-A1-25-023",
+      "C-A1-25-065"
+    ],
+    "sources": [
+      {
+        "title": "Unicode Consortium FAQ「UTF-8, UTF-16, UTF-32 & BOM」",
+        "url": "https://www.unicode.org/faq/utf_bom.html"
+      },
+      {
+        "title": "Python Unicode HOWTO",
+        "url": "https://docs.python.org/3/howto/unicode.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-048",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "情報理論"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "英大文字26種類と数字10種類の計36種類の文字を使い，固定長のコードで 50,000 人の会員にそれぞれ異なるコードを割り当てたい。必要な最小の桁数はどれか。",
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "stemPlain": "36種類の文字を n 桁並べると何通り作れるかを考え、50,000 通り以上になる最小の n を求める。",
+    "explanation": "36種類の文字を n 桁並べると 36ⁿ 通りのコードが作れる。①3桁：36³＝36×36×36＝1,296×36＝46,656 通りで、50,000 に足りない。②4桁：36⁴＝46,656×36＝1,679,616 通りで足りる。よって4桁。IPA の応用情報技術者試験のシラバスも、コード設計を扱っている。押さえどころ：作れる数は「種類の数の桁数乗」。足し算や掛け算（36×3）ではない。",
+    "whyWrong": [
+      "3桁では 36³＝46,656 通りしか作れず、50,000 人に足りない。",
+      null,
+      "5桁は、数字だけ（10種類）で考えたときに必要な桁数（10⁵＝100,000）。英大文字も使えるので、少ない桁で足りる。",
+      "6桁でも足りるが、4桁で 1,679,616 通り作れるので、最小ではない。"
+    ],
+    "memoryTip": "作れる数＝種類の数ⁿ。必要な数を超える最小の n を探す。",
+    "concepts": [
+      "C-A1-25-024",
+      "C-A1-25-023"
+    ],
+    "sources": [
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-049",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "データ構造"
+    ],
+    "format": "combo",
+    "difficulty": 1,
+    "stem": "空のスタックとキューに，それぞれ 1，2，3，4 の順にデータを入れた後，2回ずつデータを取り出した。スタックとキューから取り出されたデータを，取り出した順に並べたものの組合せとして，適切なものはどれか。\n\nスタックから取り出したデータ：（ア）\nキューから取り出したデータ：（イ）",
+    "choices": [
+      "（ア）1，2　（イ）1，2",
+      "（ア）1，2　（イ）4，3",
+      "（ア）4，3　（イ）1，2",
+      "（ア）4，3　（イ）4，3"
+    ],
+    "answer": 2,
+    "stemPlain": "1、2、3、4 の順に入れたとき、スタック（最後に入れたものから出す）とキュー（最初に入れたものから出す）から、2回ずつ出てくる値を考える。",
+    "explanation": "スタックとキューの違いは、取り出す順。スタックは後入れ先出し（LIFO）で、最後に入れた4が最初に出て、次に3が出る → 4，3。キューは先入れ先出し（FIFO）で、最初に入れた1が最初に出て、次に2が出る → 1，2。米国 NIST の辞典は、スタックを「最も新しく加えた要素だけを取り除ける集まり」、キューを「最も早く加えた要素だけを取り出せる集まり」と定義している。",
+    "whyWrong": [
+      "（ア）が誤り。1，2 の順に出るのは、先に入れたものから出すキューの場合。スタックは最後に入れた4から出す。",
+      "（ア）（イ）の両方が誤り。スタックとキューの取り出し方を入れ替えている。スタックは4，3、キューは1，2 の順に出る。",
+      null,
+      "（イ）が誤り。4，3 の順に出るのは、最後に入れたものから出すスタックの場合。キューは最初に入れた1から出す。"
+    ],
+    "memoryTip": "スタック＝積んだ皿（上から取る）。キュー＝レジの行列（先に並んだ人から）。",
+    "concepts": [
+      "C-A1-25-027",
+      "C-A1-25-028"
+    ],
+    "figures": [
+      "fig-a1-algo-stack-queue"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「stack」",
+        "url": "https://xlinux.nist.gov/dads/HTML/stack.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「queue」",
+        "url": "https://xlinux.nist.gov/dads/HTML/queue.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-050",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "データ構造"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "要素が A→B→D の順につながった単方向の連結リストがある。各要素は，次の要素の位置を指すポインタを持つ。B と D の間に新しい要素 C を挿入する手順として，適切なものはどれか。",
+    "choices": [
+      "C のポインタに D の位置を入れてから，B のポインタに C の位置を入れる",
+      "B のポインタに C の位置を入れてから，C のポインタに B のポインタの値を入れる",
+      "D のポインタに C の位置を入れてから，C のポインタに B の位置を入れる",
+      "C のポインタに B の位置を入れてから，B のポインタに D の位置を入れる"
+    ],
+    "answer": 0,
+    "stemPlain": "数珠つなぎのリストの途中に要素を1つ入れるとき、どの順番でつなぎ替えれば、D への道が切れずに A→B→C→D になるかを選ぶ。",
+    "explanation": "挿入した後は A→B→C→D の順につながる必要がある。つまり、B の次が C、C の次が D になればよい。先に C のポインタに D の位置を入れておけば、そのあと B のポインタを C に書き換えても、D への道は C から残る。米国 NIST の辞典は、連結リストを「各要素が次の要素へのリンクを持つリスト」と説明している。配列と違い、後ろの要素をずらさず、2か所のポインタの書き換えだけで挿入できる。",
+    "whyWrong": [
+      null,
+      "先に B のポインタを C に書き換えると、B のポインタの値は C の位置になる。そのあと C のポインタに B のポインタの値を入れると、C が自分自身を指してしまい、D への道が失われる。",
+      "D のポインタに C を入れると、D の次が C になり、B から D への元のつながりもそのまま残る。A→B→D→C…となり、C は B と D の間に入らない。",
+      "C のポインタに B を入れると、C の次が B になってしまう。B のポインタも D のままなので、A→B→D は変わらず、C はどこからもたどれない。"
+    ],
+    "memoryTip": "挿入は「新しい要素に次を持たせてから、前の要素をつなぎ替える」。順を逆にすると先が切れる。",
+    "concepts": [
+      "C-A1-25-026",
+      "C-A1-25-025"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「linked list」",
+        "url": "https://xlinux.nist.gov/dads/HTML/linkedList.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-051",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "データ構造"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "要素が 5行10列の2次元配列 a を，行の順（a[0][0]，a[0][1]，…，a[0][9]，a[1][0]，…の順）に主記憶の連続した領域に格納する。1要素は4バイトで，a[0][0] の先頭アドレスが 1000 のとき，a[2][3] の先頭アドレスはどれか。ここで，添字は行・列ともに0から始まり，アドレスは1バイトごとに1ずつ増える。",
+    "choices": [
+      "1023",
+      "1068",
+      "1092",
+      "1096"
+    ],
+    "answer": 2,
+    "stemPlain": "表の形の配列を、1行目から順に1列に並べてメモリに置く。2行3列目（0から数える）の要素が、先頭から何バイト目にあるかを計算する。",
+    "explanation": "行の順に並べるので、a[2][3] の前には、0行目と1行目のすべて（2行×10列＝20個）と、2行目の a[2][0]〜a[2][2] の3個、合わせて 2×10＋3＝23 個の要素がある。1要素4バイトなので、23×4＝92 バイト先。1000＋92＝1092。別の確かめ：a[2][0] は 1000＋20×4＝1080、そこから3個先で 1080＋3×4＝1092。米国 NIST の辞典は、配列を、整数の添字でどの位置にもすぐ取り出せる要素の集まりと説明している。",
+    "whyWrong": [
+      "1023 は、要素の個数23 をそのまま足した値。1要素は4バイトなので、23×4＝92 を足す必要がある。",
+      "1068 は、列の順（a[0][0]，a[1][0]，…）に並べた場合の値（3列×5行＋2＝17個、17×4＝68）。問題は行の順に並べている。",
+      null,
+      "1096 は、添字を1から数えたとして要素を1つ多く数えた値（24×4＝96）。添字は0から始まるので、a[2][3] の前の要素は23個。"
+    ],
+    "memoryTip": "行の順の位置＝先頭＋（行×列数＋列）×1要素の大きさ。",
+    "concepts": [
+      "C-A1-25-025"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「array」",
+        "url": "https://xlinux.nist.gov/dads/HTML/array.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-052",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "データ構造"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "完全2分木の節に，根を1番として，上の段から順に，同じ段では左から順に番号を付け，番号の順に配列に格納する。このとき，5番の節の親の番号は（ア）であり，5番の節の子の番号は（イ）である。（ア），（イ）に入れる字句の組合せとして，適切なものはどれか。",
+    "choices": [
+      "（ア）2　（イ）6 と 7",
+      "（ア）2　（イ）10 と 11",
+      "（ア）4　（イ）6 と 7",
+      "（ア）4　（イ）10 と 11"
+    ],
+    "answer": 1,
+    "stemPlain": "上から、左から順に番号を付けた完全2分木で、5番の節の親と子が何番になるかを求める。",
+    "explanation": "1から番号を付けた完全2分木では、i 番の節の子は 2i 番と 2i＋1 番、親は i÷2 の整数部分の番号になる。米国 NIST の辞典も、完全2分木は配列で効率よく表せ、i 番の節の子は 2i と 2i＋1、親は i／2 の位置にある（1から数える場合）と説明している。①親：5÷2＝2.5 の整数部分で2番。②子：5×2＝10番と 5×2＋1＝11番。確かめ：1番の子は2・3番、2番の子は4・5番で、5番の親は2番になっている。",
+    "whyWrong": [
+      "（イ）が誤り。6 と 7 は、5番の右隣の節（同じ段の続き）の番号で、5番の子ではない。子は 2×5＝10 と 11。",
+      null,
+      "（ア）（イ）の両方が誤り。4番は5番の左隣の兄弟（同じ親2番の子）で、親ではない。6 と 7 も5番の子ではなく、3番の子。",
+      "（ア）が誤り。4番は、5番と同じく2番の子（兄弟）。親は 5÷2 の整数部分の2番。"
+    ],
+    "memoryTip": "1から数える完全2分木：子は 2i と 2i＋1、親は i÷2（切り捨て）。",
+    "concepts": [
+      "C-A1-25-030",
+      "C-A1-25-035",
+      "C-A1-25-025"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「complete binary tree」",
+        "url": "https://xlinux.nist.gov/dads/HTML/completeBinaryTree.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-053",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "データ構造"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "空の2分探索木に，50，30，70，20，40，60 の順にデータを挿入した。続けて 35 を挿入したとき，35 はどの節の子として加えられるか。",
+    "choices": [
+      "20 の右の子",
+      "30 の右の子",
+      "40 の右の子",
+      "40 の左の子"
+    ],
+    "answer": 3,
+    "stemPlain": "「左は小さく、右は大きく」の木に順にデータを入れていき、最後に35 が入る場所を、根から大小を比べてたどって決める。",
+    "explanation": "2分探索木は、各節の左の部分木にはその節より小さい値、右の部分木には大きい値を置く（米国 NIST の辞典）。木の形：根50、50 の左に30・右に70、30 の左に20・右に40、70 の左に60。35 を入れる：①50 より小さいので左の30へ。②30 より大きいので右の40へ。③40 より小さいので40 の左へ。40 の左は空いているので、そこに入る。",
+    "whyWrong": [
+      "20 の右の子にはならない。35 は 30 より大きいので、根50 から左に進んだあと、30 で右（40 の側）に進む。20 の側には行かない。",
+      "30 の右の子には、すでに 40 がいる。35 はそこからさらに 40 と比べて進む。",
+      "40 の右には、40 より大きい値が入る。35 は 40 より小さいので左に入る。",
+      null
+    ],
+    "memoryTip": "2分探索木の挿入＝根から「小さければ左、大きければ右」と進み、空いた所に入れる。",
+    "concepts": [
+      "C-A1-25-031",
+      "C-A1-25-030"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「binary search tree」",
+        "url": "https://xlinux.nist.gov/dads/HTML/binarySearchTree.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-054",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "データ構造"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "木構造に関する次の記述中の（ア），（イ）に入れる字句の組合せとして，適切なものはどれか。\n\n（ア）は，どの節でも左右の部分木の高さの差が1以下になるように保つ2分探索木である。（イ）は，キーをすべて葉に置き，葉を順にたどって範囲の検索をしやすくした多分木であり，データベースの索引に使われる。",
+    "choices": [
+      "（ア）AVL 木　（イ）B+木",
+      "（ア）AVL 木　（イ）ヒープ",
+      "（ア）B 木　（イ）B+木",
+      "（ア）B 木　（イ）ヒープ"
+    ],
+    "answer": 0,
+    "stemPlain": "（ア）は左右の高さの差を1以下に保つ2分探索木の名前、（イ）はデータを全部葉に置く、索引向けの木の名前。組を選ぶ。",
+    "explanation": "（ア）AVL 木は、米国 NIST の辞典によると、各節の2つの部分木の高さの差が1以下のバランスのとれた2分探索木で、探索・挿入・削除が O(log n)。崩れたら回転で直す。（イ）B+木は、NIST の辞典によると、キーを葉に置いた B 木。全データが葉にそろうので、葉をつないでおけば範囲の検索を葉の順にたどって行える。",
+    "whyWrong": [
+      null,
+      "（イ）のヒープが誤り。ヒープは、どの節も親の値が子の値以上（または以下）になるように保つ完全2分木で、最大（最小）をすぐ取り出すための木。範囲の検索や索引には使わない。",
+      "（ア）の B 木が誤り。B 木は1つの節に多くの子（m／2〜m 個）を持つバランス木で、子が2つまでの2分探索木ではない。",
+      "（ア）（イ）の両方が誤り。B 木は多くの子を持つ木で2分木ではなく、ヒープは親子の大小だけを決める木で、範囲の検索には向かない。"
+    ],
+    "memoryTip": "AVL＝2分木で高さの差1以下。B 木＝子が多い。B+木＝データは全部葉。ヒープ＝根が最大（最小）。",
+    "concepts": [
+      "C-A1-25-032",
+      "C-A1-25-033",
+      "C-A1-25-035"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「AVL tree」",
+        "url": "https://xlinux.nist.gov/dads/HTML/avltree.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「B-tree」",
+        "url": "https://xlinux.nist.gov/dads/HTML/btree.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「B+-tree」",
+        "url": "https://xlinux.nist.gov/dads/HTML/bplustree.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「heap」",
+        "url": "https://xlinux.nist.gov/dads/HTML/heap.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-055",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "データ構造"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "根を1番として，完全2分木の節を上の段から順に，同じ段では左から順に配列の1番目から格納する。i 番目の要素の子は 2i 番目と 2i＋1 番目にある。次の配列（左から1番目，2番目，…の順に要素を並べたもの）のうち，どの節の値もその子の値以下になっている（最小値を根に持つヒープになっている）ものはどれか。",
+    "choices": [
+      "2 3 5 8 1 6",
+      "2 5 3 4 6 1",
+      "5 2 3 8 6 4",
+      "2 5 3 8 6 4"
+    ],
+    "answer": 3,
+    "stemPlain": "配列で表した木の、どの親子を見ても「親が子より小さいか等しい」になっているものを選ぶ。",
+    "explanation": "親子の組を順に調べる。「2 5 3 8 6 4」なら、1番目2 の子は2番目5・3番目3（2≦5、2≦3）、2番目5 の子は4番目8・5番目6（5≦8、5≦6）、3番目3 の子は6番目4（3≦4）で、すべて成り立つ。Python の heapq の説明も、どの k でも heap[k]≦heap[2k＋1] かつ heap[k]≦heap[2k＋2] を満たし（0から数える場合）、最小の要素がいつも根にあるものをヒープとしている。米国 NIST の辞典も、ヒープを、どの節もキーが親以上（または以下）の完全木と定義している。",
+    "whyWrong": [
+      "「2 3 5 8 1 6」は、2番目3 の子の5番目が1 で、親3 より子1 が小さい。最小の1 が根に来ていないのでヒープではない。",
+      "「2 5 3 4 6 1」は、3番目3 の子の6番目が1 で、親3 より子1 が小さいのでヒープではない。",
+      "「5 2 3 8 6 4」は、根の5 より子の2 と3 が小さい。最小値を根に持つヒープでは、根が全体の最小値になる。",
+      null
+    ],
+    "memoryTip": "最小ヒープは「どの親も子以下」。配列なら i 番目と 2i・2i＋1 番目を比べる。",
+    "concepts": [
+      "C-A1-25-035",
+      "C-A1-25-030"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「heap」",
+        "url": "https://xlinux.nist.gov/dads/HTML/heap.html"
+      },
+      {
+        "title": "Python 標準ライブラリ heapq — Heap queue algorithm",
+        "url": "https://docs.python.org/3/library/heapq.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-056",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "文字列処理のアルゴリズムのうち，素朴な照合法で，テキスト「AAAAB」の中からパターン「AAB」を探す。パターンを先頭の位置から1文字ずつ右にずらしながら，各位置でパターンの左端から1文字ずつ比べ，一致しない文字が見つかったらその位置での比較をやめる。パターンが見つかるまでに行う文字の比較の回数はどれか。",
+    "choices": [
+      "3",
+      "6",
+      "9",
+      "15"
+    ],
+    "answer": 2,
+    "stemPlain": "パターンを1文字ずつずらしながら左から比べ、違う文字が出たらすぐ次の位置へ進む方法で、見つかるまでに何回比べるかを数える。",
+    "explanation": "テキストは A A A A B（1〜5文字目）、パターンは A A B。①1文字目から：A＝A、A＝A、3文字目 A と B が違う → 3回。②2文字目から：A＝A、A＝A、4文字目 A と B が違う → 3回。③3文字目から：A＝A、A＝A、5文字目 B＝B で一致 → 3回。合計 3＋3＋3＝9回。米国 NIST の辞典は、この素朴な方法（総当たりの文字列探索）を位置を1つずつ試す方法とし、もっと速い方法がたくさんあると説明している。KMP 法は、①で一致した「AA」を生かして比べ直しを省くので、比較の回数を減らせる。",
+    "whyWrong": [
+      "3回は、パターンの長さだけ比べた値。最初の位置で一致すればこの回数で済むが、ここでは3つ目の位置で初めて一致する。",
+      "6回は、一致した最後の位置の比較（3回）を数えていない値。見つかった位置でも、3文字をすべて比べて一致を確かめる必要がある。",
+      null,
+      "15回は、テキストの長さ5×パターンの長さ3。違う文字が見つかった時点でその位置の比較をやめるうえに、パターンが見つかった時点で探索を終えるので、この回数にはならない。"
+    ],
+    "memoryTip": "素朴な照合＝位置ごとに左から比べ、違ったら次の位置へ。比べた回数を位置ごとに足す。",
+    "concepts": [
+      "C-A1-25-036"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「brute force string search」",
+        "url": "https://xlinux.nist.gov/dads/HTML/bruteForceStringSearch.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「Knuth-Morris-Pratt algorithm」",
+        "url": "https://xlinux.nist.gov/dads/HTML/knuthMorrisPratt.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-057",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "文字列 cats を文字列 cut に変えるのに必要な，1文字の挿入，削除，置換えの最少の回数（編集距離）はどれか。",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "stemPlain": "cats を cut にするのに、1文字を足す・消す・別の文字に変える操作が、最少で何回要るかを数える。",
+    "explanation": "①a を u に置き換える：cats → cuts。②末尾の s を消す：cuts → cut。2回で変えられる。1回では足りない理由：cats は4文字、cut は3文字なので、少なくとも1回は削除が要る。1文字消しただけでできるのは ats・cts・cas・cat の4つで、どれも cut ではない。米国 NIST の辞典は、レーベンシュタイン距離（編集距離）を、一方の文字列を他方に変える挿入・削除・置き換えの最少の回数と定義している。",
+    "whyWrong": [
+      "1回では変えられない。長さが1違うので1回は削除が要るが、どの1文字を消しても cut にはならない（例：s を消すと cat）。",
+      null,
+      "3回は、a を消して u を入れ、s を消す（削除・挿入・削除）ように、置き換えを使わない場合の回数。置き換え1回で a を u にできるので、最少ではない。",
+      "4回は、cats の4文字をすべて変えると考えた値。c と t は両方の文字列で同じ位置に残せるので、変えなくてよい。"
+    ],
+    "memoryTip": "編集距離＝足す・消す・置き換えるの最少回数。長さの差のぶんは必ず足すか消す。",
+    "concepts": [
+      "C-A1-25-037",
+      "C-A1-25-038"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「Levenshtein distance」",
+        "url": "https://xlinux.nist.gov/dads/HTML/Levenshtein.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「dynamic programming」",
+        "url": "https://xlinux.nist.gov/dads/HTML/dynamicprog.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-058",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "combo",
+    "difficulty": 3,
+    "stem": "1円，5円，7円の3種類の硬貨が十分にあり，ちょうど10円を支払う。大きい硬貨から順に，支払える限り使う貪欲法で支払ったときの硬貨の枚数は（ア）枚であり，硬貨の枚数が最も少なくなる支払い方の枚数は（イ）枚である。（ア），（イ）に入れる数の組合せとして，適切なものはどれか。",
+    "choices": [
+      "（ア）3　（イ）2",
+      "（ア）3　（イ）3",
+      "（ア）4　（イ）2",
+      "（ア）4　（イ）3"
+    ],
+    "answer": 2,
+    "stemPlain": "1円・5円・7円で10円を払う。大きい硬貨から取れるだけ取る方法の枚数と、いちばん少ない枚数を比べる。",
+    "explanation": "（ア）貪欲法：まず7円を1枚（残り3円）。5円は使えないので、1円を3枚。合計 1＋3＝4枚。（イ）最少：5円を2枚で10円になり、2枚。1枚で払える硬貨は無いので、2枚が最少。米国 NIST の辞典は、貪欲法を「いつもその場で最良の解を取る」方法とし、問題によっては最適より劣る解を出すことがあると説明している。動的計画法なら、1円〜10円の各金額の最少枚数を小さい金額から順に表に書き込み、それを使って10円の最少（2枚）を確かめられる。",
+    "whyWrong": [
+      "（ア）が誤り。貪欲法では、最初に7円を使い、残りの3円を1円3枚で払うので4枚になる。3枚では払えない。",
+      "（ア）（イ）の両方が誤り。貪欲法の枚数は4枚、最少は5円2枚の2枚。",
+      null,
+      "（イ）が誤り。最少は5円2枚の2枚。7円を使うと残り3円が1円3枚になり、かえって枚数が増える。"
+    ],
+    "memoryTip": "貪欲法＝その場の最大を取る。速いが、硬貨の種類しだいで最少にならない。",
+    "concepts": [
+      "C-A1-25-039",
+      "C-A1-25-038"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「greedy algorithm」",
+        "url": "https://xlinux.nist.gov/dads/HTML/greedyalgo.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「dynamic programming」",
+        "url": "https://xlinux.nist.gov/dads/HTML/dynamicprog.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-059",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "次の辺を持つ無向の重み付きグラフで，頂点 S から頂点 T までの最短経路の長さはどれか。ここで，括弧内は辺の重み（長さ）である。\n\nS－A（2），S－B（5），A－B（1），A－C（6），B－C（2），B－T（6），C－T（1）",
+    "choices": [
+      "6",
+      "8",
+      "9",
+      "11"
+    ],
+    "answer": 0,
+    "stemPlain": "S から T まで、辺の長さの合計がいちばん短い道を探す。",
+    "explanation": "ダイクストラ法で、S に近い頂点から順に距離を確定する。①S＝0。A は2、B は5 を仮に置く。②最も近い A（2）を確定。A を通ると B へは 2＋1＝3（5 より短いので3に直す）、C へは 2＋6＝8。③B（3）を確定。B を通ると C へは 3＋2＝5（8 より短い）、T へは 3＋6＝9。④C（5）を確定。C を通ると T へは 5＋1＝6（9 より短い）。⑤T＝6。最短経路は S→A→B→C→T（2＋1＋2＋1＝6）。米国 NIST の辞典は、ダイクストラ法を、重みが0以上の重み付きグラフで、1つの出発点からほかのすべての頂点への最短経路を求める方法と説明している。",
+    "whyWrong": [
+      null,
+      "8 は、S→B→C→T（5＋2＋1）の長さ。S から B へ直接行くより、A を通って（2＋1＝3）行くほうが短い。",
+      "9 は、S→A→C→T（2＋6＋1）や S→A→B→T（2＋1＋6）の長さ。A－C（6）や B－T（6）の長い辺を使わず、B－C－T（2＋1）を通るほうが短い。",
+      "11 は、S→B→T（5＋6）の長さ。辺の数は最も少ないが、重みの合計は最小ではない。"
+    ],
+    "memoryTip": "ダイクストラ法＝近い頂点から確定し、その頂点を通ると近くならないかを見直す。",
+    "concepts": [
+      "C-A1-25-057",
+      "C-A1-25-014",
+      "C-A1-25-039"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「Dijkstra's algorithm」",
+        "url": "https://xlinux.nist.gov/dads/HTML/dijkstraalgo.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「shortest path」",
+        "url": "https://xlinux.nist.gov/dads/HTML/shortestpath.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-060",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "not",
+    "difficulty": 2,
+    "stem": "最短経路を求めるアルゴリズムに関する記述のうち，適切でないものはどれか。",
+    "choices": [
+      "ダイクストラ法は，出発点から近い順に頂点の距離を確定していき，確定した頂点の距離は後で見直さない",
+      "ダイクストラ法は，辺の重みに負の値が含まれていても，正しい最短距離を求めることができる",
+      "ベルマンフォード法は，すべての辺についての距離の見直しを，頂点の数から1を引いた回数くり返す",
+      "ベルマンフォード法は，一周すると重みの合計が負になる閉路があることを見つけることができる"
+    ],
+    "answer": 1,
+    "stemPlain": "ダイクストラ法とベルマンフォード法の説明のうち、誤っているものを選ぶ。",
+    "explanation": "米国 NIST の辞典は、ダイクストラ法について「すべての重みが0以上でなければならない」と説明している。ダイクストラ法は、近い頂点から確定して見直さないので、あとで負の辺を通るともっと短くなる道が見つかっても、確定した距離を直せない。負の重みがあるときは、NIST の辞典で「重みが負でもよい」とされるベルマンフォード法を使う。",
+    "whyWrong": [
+      "適切な記述。ダイクストラ法は、まだ確定していない頂点のうち最も近いものを確定し、その頂点を通るとほかの頂点が近くならないかを見直す、をくり返す。確定した頂点は見直さない。",
+      null,
+      "適切な記述。NIST の辞典は、ベルマンフォード法を、出発点の距離を0、ほかを無限大で始め、頂点の数から1を引いた回数だけ、すべての辺について行き先の距離を見直す、と説明している。",
+      "適切な記述。NIST の辞典によると、ベルマンフォード法は最後にもう一度すべての辺を調べ、まだ短くなる辺があれば負の閉路があるとして失敗を返す。"
+    ],
+    "memoryTip": "ダイクストラ＝重み0以上で速い。ベルマンフォード＝負の重みも可、負の閉路も見つける、O(VE)。",
+    "concepts": [
+      "C-A1-25-057",
+      "C-A1-25-058"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「Dijkstra's algorithm」",
+        "url": "https://xlinux.nist.gov/dads/HTML/dijkstraalgo.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「Bellman-Ford algorithm」",
+        "url": "https://xlinux.nist.gov/dads/HTML/bellmanford.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-061",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "次の辺を持つ無向の重み付きグラフの最小全域木について，辺の重みの合計はどれか。ここで，括弧内は辺の重みである。\n\nA－B（4），A－C（1），B－C（2），B－D（5），C－D（3）",
+    "choices": [
+      "6",
+      "7",
+      "8",
+      "10"
+    ],
+    "answer": 0,
+    "stemPlain": "4つの頂点 A・B・C・D を、輪を作らずに全部つなぐ辺の選び方のうち、重みの合計が最小になるものを求める。",
+    "explanation": "クラスカル法で、重みの小さい辺から順に、輪ができない限り採る。①A－C（1）を採る。②B－C（2）を採る。③C－D（3）を採る。ここで4つの頂点がすべてつながり、辺は頂点の数－1＝3本になったので終わり。残りの A－B（4）・B－D（5）は、採ると輪ができる。合計 1＋2＋3＝6。米国 NIST の辞典は、最小全域木を、重み付きグラフのすべての頂点を含む重み最小の木と定義し、クラスカル法を、別々の部分の木をつなぐ最も短い辺をくり返し足す方法と説明している。",
+    "whyWrong": [
+      null,
+      "7 は、C－D（3）の代わりに A－B（4）を採った値（1＋2＋4）。この選び方では D がつながらず、全域木にならない。",
+      "8 は、C－D（3）の代わりに B－D（5）を採った値（1＋2＋5）。全部つながるが、C－D（3）を使うほうが軽い。",
+      "10 は、A から出る辺（A－B 4、A－C 1）と B－D（5）を採った値。全部つながるが、重いほうの辺を選んでいる。"
+    ],
+    "memoryTip": "クラスカル法＝軽い辺から、輪にならなければ採る。辺の数は頂点の数－1。",
+    "concepts": [
+      "C-A1-25-059",
+      "C-A1-25-039",
+      "C-A1-25-014"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「minimum spanning tree」",
+        "url": "https://xlinux.nist.gov/dads/HTML/minimumSpanningTree.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「Kruskal's algorithm」",
+        "url": "https://xlinux.nist.gov/dads/HTML/kruskalsalgo.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-062",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "combo",
+    "difficulty": 1,
+    "stem": "グラフの探索のアルゴリズムに関する次の記述中の（ア），（イ）に入れる字句の組合せとして，適切なものはどれか。\n\n（ア）は，出発点に近い頂点から順に，1段ずつ広げて調べる探索である。次に調べる頂点を管理するために，見つけた頂点を後ろに加え，前から取り出す（イ）を使う。",
+    "choices": [
+      "（ア）深さ優先探索　（イ）キュー",
+      "（ア）深さ優先探索　（イ）スタック",
+      "（ア）幅優先探索　（イ）キュー",
+      "（ア）幅優先探索　（イ）スタック"
+    ],
+    "answer": 2,
+    "stemPlain": "近い頂点から1段ずつ調べる探索の名前と、そのとき使う「後ろに入れて前から出す」入れ物の名前を選ぶ。",
+    "explanation": "（ア）幅優先探索は、米国 NIST の辞典によると、端（深い所）を最後に調べる探索で、ふつうキューで実現する。木では、段ごとに上から調べるレベル順の巡回と同じ。（イ）キューは、先に入れたものから出す（FIFO）入れ物。見つけた頂点を後ろに入れて前から取り出すので、近い頂点から順に調べられる。",
+    "whyWrong": [
+      "（ア）が誤り。深さ優先探索は、行けるところまで奥へ進んでから戻る探索で、近い順に1段ずつ調べるものではない。",
+      "（ア）（イ）の両方が誤り。深さ優先探索とスタックの組は、奥へ進んで戻る探索の組合せ。スタックは最後に入れたものから出すので、近い順にはならない。",
+      null,
+      "（イ）が誤り。スタックは最後に入れたものから出す（LIFO）入れ物で、問題文の「後ろに加え、前から取り出す」とは違う。"
+    ],
+    "memoryTip": "幅優先＝キュー（近い順）。深さ優先＝スタック・再帰（奥から）。",
+    "concepts": [
+      "C-A1-25-056",
+      "C-A1-25-055",
+      "C-A1-25-028",
+      "C-A1-25-027"
+    ],
+    "figures": [
+      "fig-a1-algo-dfs-bfs"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「breadth-first search」",
+        "url": "https://xlinux.nist.gov/dads/HTML/breadthfirst.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「depth-first search」",
+        "url": "https://xlinux.nist.gov/dads/HTML/depthfirst.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「queue」",
+        "url": "https://xlinux.nist.gov/dads/HTML/queue.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-063",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "小さい順に整列済みの1,000件のデータから，2分探索法で目的のデータを探す。データが見つからない場合も含め，比較の回数は最大でおよそ何回か。",
+    "choices": [
+      "10",
+      "32",
+      "500",
+      "1,000"
+    ],
+    "answer": 0,
+    "stemPlain": "1,000件を、比べるたびに範囲を半分に絞っていくと、最大で何回比べれば終わるかを考える。",
+    "explanation": "2分探索法は、範囲の真ん中と比べて、目的のデータがある側の半分に絞る、をくり返す（米国 NIST の辞典）。1,000件の範囲は 1,000 → 500 → 250 → 125 → 63 → 32 → 16 → 8 → 4 → 2 → 1 と、およそ10回で1件まで絞れる。2¹⁰＝1,024 が 1,000 を超えるので、最大の回数はおよそ log₂1,000≒10回。",
+    "whyWrong": [
+      null,
+      "32 は、1,000 の平方根（約31.6）。2分探索の回数は平方根ではなく、2 を何回掛けると件数を超えるか（log₂）で決まる。",
+      "500 は、線形探索法で、見つかる場合の平均の比較回数（n／2）。2分探索ではずっと少ない。",
+      "1,000 は、線形探索法で、見つからない場合の比較回数（全件を見る）。2分探索は整列済みを使って半分ずつ捨てるので、全件は見ない。"
+    ],
+    "memoryTip": "2分探索の最大回数≒log₂ n。1,000件で約10回、100万件で約20回。",
+    "concepts": [
+      "C-A1-25-052",
+      "C-A1-25-051",
+      "C-A1-25-021"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「binary search」",
+        "url": "https://xlinux.nist.gov/dads/HTML/binarySearch.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「linear search」",
+        "url": "https://xlinux.nist.gov/dads/HTML/linearSearch.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-064",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "位置が 0〜6 の7個の場所を持つハッシュ表に，キーを7で割った余りを格納位置とするハッシュ関数を使い，10，17，24，5 の順にキーを格納する。シノニム対策として，格納位置がふさがっていれば，その次の位置（6 の次は 0）を順に調べて，最初に見つかった空いている位置に格納する。キー5 が格納される位置はどれか。",
+    "choices": [
+      "0",
+      "3",
+      "5",
+      "6"
+    ],
+    "answer": 3,
+    "stemPlain": "「7で割った余り」の位置に入れ、ふさがっていれば1つ先へずらして入れる方法（線形探査法）で、4つ目のキー5 がどこに入るかを順に追う。",
+    "explanation": "①10：10÷7＝1 余り3 → 位置3 に格納。②17：17÷7＝2 余り3 → 位置3 はふさがり（10 とシノニム）、次の位置4 に格納。③24：24÷7＝3 余り3 → 位置3・4 がふさがり、位置5 に格納。④5：5÷7＝0 余り5 → 位置5 は 24 がふさいでいるので、次の位置6 に格納。米国 NIST の辞典は、この線形探査法を、衝突したら配列の中でふさがった位置の次の空いた場所に入れる方法とし、負荷率がそれほど高くなくても、項目がかたまって（一次クラスタリング）検索が遅くなりやすいと説明している。",
+    "whyWrong": [
+      "位置0 は、位置6 もふさがっていた場合に、先頭に戻って調べる位置。この時点で位置6 は空いているので、キー5 は位置6 に入る。",
+      "位置3 は 10・17・24 のハッシュ値（7で割った余り）で、キー5 の余りではない。キー5 の余りは5。",
+      "位置5 はキー5 本来の格納位置だが、すでに 24 がずれて入っている。シノニムでないキーどうしでも、ずれて入ったキーと位置がぶつかることがある。",
+      null
+    ],
+    "memoryTip": "線形探査法＝ふさがっていたら次の位置へ。ずれたキーが別のキーの場所をふさぐ（かたまりになる）。",
+    "concepts": [
+      "C-A1-25-054",
+      "C-A1-25-053"
+    ],
+    "figures": [
+      "fig-a1-algo-hash"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「linear probing」",
+        "url": "https://xlinux.nist.gov/dads/HTML/linearprobng.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「collision」",
+        "url": "https://xlinux.nist.gov/dads/HTML/collision.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「hash table」",
+        "url": "https://xlinux.nist.gov/dads/HTML/hashtab.html"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-065",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "併合のアルゴリズムで，小さい順に整列済みの2つの列 (2，5，9) と (3，4，10) を1つの整列済みの列にまとめる。両方の列の先頭どうしを比べて小さいほうを取り出す，をくり返し，一方の列が空になったら，もう一方の残りをそのまま後ろにつなぐ。このときに行う比較の回数はどれか。",
+    "choices": [
+      "3",
+      "5",
+      "6",
+      "9"
+    ],
+    "answer": 1,
+    "stemPlain": "整列済みの2つの列を、先頭どうしを比べて小さいほうから取っていく方法でまとめる。比べる回数を数える。",
+    "explanation": "①2 と 3 を比べて2 を取る。②5 と 3 → 3。③5 と 4 → 4。④5 と 10 → 5。⑤9 と 10 → 9。ここで1つ目の列が空になったので、残りの 10 はそのまま後ろにつなぐ（比較なし）。比較は5回で、結果は (2，3，4，5，9，10)。米国 NIST の辞典は、併合を「2つ以上の整列済みの列を、1つの整列済みの列にまとめる」と定義している。押さえどころ：長さ m と n の列の併合では、比較は最大でも m＋n－1 回（ここでは 3＋3－1＝5）。マージソートは、この併合をくり返して並べ替える。",
+    "whyWrong": [
+      "3 は、1つの列の長さ。比較は取り出す1回ごとに行うので、列の長さより多くなる。",
+      null,
+      "6 は、要素の総数。最後に残った 10 は、相手の列が空なので比べずにつなげる。",
+      "9 は、2つの列の長さを掛けた値（3×3）。すべての組を比べるのではなく、先頭どうしだけを比べる。"
+    ],
+    "memoryTip": "併合＝先頭どうしを比べて小さいほうを取る。比較は最大で「全体の数－1」回。",
+    "concepts": [
+      "C-A1-25-049",
+      "C-A1-25-040"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「merge」",
+        "url": "https://xlinux.nist.gov/dads/HTML/merge.html"
+      },
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「merge sort」",
+        "url": "https://xlinux.nist.gov/dads/HTML/mergesort.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-066",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "次の4件のデータを，数値の小さい順に安定な整列のアルゴリズムで並べ替えた。並べ替えた後の名前の順として，適切なものはどれか。\n\n（B，2），（A，1），（C，2），（D，1）",
+    "choices": [
+      "A，D，B，C",
+      "A，D，C，B",
+      "D，A，B，C",
+      "D，A，C，B"
+    ],
+    "answer": 0,
+    "stemPlain": "数値で並べ替えるとき、同じ数値どうしは元の順を保つ並べ替え（安定な整列）を使った結果を選ぶ。",
+    "explanation": "数値1 は A と D、数値2 は B と C。安定な整列は、同じキー（ここでは数値）を持つものの元の順を必ず保つ（米国 NIST の辞典）。元の並びでは A が D より前、B が C より前なので、結果は A，D，B，C。Python の並べ替えも安定であると保証されており、例えば2回目の並べ替えで別の項目を使っても、1回目の順が同じ値の中で保たれる。",
+    "whyWrong": [
+      null,
+      "A，D，C，B は、数値1 の組の順（A，D）は保っているが、数値2 の組で C を B より前にしている。元の並びでは B が C より前なので、安定な整列ではこうならない。",
+      "D，A，B，C は、数値2 の組の順（B，C）は保っているが、数値1 の組で D を A より前にしている。元の並びでは A が D より前。",
+      "D，A，C，B は、数値1・2 の両方の組で元の順を逆にしている。安定でない整列ではこうなることもあるが、安定な整列ではならない。"
+    ],
+    "memoryTip": "安定＝同じ値どうしは元の順のまま。値が同じ組ごとに、元の並びと見比べる。",
+    "concepts": [
+      "C-A1-25-043"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「stable」",
+        "url": "https://xlinux.nist.gov/dads/HTML/stable.html"
+      },
+      {
+        "title": "Python Sorting Techniques（Sort Stability and Complex Sorts）",
+        "url": "https://docs.python.org/3/howto/sorting.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-067",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "n 個のデータがすでに小さい順に並んでいる。このデータに，隣り合う2つを比べて順が逆なら入れ替える通しをくり返し，入れ替えが1回も起きない通しがあったら終了するバブルソートを行う。比較の回数はどれか。",
+    "choices": [
+      "0",
+      "n－1",
+      "n log₂ n",
+      "n(n－1)／2"
+    ],
+    "answer": 1,
+    "stemPlain": "すでに並んでいるデータにバブルソートをかけると、1回目の通しで入れ替えが起きずに終わる。その通しで何回比べるかを数える。",
+    "explanation": "n 個のデータの隣り合う組は n－1 組ある。1回目の通しで n－1 組をすべて比べるが、すでに並んでいるので入れ替えは1回も起きず、そこで終了する。よって比較は n－1 回。米国 NIST の辞典は、バブルソートを、入れ替えが起きなくなるまで通しをくり返す方法とし、任意のデータでは O(n²) だが、最初からほぼ整列していれば n に比例する手間に近づく、と説明している。",
+    "whyWrong": [
+      "0回にはならない。並んでいるかどうかを知るには、少なくとも1回の通しで隣どうしをすべて比べる必要がある。",
+      null,
+      "n log₂ n は、マージソートなどで、データの並び方によらずかかる手間の目安。この方法のバブルソートでは、並んでいれば1回の通しで終わる。",
+      "n(n－1)／2 は、入れ替えが無くても終了しない作りのバブルソートで、通しを n－1 回すべて行ったときの比較の回数。問題の方法は、入れ替えが無い通しで終了する。"
+    ],
+    "memoryTip": "入れ替えが無ければ終えるバブルソートは、整列済みなら1回の通し（n－1回の比較）で終わる。",
+    "concepts": [
+      "C-A1-25-044",
+      "C-A1-25-043"
+    ],
+    "sources": [
+      {
+        "title": "NIST Dictionary of Algorithms and Data Structures「bubble sort」",
+        "url": "https://xlinux.nist.gov/dads/HTML/bubblesort.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-068",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "アルゴリズム"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "自然言語処理に関する次の記述中の（ア），（イ）に入れる字句の組合せとして，適切なものはどれか。\n\n（ア）は，文を意味を持つ最小の単位に区切り，それぞれに品詞などの情報を付ける処理である。（イ）は，連続する n 個の文字や単語の並びを1つの単位として扱い，その出現回数などで文書の特徴を表す方法である。",
+    "choices": [
+      "（ア）形態素解析　（イ）n-gram",
+      "（ア）形態素解析　（イ）係り受け解析",
+      "（ア）構文解析　（イ）n-gram",
+      "（ア）構文解析　（イ）係り受け解析"
+    ],
+    "answer": 0,
+    "stemPlain": "（ア）は文を単語に区切って品詞を付ける処理の名前、（イ）は連続する n 個の文字や単語の並びを数える方法の名前。組を選ぶ。",
+    "explanation": "（ア）形態素解析は、日本語のように単語の間に空白の無い文を、意味を持つ最小の単位（形態素）に区切り、品詞を付ける処理。日本語の形態素解析の道具 MeCab の公式サイトは、辞書を使って区切り方の候補を作り、Viterbi 法で最ももっともらしい区切り方を選ぶと説明している。（イ）n-gram は、連続する n 個の文字や単語を1単位とする方法。例えば「東京都」の文字の2-gram は「東京」「京都」。scikit-learn の説明も、単語や文字の n-gram を数えて文書の特徴にする方法を示している。IPA の応用情報技術者試験のシラバスは、自然言語処理の用語例に形態素解析・構文解析・係り受け解析・n-gram などを挙げている。",
+    "whyWrong": [
+      null,
+      "（イ）の係り受け解析が誤り。係り受け解析は、文の中で、どの語がどの語にかかるか（修飾・被修飾の関係）を調べる処理で、文字や単語の並びの出現回数を数える方法ではない。",
+      "（ア）の構文解析が誤り。構文解析は、区切った後の単語の並びが文法上どう組み立てられているかを調べる処理で、文を単語に区切って品詞を付ける処理ではない。",
+      "（ア）（イ）の両方が誤り。構文解析は文の組み立てを、係り受け解析は語どうしのかかり方を調べる処理で、どちらも単語への区切りや n-gram の数え上げには当たらない。"
+    ],
+    "memoryTip": "形態素解析＝区切って品詞。構文解析＝文の組み立て。係り受け＝どこにかかるか。n-gram＝n 個ずつの並び。",
+    "concepts": [
+      "C-A1-25-042",
+      "C-A1-25-011"
+    ],
+    "sources": [
+      {
+        "title": "MeCab: Yet Another Part-of-Speech and Morphological Analyzer（公式サイト）",
+        "url": "https://taku910.github.io/mecab/"
+      },
+      {
+        "title": "scikit-learn User Guide「Feature extraction（Text feature extraction）」",
+        "url": "https://scikit-learn.org/stable/modules/feature_extraction.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-069",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "プログラミング"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "オブジェクト指向のプログラム言語に関する次の記述中の（ア），（イ）に入れる字句の組合せとして，適切なものはどれか。\n\n（ア）は，同じクラスの中に，同じ名前で引数の型や数が異なるメソッドを複数定義することである。（イ）は，スーパークラスで定義されたメソッドと同じ名前，同じ引数の型と数のメソッドをサブクラスで定義し直し，サブクラスでの動作を置き換えることである。",
+    "choices": [
+      "（ア）カプセル化　（イ）オーバーライド",
+      "（ア）カプセル化　（イ）継承",
+      "（ア）オーバーロード　（イ）オーバーライド",
+      "（ア）オーバーロード　（イ）継承"
+    ],
+    "answer": 2,
+    "stemPlain": "（ア）は同じ名前で引数の違うメソッドを並べることの名前、（イ）は親のクラスのメソッドを子のクラスで同じ形のまま中身を置き換えることの名前。組を選ぶ。",
+    "explanation": "（ア）オーバーロード：Java の言語仕様（8.4.9）は、クラスの2つのメソッドが同じ名前で、シグネチャ（名前と引数の形）がオーバーライドの関係にないとき、そのメソッドの名前はオーバーロードされているとする。例：add(int，int) と add(double，double) を同じクラスに置く。（イ）オーバーライド：Java の言語仕様（8.4.8.1）は、サブクラスで宣言したインスタンスメソッドが、スーパークラスの同じシグネチャのメソッドを上書きすることを定めている。例：『図形』の面積()を、『円』では円の計算に置き換える。",
+    "whyWrong": [
+      "（ア）のカプセル化が誤り。カプセル化は、データとそれを扱う処理をクラスにまとめ、中のデータを外から直接触れないように隠すこと。同じ名前で引数の違うメソッドを並べることではない。",
+      "（ア）（イ）の両方が誤り。カプセル化はデータを隠してまとめること、継承は親のクラスの性質を子のクラスが引き継ぐことで、どちらも問題文の説明に当たらない。",
+      null,
+      "（イ）の継承が誤り。継承は、スーパークラスの属性やメソッドをサブクラスが引き継ぐこと。引き継いだメソッドの中身を、同じ形のまま置き換えることはオーバーライドという。"
+    ],
+    "memoryTip": "オーバーロード＝同じ名前で引数違いを並べる（横に並ぶ）。オーバーライド＝親のメソッドを子で上書き（縦に重なる）。",
+    "concepts": [
+      "C-A1-25-063",
+      "C-A1-25-062",
+      "C-A1-25-061"
+    ],
+    "sources": [
+      {
+        "title": "The Java Language Specification, Java SE 21 Edition, Chapter 8 Classes（8.4.8.1 Overriding・8.4.9 Overloading）",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html"
+      },
+      {
+        "title": "Python チュートリアル 9. Classes（Inheritance）",
+        "url": "https://docs.python.org/3/tutorial/classes.html"
+      },
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-070",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "プログラミング"
+    ],
+    "format": "not",
+    "difficulty": 2,
+    "stem": "プログラムの特性のうち，再入可能（リエントラント）なプログラムに関する記述として，適切でないものはどれか。",
+    "choices": [
+      "複数のタスクから同時に呼び出されても，それぞれの処理を正しく行える",
+      "途中の値を，呼び出しごとに別に割り当てた作業領域に持つ",
+      "再入可能なプログラムは，逐次再使用可能なプログラムとしても使える",
+      "途中の値を共通の領域に持ち，処理の初めに初期化することで同時の呼び出しに対応する"
+    ],
+    "answer": 3,
+    "stemPlain": "同時に何人から呼ばれても正しく動くプログラム（再入可能）の説明のうち、誤っているものを選ぶ。",
+    "explanation": "再入可能なプログラムは、途中の値を呼び出しごとに別の作業領域（スタックなど）に持つので、A の処理の途中で B が同じプログラムを呼んでも値が混ざらない。途中の値を共通の領域に持ち、処理の初めに初期化するのは、逐次再使用可能なプログラムの作り方。前の処理が終わってから次の処理に使うことはできるが、同時に呼ばれると、後から来た呼び出しが初期化して前の処理の値を壊すので、同時の呼び出しには対応できない。IPA の応用情報技術者試験のシラバスは、プログラムの性質として再入可能プログラム・逐次再使用可能プログラムとその使われ方を挙げている。",
+    "whyWrong": [
+      "適切な記述。再入可能とは、同時に複数のタスクから呼ばれても正しく動くという性質そのもの。",
+      "適切な記述。呼び出しごとに作業領域を分けるので、同時に呼ばれても途中の値が混ざらない。再入可能にするための作り方。",
+      "適切な記述。同時に呼ばれても正しく動くプログラムは、1つずつ順に呼ばれた場合も当然正しく動く。逆に、逐次再使用可能なものが再入可能とは限らない。",
+      null
+    ],
+    "memoryTip": "再入可能＝値を呼び出しごとに分ける（同時に使える）。逐次再使用可能＝共通の値を毎回初期化（順番なら使える）。",
+    "concepts": [
+      "C-A1-25-064",
+      "C-A1-25-041"
+    ],
+    "sources": [
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-071",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "プログラミング"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "プログラムをモジュールに分割するときに，モジュールの独立性を高める設計として，適切なものはどれか。",
+    "choices": [
+      "1つのモジュールには1つの機能をまとめ，モジュール間では処理に必要なデータの項目を引数で受け渡す",
+      "処理を速くするために，複数のモジュールが同じ大域変数を直接読み書きしてデータを受け渡す",
+      "呼出し先の処理を切り替えるフラグを引数で渡し，1つのモジュールに複数の機能を持たせる",
+      "関係の無い処理であっても，同じ時期に実行されるものは1つのモジュールにまとめる"
+    ],
+    "answer": 0,
+    "stemPlain": "プログラムを部品（モジュール）に分けるとき、部品どうしが互いに頼らずに直せるようにする（独立性を高める）設計を選ぶ。",
+    "explanation": "モジュールの独立性は、モジュールの中のまとまり（強度）が強く、モジュールどうしのつながり（結合度）が弱いほど高い。1つのモジュールに1つの機能だけ（強度が最も強い機能的強度）、受け渡しは必要なデータだけを引数で（結合度が最も弱いデータ結合）にすれば、1つのモジュールを直しても、ほかへの影響が小さい。IPA の応用情報技術者試験のシラバスは、モジュールの独立性の評価基準として、モジュールの結束性（強度）と結合度、それらと独立性との関係を挙げている。",
+    "whyWrong": [
+      null,
+      "複数のモジュールが同じ大域変数を直接読み書きするのは、結合度の強いつながり方（共通結合や外部結合に当たる）。1つのモジュールが値を変えると、それを使うほかのモジュールすべてに影響する。",
+      "フラグを渡して呼出し先の動きを切り替えるのは制御結合で、データだけを渡すデータ結合より結合度が強い。1つのモジュールに複数の機能を持たせるので、強度も弱くなる。",
+      "同じ時期に実行されるというだけで関係の無い処理をまとめたモジュールは、時間的強度と呼ばれる強度の弱いまとまり。1つの機能だけをまとめた場合より独立性は低い。"
+    ],
+    "memoryTip": "独立性を高める＝強度は強く（1つの機能）、結合度は弱く（データだけ渡す）。",
+    "concepts": [
+      "C-A1-25-060"
+    ],
+    "sources": [
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-25-072",
+    "syllabus": [
+      "システムの開発・運用",
+      "アルゴリズム・プログラミング",
+      "プログラミング"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "コンパイラの処理の段階のうち，変数が宣言されているか，演算の対象の型が合っているかなどを調べる段階はどれか。",
+    "choices": [
+      "字句解析",
+      "構文解析",
+      "意味解析",
+      "最適化"
+    ],
+    "answer": 2,
+    "stemPlain": "プログラムを機械の命令に翻訳するコンパイラで、型が合うかや、変数が宣言されているかを確かめるのはどの段階かを選ぶ。",
+    "explanation": "コンパイラは、字句解析→構文解析→意味解析→最適化→コード生成の順に進む。意味解析は、文の形が正しいと分かった後で、その意味が正しいか（変数が宣言されているか、文字列に数を足すような型の食い違いが無いか）を調べる。IPA の応用情報技術者試験のシラバスも、コンパイルの過程として字句解析・構文解析・意味解析・コード生成・最適化を挙げている。",
+    "whyWrong": [
+      "字句解析は、プログラムの文字の並びを、変数名・演算子・数などの単語（トークン）に区切る段階。単語の意味や型はまだ調べない。",
+      "構文解析は、単語の並びが文法どおりか（括弧の対応や文の組み立て）を調べ、構文木を作る段階。型が合うかまでは調べない。",
+      null,
+      "最適化は、意味の正しいプログラムを、同じ結果のまま速く・小さくなるように直す段階（同じ計算をまとめる、使わない処理を消すなど）。誤りを見つける段階ではない。"
+    ],
+    "memoryTip": "字句＝単語に区切る。構文＝文法の形。意味＝型と宣言。最適化＝速く小さく。",
+    "concepts": [
+      "C-A1-25-020",
+      "C-A1-25-019"
+    ],
+    "sources": [
+      {
+        "title": "IPA 応用情報技術者試験（レベル3）シラバス Ver.7.0（大分類1 基礎理論）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/nq6ept000000149q-att/syllabus_ap_ver7_0.pdf"
+      }
+    ],
+    "status": "verified"
+  }
+]

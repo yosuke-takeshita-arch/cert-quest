@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 290" role="img" aria-labelledby="fig-a1-db-r05h-q09-t fig-a1-db-r05h-q09-d">
+<title id="fig-a1-db-r05h-q09-t">UML のクラス図と選択肢の表</title>
+<desc id="fig-a1-db-r05h-q09-d">クラスが左から部門、所属履歴、社員の順に3つ並び、部門と所属履歴、所属履歴と社員がそれぞれ線で結ばれている。部門の属性は部門コード、部門名など。所属履歴の属性は開始日、終了日など。社員の属性は社員コード、氏名など。部門と所属履歴を結ぶ線の、部門の側の端に多重度 1、所属履歴の側の端に空欄 a。所属履歴と社員を結ぶ線の、所属履歴の側の端に空欄 b、社員の側の端に多重度 1。下は選択肢の表で、列は a と b。ア：0..＊、0..＊。イ：0..＊、1..＊。ウ：1..＊、0..＊。エ：1..＊、1..＊。</desc>
+<rect x="4" y="10" width="86" height="92" class="fs l w1"/>
+<line x1="4" y1="36" x2="90" y2="36" class="l w1"/>
+<text x="47" y="28" text-anchor="middle" class="tb">部門</text>
+<text x="10" y="56">部門コード</text>
+<text x="10" y="76">部門名</text>
+<text x="10" y="94">⋮</text>
+<line x1="90" y1="60" x2="137" y2="60" class="l"/>
+<text x="95" y="52">1</text>
+<rect x="112" y="36" width="22" height="18" class="fs l"/>
+<text x="123" y="50" text-anchor="middle">a</text>
+<rect x="137" y="10" width="86" height="92" class="fs l w1"/>
+<line x1="137" y1="36" x2="223" y2="36" class="l w1"/>
+<text x="180" y="28" text-anchor="middle" class="tb">所属履歴</text>
+<text x="143" y="56">開始日</text>
+<text x="143" y="76">終了日</text>
+<text x="143" y="94">⋮</text>
+<line x1="223" y1="60" x2="270" y2="60" class="l"/>
+<rect x="226" y="36" width="22" height="18" class="fs l"/>
+<text x="237" y="50" text-anchor="middle">b</text>
+<text x="258" y="52">1</text>
+<rect x="270" y="10" width="86" height="92" class="fs l w1"/>
+<line x1="270" y1="36" x2="356" y2="36" class="l w1"/>
+<text x="313" y="28" text-anchor="middle" class="tb">社員</text>
+<text x="276" y="56">社員コード</text>
+<text x="276" y="76">氏名</text>
+<text x="276" y="94">⋮</text>
+<rect x="70" y="130" width="220" height="150" class="fs l w1"/>
+<line x1="110" y1="130" x2="110" y2="280" class="l w1"/>
+<line x1="200" y1="130" x2="200" y2="280" class="l w1"/>
+<text x="155" y="152" text-anchor="middle" class="tb">a</text>
+<text x="245" y="152" text-anchor="middle" class="tb">b</text>
+<line x1="70" y1="162" x2="290" y2="162" class="l w1"/>
+<text x="90" y="186" text-anchor="middle">ア</text>
+<text x="155" y="186" text-anchor="middle">0..＊</text>
+<text x="245" y="186" text-anchor="middle">0..＊</text>
+<line x1="70" y1="191" x2="290" y2="191" class="l w1"/>
+<text x="90" y="215" text-anchor="middle">イ</text>
+<text x="155" y="215" text-anchor="middle">0..＊</text>
+<text x="245" y="215" text-anchor="middle">1..＊</text>
+<line x1="70" y1="221" x2="290" y2="221" class="l w1"/>
+<text x="90" y="245" text-anchor="middle">ウ</text>
+<text x="155" y="245" text-anchor="middle">1..＊</text>
+<text x="245" y="245" text-anchor="middle">0..＊</text>
+<line x1="70" y1="250" x2="290" y2="250" class="l w1"/>
+<text x="90" y="273" text-anchor="middle">エ</text>
+<text x="155" y="273" text-anchor="middle">1..＊</text>
+<text x="245" y="273" text-anchor="middle">1..＊</text>
+</svg>

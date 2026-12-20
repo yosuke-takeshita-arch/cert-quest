@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 306" role="img" aria-labelledby="fig-a1-algo-float-t fig-a1-algo-float-d">
+<title id="fig-a1-algo-float-t">浮動小数点数の3つの部分と、半精度・単精度・倍精度のビット数</title>
+<desc id="fig-a1-algo-float-d">上の段は考え方。10進の 1.23×10⁵ を、符号（＋か－）、仮数（有効な桁 1.23）、指数（小数点をずらす量 5）の3つに分けて持つのと同じことを、2進数で行う。下の3本の帯は IEEE 754 の形ごとのビット数で、帯の長さはビット数に比べている。半精度は16ビットで、符号1・指数5・仮数10。単精度は32ビットで、符号1・指数8・仮数23。倍精度は64ビットで、符号1・指数11・仮数52。指数のビットが多いほど表せる範囲が広く、仮数のビットが多いほど細かく表せる。</desc>
+<text x="160" y="16" text-anchor="middle" class="tb">考え方：－1.23×10⁵ を3つに分ける</text>
+<rect x="20" y="28" width="46" height="30" class="fas l w1"/>
+<rect x="66" y="28" width="108" height="30" class="fok l w1"/>
+<rect x="174" y="28" width="120" height="30" class="fwn l w1"/>
+<text x="43" y="48" text-anchor="middle" class="tb">－</text>
+<text x="120" y="48" text-anchor="middle" class="tb">5</text>
+<text x="234" y="48" text-anchor="middle" class="tb">1.23</text>
+<text x="43" y="76" text-anchor="middle">符号</text>
+<text x="120" y="76" text-anchor="middle">指数</text>
+<text x="234" y="76" text-anchor="middle">仮数</text>
+<text x="43" y="94" text-anchor="middle" class="tm">＋か－</text>
+<text x="120" y="94" text-anchor="middle" class="tm">点をずらす量</text>
+<text x="234" y="94" text-anchor="middle" class="tm">有効な桁</text>
+<line x1="6" y1="108" x2="314" y2="108" class="sb w1"/>
+<text x="10" y="128" class="tb">IEEE 754 の形ごとのビット数</text>
+<text x="10" y="146" class="tm">帯の長さ＝ビット数</text>
+<text x="10" y="172">半精度</text>
+<text x="10" y="188" class="tm">16ビット</text>
+<rect x="68" y="160" width="3.5" height="22" class="fas l w1"/>
+<rect x="71.5" y="160" width="17.5" height="22" class="fok l w1"/>
+<rect x="89" y="160" width="35" height="22" class="fwn l w1"/>
+<text x="130" y="176" class="tm">1・5・10</text>
+<text x="10" y="212">単精度</text>
+<text x="10" y="228" class="tm">32ビット</text>
+<rect x="68" y="200" width="3.5" height="22" class="fas l w1"/>
+<rect x="71.5" y="200" width="28" height="22" class="fok l w1"/>
+<rect x="99.5" y="200" width="80.5" height="22" class="fwn l w1"/>
+<text x="186" y="216" class="tm">1・8・23</text>
+<text x="10" y="252">倍精度</text>
+<text x="10" y="268" class="tm">64ビット</text>
+<rect x="68" y="240" width="3.5" height="22" class="fas l w1"/>
+<rect x="71.5" y="240" width="38.5" height="22" class="fok l w1"/>
+<rect x="110" y="240" width="182" height="22" class="fwn l w1"/>
+<text x="292" y="280" text-anchor="end" class="tm">1・11・52</text>
+<text x="10" y="298" class="tm">色と数字の順は上と同じ（符号・指数・仮数）</text>
+</svg>

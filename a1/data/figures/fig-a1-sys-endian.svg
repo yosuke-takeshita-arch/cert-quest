@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 270" role="img" aria-labelledby="fig-a1-sys-endian-t fig-a1-sys-endian-d">
+<title id="fig-a1-sys-endian-t">エンディアン：4バイトの数 0x12345678 の並べ順</title>
+<desc id="fig-a1-sys-endian-d">16進数の 0x12345678 は 12、34、56、78 の4バイト。12 がいちばん大きい桁の側（上位）、78 がいちばん小さい桁の側（下位）。100番地から置くと、ビッグエンディアンは100番地から 12、34、56、78。リトルエンディアンは 78、56、34、12。リトルエンディアンで書いた並びをビッグエンディアンとして読むと 0x78563412 になってしまう。</desc>
+<text x="8" y="18" class="tb">0x12345678 を100番地から置く</text>
+<text x="8" y="40" class="tm">12が上位（大きい桁）、78が下位</text>
+<text x="8" y="68" class="tm">番地</text>
+<text x="136" y="68" text-anchor="middle" class="tm">100</text>
+<text x="188" y="68" text-anchor="middle" class="tm">101</text>
+<text x="240" y="68" text-anchor="middle" class="tm">102</text>
+<text x="292" y="68" text-anchor="middle" class="tm">103</text>
+<text x="8" y="98" class="tb">ビッグ</text>
+<text x="8" y="114" class="tm">上位が先</text>
+<rect x="110" y="78" width="52" height="30" class="fas l w1"/>
+<text x="136" y="98" text-anchor="middle">12</text>
+<rect x="162" y="78" width="52" height="30" class="fs l w1"/>
+<text x="188" y="98" text-anchor="middle">34</text>
+<rect x="214" y="78" width="52" height="30" class="fs l w1"/>
+<text x="240" y="98" text-anchor="middle">56</text>
+<rect x="266" y="78" width="52" height="30" class="fs l w1"/>
+<text x="292" y="98" text-anchor="middle">78</text>
+<text x="8" y="150" class="tb">リトル</text>
+<text x="8" y="166" class="tm">下位が先</text>
+<rect x="110" y="130" width="52" height="30" class="fs l w1"/>
+<text x="136" y="150" text-anchor="middle">78</text>
+<rect x="162" y="130" width="52" height="30" class="fs l w1"/>
+<text x="188" y="150" text-anchor="middle">56</text>
+<rect x="214" y="130" width="52" height="30" class="fs l w1"/>
+<text x="240" y="150" text-anchor="middle">34</text>
+<rect x="266" y="130" width="52" height="30" class="fas l w1"/>
+<text x="292" y="150" text-anchor="middle">12</text>
+<text x="8" y="196" class="tm">色の付いた箱＝上位のバイト 12</text>
+<rect x="8" y="208" width="304" height="56" class="fng sng w1" rx="6"/>
+<text x="18" y="230">リトルで書いた並びをビッグで読むと</text>
+<text x="18" y="252" class="tb tng">0x78563412 に化ける</text>
+</svg>

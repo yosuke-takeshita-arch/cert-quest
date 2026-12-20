@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 470" role="img" aria-labelledby="fig-a1-eth-slopsquat-t fig-a1-eth-slopsquat-d">
+<title id="fig-a1-eth-slopsquat-t">スロップスクワッティング：AI が作り出した部品の名前を先に登録する</title>
+<desc id="fig-a1-eth-slopsquat-d">4段の流れ。1 生成 AI が、実在しない部品の名前 fast-csvkit を入れたコードを何度も書く。2 攻撃者がその名前に気づき、悪意のあるプログラムを入れた部品を、同じ名前で公開の置き場に登録する。3 開発者が AI のコードどおりに導入の命令を打つ。4 名前が実在するのでエラーにならず、悪意のある部品が入る。下に、名前のよく似た手口との違い。タイポスクワッティングは人の打ち間違いをねらい、スロップスクワッティングは AI の作り話をねらう。</desc>
+<rect x="6" y="6" width="308" height="66" class="fs l sa"/>
+<text x="16" y="28" class="tb">① 生成 AI が、無い名前を書く</text>
+<text x="16" y="50">「fast-csvkit を入れてください」</text>
+<text x="16" y="66" class="tm">そんな部品は、まだどこにも無い</text>
+<path d="M160 72 V88 M154 82 L160 89 L166 82" class="l sm w1" fill="none"/>
+<rect x="6" y="92" width="308" height="66" class="fng l sng"/>
+<text x="16" y="114" class="tb">② 攻撃者が、その名前で登録</text>
+<text x="16" y="136">中身は悪意のあるプログラム</text>
+<text x="16" y="152" class="tm">ここがスロップスクワッティング</text>
+<path d="M160 158 V174 M154 168 L160 175 L166 168" class="l sm w1" fill="none"/>
+<rect x="6" y="178" width="308" height="50" class="fs l sa"/>
+<text x="16" y="199" class="tb">③ 開発者が、AI のコードどおりに導入</text>
+<text x="16" y="219">名前を確かめずに命令を打つ</text>
+<path d="M160 228 V244 M154 238 L160 245 L166 238" class="l sm w1" fill="none"/>
+<rect x="6" y="248" width="308" height="50" class="fng l sng"/>
+<text x="16" y="269" class="tb">④ 悪意のある部品が入る</text>
+<text x="16" y="289">名前が実在するので、エラーも出ない</text>
+<text x="160" y="326" class="tb" text-anchor="middle">何をねらうかの違い</text>
+<rect x="6" y="338" width="150" height="122" class="fs l sb w1"/>
+<rect x="164" y="338" width="150" height="122" class="fwn l swn w1"/>
+<text x="81" y="360" class="tb" text-anchor="middle">タイポ</text>
+<text x="81" y="378" class="tb" text-anchor="middle">スクワッティング</text>
+<text x="81" y="408" text-anchor="middle">人の</text>
+<text x="81" y="428" text-anchor="middle">打ち間違い</text>
+<text x="239" y="360" class="tb" text-anchor="middle">スロップ</text>
+<text x="239" y="378" class="tb" text-anchor="middle">スクワッティング</text>
+<text x="239" y="408" text-anchor="middle">AI が作り出した</text>
+<text x="239" y="428" text-anchor="middle">実在しない名前</text>
+</svg>

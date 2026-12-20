@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 440" role="img" aria-labelledby="fig-a1-db-row-column-t fig-a1-db-row-column-d">
+<title id="fig-a1-db-row-column-t">行指向と列指向（同じ表の置き方の違い）</title>
+<desc id="fig-a1-db-row-column-d">売上の表（日付、店、金額）の4行を、ディスクのブロックにどう置くかの比べ。上の区画は行指向で、1つのブロックに1行分の日付・店・金額が並ぶ。金額の合計を出すには、4行分の4ブロックを全部読む。下の区画は列指向で、1つのブロックに1つの列の4行分の値が並ぶ。日付のブロック、店のブロック、金額のブロックの3つになり、金額の合計を出すには金額のブロック1つだけを読めばよい。</desc>
+<text x="12" y="20" class="tb">列指向＝値を列ごとにまとめて置く</text>
+<text x="12" y="42" class="tm">例：売上（日付，店，金額）の4行。</text>
+<text x="12" y="60" class="tm">知りたいのは『金額の合計』だけ</text>
+<rect x="8" y="72" width="304" height="164" class="fs sa" stroke-width="1.5" rx="8"/>
+<text x="18" y="94" class="tb">行指向：1ブロック＝1行</text>
+<rect x="18" y="104" width="136" height="26" class="fwn swn" stroke-width="1.5"/>
+<text x="26" y="122">4/1・本店・300</text>
+<rect x="166" y="104" width="136" height="26" class="fwn swn" stroke-width="1.5"/>
+<text x="174" y="122">4/1・駅前・200</text>
+<rect x="18" y="138" width="136" height="26" class="fwn swn" stroke-width="1.5"/>
+<text x="26" y="156">4/2・本店・500</text>
+<rect x="166" y="138" width="136" height="26" class="fwn swn" stroke-width="1.5"/>
+<text x="174" y="156">4/2・駅前・100</text>
+<text x="18" y="190">合計に要るのは金額だけなのに、</text>
+<text x="18" y="210" class="twn">4ブロックを全部読む</text>
+<text x="18" y="228" class="tm">（日付と店も一緒に読んでしまう）</text>
+<rect x="8" y="248" width="304" height="184" class="fs sa" stroke-width="1.5" rx="8"/>
+<text x="18" y="270" class="tb">列指向：1ブロック＝1列</text>
+<rect x="18" y="280" width="284" height="26" class="fbg sb" stroke-width="1"/>
+<text x="26" y="298" class="tm">日付：4/1・4/1・4/2・4/2</text>
+<rect x="18" y="314" width="284" height="26" class="fbg sb" stroke-width="1"/>
+<text x="26" y="332" class="tm">店：本店・駅前・本店・駅前</text>
+<rect x="18" y="348" width="284" height="26" class="fok sok" stroke-width="2.5"/>
+<text x="26" y="366" class="tb">金額：300・200・500・100</text>
+<text x="18" y="398" class="tok">金額のブロック1つだけを読めばよい</text>
+<text x="18" y="420" class="tm">合計 300＋200＋500＋100＝1,100</text>
+</svg>

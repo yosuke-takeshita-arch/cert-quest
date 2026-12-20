@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-labelledby="fig-a1-dsv-isa95-t fig-a1-dsv-isa95-d">
+<title id="fig-a1-dsv-isa95-t">工場のシステムの層と MES の置き場所</title>
+<desc id="fig-a1-dsv-isa95-d">工場のシステムを上から3つの層に分けた図（国際規格 ISA-95 の考え方）。いちばん上が計画層（レベル4）で、ERP が会社全体の生産計画を立てる。真ん中が実行層（レベル3）で、MES がその日の作業の指示を出し、進み具合と実績を記録する。この層に色を付け、ここが MES と書いてある。いちばん下が制御層（レベル2）で、PLC や DCS が機械・機器を直接動かす。その下に機械・センサーがある。左の下向きの矢印は計画と作業の指示が上から下へ流れること、右の上向きの矢印は作った数・不良の数・進み具合などの実績が下から上へ返ることを表す。</desc>
+<text x="10" y="20" class="tb">MES＝計画と機械の間の『実行』の層</text>
+<text x="10" y="38" class="tm">（工場のシステムを層に分ける規格 ISA-95 の考え方）</text>
+<rect x="50" y="52" width="220" height="62" class="fs l w1"/>
+<text x="60" y="72" class="tb">計画層（レベル4）</text>
+<text x="60" y="92">ERP：会社全体の生産計画</text>
+<text x="60" y="108" class="tm">例：今週 製品A を500個</text>
+<rect x="50" y="134" width="220" height="80" class="fok l w2"/>
+<text x="60" y="154" class="tb">実行層（レベル3）＝ここが MES</text>
+<text x="60" y="174">今日の作業の指示を出し、</text>
+<text x="60" y="192">進み具合と実績を記録する</text>
+<text x="60" y="208" class="tm">例：月曜はライン1で100個</text>
+<rect x="50" y="234" width="220" height="62" class="fs l w1"/>
+<text x="60" y="254" class="tb">制御層（レベル2）</text>
+<text x="60" y="274">PLC・DCS：機械を直接動かす</text>
+<text x="60" y="290" class="tm">例：ねじを締める順と時間</text>
+<rect x="50" y="316" width="220" height="30" class="fbg l w1 dsh"/>
+<text x="160" y="336" text-anchor="middle">機械・センサー</text>
+<line x1="30" y1="60" x2="30" y2="330" class="l w1"/>
+<path d="M27 323.7 L30 330 L33 323.7" class="l w1"/>
+<line x1="290" y1="330" x2="290" y2="60" class="l w1"/>
+<path d="M287 66.3 L290 60 L293 66.3" class="l w1"/>
+<text x="10" y="372">左の矢印（下へ）：計画と作業の指示</text>
+<text x="10" y="392">右の矢印（上へ）：作った数・不良などの実績</text>
+</svg>

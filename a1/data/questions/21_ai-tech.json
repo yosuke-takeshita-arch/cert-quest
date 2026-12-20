@@ -1,0 +1,1530 @@
+[
+  {
+    "id": "A1-21-001",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "機械学習"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "AIにおける過学習の説明として，最も適切なものはどれか。",
+    "choices": [
+      "ある領域で学習した学習済みモデルを，別の領域に再利用することによって，効率的に学習させる。",
+      "学習に使った訓練データに対しては精度が高い結果となる一方で，未知のデータに対しては精度が下がる。",
+      "期待している結果とは掛け離れている場合に，結果側から逆方向に学習させて，その差を少なくする。",
+      "膨大な訓練データを学習させても効果が得られない場合に，学習目標として成功と判断するための報酬を与えることによって，何が成功か分かるようにする。"
+    ],
+    "answer": 1,
+    "stemPlain": "AI に学習させるときに起きる『過学習』とはどういう状態か、を選ぶ問題。",
+    "explanation": "過学習は、モデルが訓練データに合わせすぎて（覚え込みすぎて）、訓練データでは成績が良いのに、学習に使っていない新しいデータでは成績が落ちる状態。Google の機械学習の講座も、訓練データにぴったり合わせて覚え込み、新しいデータで正しく予測できなくなることを過学習とし、実験室ではうまく動くが現実では役に立たない発明にたとえている。例（数は説明のための例）：訓練データでは正解率99％なのに、新しいデータでは70％しか当たらない。この差の大きさが過学習のしるし。新しいデータでもよく当たる力のほうを汎化性能と呼ぶ。",
+    "whyWrong": [
+      "転移学習の説明。ある領域（例：一般の写真の分類）で学習したモデルを、別の領域（例：工場の部品の写真の分類）に再利用し、少ないデータで効率よく学習させる方法。学習の進め方の工夫であって、訓練データと新しいデータで成績に差が出る状態の名前ではない。",
+      null,
+      "誤差逆伝播法（バックプロパゲーション）の説明。ニューラルネットワークで、出力と正解の差（誤差）を出力側から入力側へ逆向きにたどり、各重みをどちらへどれだけ直せば差が小さくなるかを求める手順。Google の用語集は、ニューラルネットワークで勾配降下法を実行するアルゴリズムとしている。学習の手順であって、合わせすぎの状態の名前ではない。",
+      "強化学習の説明。正解の例を与える代わりに、行動の結果に報酬を与え、報酬の合計が大きくなる行動の選び方を試行錯誤で学ぶ。学習の種類の1つで、過学習ではない。"
+    ],
+    "memoryTip": "過学習＝訓練では満点、本番で失速。訓練データと新しいデータの成績の差で見つける。",
+    "concepts": [
+      "C-A1-21-020",
+      "C-A1-21-019",
+      "C-A1-21-038",
+      "C-A1-21-039",
+      "C-A1-21-015"
+    ],
+    "pastExam": {
+      "year": "令和4年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 2,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和4年度 秋期 高度試験 午前Ⅰ 問題冊子（問2）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和4年度 秋期 高度試験 午前Ⅰ 解答例（問2：イ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "Google for Developers: ML Crash Course - Overfitting",
+        "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+      },
+      {
+        "title": "Google for Developers: Machine Learning Glossary（backpropagation・transfer learning）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-002",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "機械学習"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "AIにおける教師あり学習での交差検証に関する記述はどれか。",
+    "choices": [
+      "過学習を防ぐために，回帰モデルに複雑さを表すペナルティ項を加え，訓練データへ過剰に適合しないようにモデルを調整する。",
+      "学習の精度を高めるために，複数の異なるアルゴリズムのモデルで学習し，学習の結果は組み合わせて評価する。",
+      "学習モデルの汎化性能を高めるために，単一のモデルで関連する複数の課題を学習することによって，課題間に共通する要因を獲得する。",
+      "学習モデルの汎化性能を評価するために，データを複数のグループに分割し，一部を学習に残りを評価に使い，順にグループを入れ替えて学習と評価を繰り返す。"
+    ],
+    "answer": 3,
+    "stemPlain": "正解つきのデータで AI に学ばせるとき、『交差検証』と呼ばれるやり方はどれか、を選ぶ問題。",
+    "explanation": "交差検証は、データを複数のグループ（k 組）に分け、1組を評価用、残りを学習用にしてモデルを作って評価する、を評価用の組を入れ替えながら k 回くり返し、その成績の平均で汎化性能（学習に使っていないデータへの当たり具合）を見積もる方法。scikit-learn の説明でも、k 分割（K-fold）は全サンプルを k 組に分け、k−1 組で学習し、残した1組でテストする。例（数は説明のための例）：100件を k＝5 で分けると20件ずつ5組。4組（80件）で学習して残りの20件で評価、を評価の組を変えて5回行い、5回の正解率の平均を見る。どのデータも一度は評価に使われるので、1回だけ分けるホールドアウト検証より、分け方の偶然に左右されにくい。",
+    "whyWrong": [
+      "正則化の説明。学習の目的に、モデルの複雑さ（重みの大きさ）に応じた罰則（ペナルティ項）を足し、訓練データに合わせすぎないようにする。過学習を防ぐ工夫であって、データを分けて評価をくり返す方法ではない。",
+      "アンサンブル学習の説明（ここでは異なるアルゴリズムのモデルを組み合わせる形）。複数のモデルの予測を多数決や平均でまとめて精度を上げる。モデルを組み合わせる方法で、モデルの成績を見積もる評価の仕方ではない。",
+      "マルチタスク学習の説明。1つのモデルで関連する複数の課題を同時に学び（Google の用語集の例では、課題ごとに別の出力を持つ深いモデル）、課題に共通する特徴を身につけさせる。学習の仕方の工夫で、データを入れ替えて評価する方法ではない。",
+      null
+    ],
+    "memoryTip": "交差検証＝分けて、入れ替えて、平均する。目的は汎化性能の『評価』。",
+    "concepts": [
+      "C-A1-21-024",
+      "C-A1-21-023",
+      "C-A1-21-019",
+      "C-A1-21-040",
+      "C-A1-21-007"
+    ],
+    "pastExam": {
+      "year": "令和6年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 1,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和6年度 秋期 高度試験 午前Ⅰ 問題冊子（問1）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和6年度 秋期 高度試験 午前Ⅰ 解答例（問1：エ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "scikit-learn User Guide: Cross-validation（K-fold）",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+      },
+      {
+        "title": "Google for Developers: Machine Learning Glossary（transfer learning の multi-task learning の例）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-003",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "機械学習"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "AIにおける機械学習の過程において，過学習と疑われたときの解消方法として，最も適切なものはどれか。",
+    "choices": [
+      "訓練した時と同じ精度を出すために，訓練データをテストデータとして使用する。",
+      "精度を高めるために，元の訓練データに加工を施し，訓練データの量を増やす。",
+      "予測した結果に近づけるために，モデルをより複雑にする。",
+      "より多くの未知のデータに対して予測できるように，汎化性能を下げる。"
+    ],
+    "answer": 1,
+    "stemPlain": "AI が学習に使ったデータにだけ強く、新しいデータで外れる状態（過学習）になったとき、どう直すのがよいか、を選ぶ問題。",
+    "explanation": "Google の機械学習の講座は、過学習の主な原因を、①訓練データが現実のデータを十分に表していない ②モデルが複雑すぎる、の2つとしている。正解の文は①への手当て。元の訓練データを回転・拡大縮小・反転などで加工して例を増やす方法をデータ拡張（data augmentation）といい、Google の用語集は、既存の例を変形して追加の例を作り、訓練の例の範囲と数を人工的に増やすことと説明している。例（数は説明のための例）：猫の写真が100枚しか無いとき、左右の反転と少しの回転で1枚から4枚を作れば400枚になり、写真の向きのような本質でない特徴を覚え込みにくくなる。データを増やすと過学習が和らぐという点は、講座の挙げる原因①からの帰結（出典の記述から導いたもの）。",
+    "whyWrong": [
+      "Google の用語集は、1つの例を訓練データとテストデータの両方に入れないのが原則としている。訓練に使ったデータで測れば成績は高く出るが、覚えたものを答えただけで、新しいデータでの当たり（汎化性能）は分からない。過学習を見えなくするだけで、解消はしない。",
+      null,
+      "モデルを複雑にすると、訓練データにさらにぴったり合わせられるので、過学習は強まる。モデルが複雑すぎることは過学習の原因の1つで、手当てはむしろモデルを単純にするか、正則化やドロップアウトを使うこと。",
+      "汎化性能は、学習に使っていない未知のデータに対して正しく予測できる力。未知のデータに強くしたいなら汎化性能を『上げる』のが目的で、下げるのは目的と逆向き。"
+    ],
+    "memoryTip": "過学習の手当て＝データを増やす（データ拡張）・モデルを単純に・正則化・ドロップアウト。テストデータを訓練に混ぜるのは反則。",
+    "concepts": [
+      "C-A1-21-020",
+      "C-A1-21-019",
+      "C-A1-21-040",
+      "C-A1-21-041",
+      "C-A1-21-023"
+    ],
+    "pastExam": {
+      "year": "令和7年度",
+      "period": "春期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 2,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和7年度 春期 高度試験 午前Ⅰ 問題冊子（問2）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和7年度 春期 高度試験 午前Ⅰ 解答例（問2：イ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "Google for Developers: ML Crash Course - Overfitting（What causes overfitting?）",
+        "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+      },
+      {
+        "title": "Google for Developers: Machine Learning Glossary（data augmentation・test set）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-004",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "機械学習"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "AIにおける機械学習において，2クラス分類モデルの評価方法の一つであるROC曲線で用いられる偽陽性率の説明として，最も適切なものはどれか。ここで，分類されるデータには正しいものと間違っているものが含まれるものとする。",
+    "choices": [
+      "“間違い”と予測したデータのうち，実際は“正しい”データの割合",
+      "実際に“間違い”であるデータに対し，誤って“正しい”と予測したデータの割合",
+      "実際に“間違い”であるデータに対し，正しく“間違い”と予測したデータの割合",
+      "全データのうち，実際に正しく予測できなかったデータの割合"
+    ],
+    "answer": 1,
+    "stemPlain": "データを“正しい”と“間違い”の2つに振り分ける AI の成績を測る『ROC曲線』で使う『偽陽性率』は、何の割合か、を選ぶ問題。",
+    "explanation": "偽陽性率は、実際は陰性（ここでは“間違い”）のデータのうち、誤って陽性（“正しい”）と判定したものの割合。ことばの式で書くと、偽陽性率 ＝ 誤って“正しい”と予測した“間違い”の件数 ÷ 実際に“間違い”である件数。分母が『実際の陰性』であることが要点。ROC 曲線は、判定のしきい値を動かしながら、横軸に偽陽性率、縦軸に真陽性率（実際の陽性のうち陽性と当てた割合）をとって描く。例（数は説明のための例）：“正しい”60件・“間違い”40件で、“間違い”40件のうち8件を誤って“正しい”と予測したら、偽陽性率＝8÷40＝0.2。",
+    "whyWrong": [
+      "分母が『“間違い”と予測したデータ』という予測の側なので、偽陽性率ではない。例の数で、“正しい”60件のうち15件を“間違い”と予測したとすると、“間違い”と予測したのは15＋32＝47件で、そのうち実際は“正しい”が15件、15÷47≒0.32。ROC 曲線の軸には使わない。",
+      null,
+      "実際の“間違い”のうち、正しく“間違い”と予測した割合は、真陰性率（特異度）。例では 32÷40＝0.8 で、偽陽性率の0.2と足すと1になる。偽陽性率の裏側の数で、偽陽性率そのものではない。",
+      "全データのうち予測を外した割合は、全体の誤り率（1から正解率を引いた値）。例では（8＋15）÷100＝0.23。陽性と陰性を分けずに全体で数えるので、偽陽性率ではない。"
+    ],
+    "memoryTip": "偽陽性率は『実際の陰性』が分母。ROC 曲線は 横＝偽陽性率、縦＝真陽性率。",
+    "concepts": [
+      "C-A1-21-027",
+      "C-A1-21-026",
+      "C-A1-21-025"
+    ],
+    "pastExam": {
+      "year": "令和7年度",
+      "period": "秋期",
+      "exam": "情報処理安全確保支援士試験",
+      "part": "午前Ⅰ",
+      "no": 2,
+      "modified": false
+    },
+    "sources": [
+      {
+        "title": "IPA 令和7年度 秋期 高度試験 午前Ⅰ 問題冊子（問2）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf"
+      },
+      {
+        "title": "IPA 令和7年度 秋期 高度試験 午前Ⅰ 解答例（問2：イ）",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+      },
+      {
+        "title": "Google for Developers: ML Crash Course - ROC and AUC",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc"
+      },
+      {
+        "title": "scikit-learn User Guide: Metrics and scoring",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-005",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "機械学習"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "ある小売店が，会員の購入履歴だけを使い，買い方の傾向が似た会員どうしをいくつかのグループにまとめたい。どの会員がどのグループに属するかという正解は，事前に用意されていない。この目的に合う学習の種類と手法の例として，最も適切なものはどれか。",
+    "choices": [
+      "教師あり学習の分類（例：ロジスティック回帰）",
+      "教師あり学習の回帰（例：線形回帰）",
+      "教師なし学習のクラスタリング（例：k-means 法）",
+      "強化学習（例：報酬の合計を最大にする行動の選び方の学習）"
+    ],
+    "answer": 2,
+    "stemPlain": "答えの見本が無いデータから、似た客どうしの集まりを見つけたい。どんな学び方と手法が合うか、を選ぶ問題。",
+    "explanation": "正解（どの会員がどのグループか）が無いデータから、似たものどうしのまとまりを見つけるのは、教師なし学習のクラスタリング。k-means 法は代表的な手法で、グループの数 k を先に決め、①各データをいちばん近いグループの中心に割り当てる ②グループごとの平均を新しい中心にする、をくり返す。scikit-learn の説明も、k-means はクラスタの数を指定する必要があるとしている。例（数は説明のための例）：会員1,000人を k＝3 で分けると、『平日の昼にまとめ買い』『週末に少しずつ』『セールのときだけ』のような3つの集まりが出てくる。集まりの名前は人が後で付ける。",
+    "whyWrong": [
+      "分類は、正解のクラス（例：解約した／しない）が付いたデータで学び、新しいデータのクラスを当てる教師あり学習。ロジスティック回帰はその代表。この問題では、どの会員がどのグループかという正解が無いので、教師あり学習の分類は使えない。",
+      "回帰は、正解の数値（例：来月の購入金額）が付いたデータで学び、新しいデータの数値を予測する教師あり学習。線形回帰はその代表。グループにまとめる目的でも、正解の数値があるわけでもないので当てはまらない。",
+      null,
+      "強化学習は、エージェントが行動し、得た報酬の合計が大きくなる行動の選び方を試行錯誤で学ぶ（例：ゲームの手の選び方）。手元の購入履歴をまとめる問題には、行動も報酬も無いので当てはまらない。"
+    ],
+    "memoryTip": "正解あり＝教師あり（分類・回帰）。正解なしで似た者集め＝教師なし（クラスタリング）。行動と報酬＝強化学習。",
+    "concepts": [
+      "C-A1-21-010",
+      "C-A1-21-011",
+      "C-A1-21-012",
+      "C-A1-21-001",
+      "C-A1-21-003",
+      "C-A1-21-005",
+      "C-A1-21-002",
+      "C-A1-21-004",
+      "C-A1-21-015"
+    ],
+    "sources": [
+      {
+        "title": "scikit-learn User Guide: Clustering（K-means）",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html"
+      },
+      {
+        "title": "scikit-learn User Guide: Clustering",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html"
+      },
+      {
+        "title": "Goodfellow, Bengio & Courville \"Deep Learning\" Chapter 5 Machine Learning Basics（著者公開版）",
+        "url": "https://www.deeplearningbook.org/contents/ml.html"
+      },
+      {
+        "title": "Sutton & Barto (2018) Reinforcement Learning: An Introduction, 2nd ed.",
+        "url": "http://incompleteideas.net/book/RLbook2020.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-006",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "機械学習"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "ロジスティック回帰の説明として，最も適切なものはどれか。",
+    "choices": [
+      "入力に重みを掛けて足した値をシグモイド関数で0〜1の確率にし，その確率でクラスを分ける手法",
+      "入力に重みを掛けて足した値をそのまま出力し，売上や気温のような連続した数値を予測する手法",
+      "「年齢が30以上か」のような条件の枝分かれを木の形に繰り返し，行き着いた先のクラスを答えとする手法",
+      "クラスの境界を，境界に最も近いデータからの距離ができるだけ大きくなる位置に引いて分類する手法"
+    ],
+    "answer": 0,
+    "explanation": "ロジスティック回帰は、名前に回帰と付くが分類に使う手法。入力に重みを掛けて足した値（どんな数にもなる）を、シグモイド関数（どんな数も0〜1におさめるS字の関数）に通して、あるクラスに当たる確率にする。例（数は説明のための例）：迷惑メールかどうかを判定するとき、重み付きの和が2なら、シグモイドを通すと約0.88。しきい値0.5を超えるので迷惑メールと判定する。和が−1なら約0.27で、普通のメールと判定する。確率が出るので『どれくらい確からしいか』も分かる。",
+    "whyWrong": [
+      null,
+      "線形回帰の説明。重み付きの和をそのまま予測の数値にし、売上や気温のような連続した値を当てる回帰の手法。0〜1の確率に変換しないので、クラスを分ける分類の手法であるロジスティック回帰とは別。",
+      "決定木の説明。『年齢が30以上か』のような条件で、データを木の形に繰り返し分け、行き着いた葉で答えを出す。重み付きの和を確率に変換する仕組みは持たない。",
+      "サポートベクトルマシン（SVM）の説明。境界に最も近いデータ（サポートベクター）から境界までの距離（マージン）が最大になるように境界を引く。確率を計算してしきい値で分けるロジスティック回帰とは、境界の決め方が違う。"
+    ],
+    "memoryTip": "ロジスティック回帰＝重み付きの和→シグモイド→確率→分類。名前は回帰、中身は分類。",
+    "concepts": [
+      "C-A1-21-005",
+      "C-A1-21-032",
+      "C-A1-21-004",
+      "C-A1-21-006",
+      "C-A1-21-009",
+      "C-A1-21-003"
+    ],
+    "sources": [
+      {
+        "title": "scikit-learn User Guide: Linear Models（Logistic regression）",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html"
+      },
+      {
+        "title": "scikit-learn User Guide: Linear Models",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html"
+      },
+      {
+        "title": "Goodfellow, Bengio & Courville \"Deep Learning\" Chapter 5 Machine Learning Basics（著者公開版）",
+        "url": "https://www.deeplearningbook.org/contents/ml.html"
+      },
+      {
+        "title": "scikit-learn User Guide: Decision Trees",
+        "url": "https://scikit-learn.org/stable/modules/tree.html"
+      },
+      {
+        "title": "scikit-learn User Guide: Support Vector Machines",
+        "url": "https://scikit-learn.org/stable/modules/svm.html"
+      },
+      {
+        "title": "Cortes & Vapnik (1995) Support-Vector Networks. Machine Learning 20, 273-297",
+        "url": "https://link.springer.com/article/10.1007/BF00994018"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-007",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "機械学習"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "ランダムフォレストの説明として，最も適切なものはどれか。",
+    "choices": [
+      "決定木を1本ずつ順に作り，前の木が誤ったデータの重みを大きくして次の木に学ばせ，重みを付けて多数決をとる。",
+      "決定木を1本だけ，全てのデータと全ての特徴量を使って深く育て，行き着いた葉に多いクラスを答えにする。",
+      "決定木を木ごとに重複ありで取り直したデータで多数作り，分割のたびに全ての特徴量から最もよく分けられるものを選び，多数決や平均をとる。",
+      "決定木を木ごとに重複ありで取り直したデータで多数作り，分割ごとにくじで選んだ一部の特徴量で分け，多数決や平均をとる。"
+    ],
+    "answer": 3,
+    "explanation": "ランダムフォレストは、決定木をたくさん作り、その多数決（分類）や平均（回帰）で答える手法。木ごとに、①使うデータを重複ありで取り直し（ブートストラップ標本）、②枝分かれのたびに特徴量の一部をくじで選ぶ。scikit-learn の説明は、この2つのランダムさが森全体の予測のばらつき（バリアンス）を減らすためだとしている。②が無いと、強い特徴量がどの木でも最初に選ばれ、似た木ばかりになって、多数決の効き目が落ちる。例（数は説明のための例）：特徴量が年齢・収入・地域・職業の4つなら、分割のたびに2つだけを引いて、そのうちよく分けられるほうで分ける。",
+    "whyWrong": [
+      "AdaBoost（ブースティングの代表）の説明。木を順に作り、前の段で誤ったデータの重みを大きくして次の木に学ばせる。scikit-learn の説明でも、誤って予測されたデータの重みを増やし、当たったデータの重みを減らす。木を並列に別々に作るランダムフォレストとは作り方が違う。",
+      "1本の決定木の説明。深く育てた1本の木は訓練データに合わせすぎ（過学習）やすい。ランダムフォレストは、この弱点を、たくさんの木の多数決で打ち消すために作られた。",
+      "決定木のバギングの説明。重複ありで取り直したデータで木を多数作る点はランダムフォレストと同じだが、分割のたびに全ての特徴量を比べるので、強い特徴量がどの木でも選ばれ、似た木が多くなる。特徴量の一部をくじで選ぶ点がランダムフォレストの違い。",
+      null
+    ],
+    "memoryTip": "ランダムフォレスト＝データのくじ（重複あり）＋特徴量のくじ（分割ごと）で、違う木を並べて多数決。順に作って誤りを補うのはブースティング。",
+    "concepts": [
+      "C-A1-21-008",
+      "C-A1-21-007",
+      "C-A1-21-006",
+      "C-A1-21-021"
+    ],
+    "figures": [
+      "fig-a1-ai-random-forest"
+    ],
+    "sources": [
+      {
+        "title": "scikit-learn User Guide: Ensembles（Random forests）",
+        "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+      },
+      {
+        "title": "Breiman (2001) Random Forests. Machine Learning",
+        "url": "https://link.springer.com/article/10.1023/A:1010933404324"
+      },
+      {
+        "title": "scikit-learn: sklearn.ensemble.RandomForestClassifier",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html"
+      },
+      {
+        "title": "scikit-learn User Guide: Decision Trees",
+        "url": "https://scikit-learn.org/stable/modules/tree.html"
+      },
+      {
+        "title": "scikit-learn: sklearn.ensemble.GradientBoostingClassifier",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.GradientBoostingClassifier.html"
+      },
+      {
+        "title": "scikit-learn User Guide: Ensembles",
+        "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-008",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "機械学習"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "主成分分析（PCA）の説明として，最も適切なものはどれか。",
+    "choices": [
+      "正解ラベルの付いたデータから，クラスどうしが最もよく分かれる向きの軸を求め，その軸の上にデータを写す。",
+      "多くの変数を，データの散らばり（分散）が大きい向きから順にとった，互いに直交する少数の新しい軸にまとめる。",
+      "似たデータどうしを近いものから順に1つずつまとめ，まとめた順と距離を木の形の図に記録していく。",
+      "多くの変数の中から，予測したい値との関係が強いものだけを選んで残し，関係の弱い残りの変数は使わずに捨てる。"
+    ],
+    "answer": 1,
+    "stemPlain": "たくさんある項目を、情報をなるべく失わずに少ない項目にまとめる方法の1つ『主成分分析』は、どんなやり方か、を選ぶ問題。",
+    "explanation": "主成分分析は、次元削減（特徴量の数を減らすこと）の代表。scikit-learn の説明は、多変量のデータを、分散（散らばり）を最大限に説明する、互いに直交する成分に順に分けるとしている。正解ラベルは使わない（教師なし）。例（数は説明のための例）：国語・英語・数学・理科の4科目の点数なら、散らばりが最も大きい向き（4科目の合計点に近い軸＝総合力）を第1主成分、それと直交する中で次に大きい向き（文系と理系の差に近い軸）を第2主成分にとれば、4つの変数を2つにまとめても、生徒の違いの多くを表せる。",
+    "whyWrong": [
+      "線形判別分析（LDA）の説明。scikit-learn の説明でも、クラスどうしの分かれ方を最大にする向きの部分空間に写す『教師ありの次元削減』としている。正解ラベルを使う点が、ラベルを使わず散らばりの大きい向きを探す主成分分析と違う。",
+      null,
+      "階層的クラスタリングの説明。近いデータやグループを順にまとめていき、その順と距離をデンドログラム（樹形図）に記録する。データをグループにまとめる手法で、変数をまとめて軸の数を減らす主成分分析ではない。",
+      "特徴量選択（変数選択）の説明。元の変数の一部を選んで残し、ほかを捨てる。主成分分析は元の変数を捨てずに、全ての変数を組み合わせた新しい軸を作る点が違う。"
+    ],
+    "memoryTip": "PCA＝散らばりの大きい向きから直交する新しい軸を作って、変数をまとめる。ラベルを使うのは LDA、変数を選んで捨てるのは特徴量選択。",
+    "concepts": [
+      "C-A1-21-014",
+      "C-A1-21-013",
+      "C-A1-21-010",
+      "C-A1-21-011"
+    ],
+    "sources": [
+      {
+        "title": "scikit-learn User Guide: Linear and Quadratic Discriminant Analysis（Dimensionality reduction using LDA）",
+        "url": "https://scikit-learn.org/stable/modules/lda_qda.html"
+      },
+      {
+        "title": "scikit-learn User Guide: Clustering（Hierarchical clustering）",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html"
+      },
+      {
+        "title": "scikit-learn User Guide: Feature selection",
+        "url": "https://scikit-learn.org/stable/modules/feature_selection.html"
+      },
+      {
+        "title": "scikit-learn User Guide: Decomposing signals in components（PCA）",
+        "url": "https://scikit-learn.org/stable/modules/decomposition.html"
+      },
+      {
+        "title": "scikit-learn User Guide: Decomposing signals in components",
+        "url": "https://scikit-learn.org/stable/modules/decomposition.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-009",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "機械学習"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "ハイパーパラメータの値の探し方に関する次の記述の（ア），（イ）に入れる字句の組合せとして，適切なものはどれか。\n\n（ア）は，候補の値を並べた表の全ての組合せを1つずつ試す。（イ）は，決めた範囲からくじで選んだ値の組合せを，決めた回数だけ試す。候補の数が多いと，（ア）は試す回数が掛け算で増える。",
+    "choices": [
+      "（ア）k 分割交差検証　（イ）ランダムサーチ",
+      "（ア）グリッドサーチ　（イ）確率的勾配降下法",
+      "（ア）グリッドサーチ　（イ）ランダムサーチ",
+      "（ア）k 分割交差検証　（イ）確率的勾配降下法"
+    ],
+    "answer": 2,
+    "explanation": "ハイパーパラメータ（学習率や木の数のように、学習を始める前に人が決める値）の探し方。（ア）グリッドサーチは、候補の表（グリッド）の全ての組合せを試す。scikit-learn の説明でも、指定した値の格子から候補をもれなく作る。（イ）ランダムサーチは、範囲や分布からくじで値を選び、決めた回数だけ試す。scikit-learn は、試す回数を値の数と関係なく決められる点を利点に挙げる。例（数は説明のための例）：学習率の候補3つ×木の数の候補4つ×深さの候補5つなら、グリッドサーチは 3×4×5＝60通りを試す。ランダムサーチなら、例えば20回と決めて20通りだけ試せる。",
+    "whyWrong": [
+      "（ア）が誤り。k 分割交差検証は、データを k 組に分けて、学習用と評価用を入れ替えながら評価をくり返し、成績を見積もる方法。値の組合せを探す方法ではなく、グリッドサーチやランダムサーチで試す1つ1つの組合せの成績を測るのに使う。（イ）のランダムサーチは合っている。",
+      "（イ）が誤り。確率的勾配降下法（SGD）は、訓練データからくじで選んだ例で勾配を計算して、モデルの重みを少しずつ直す学習の方法。くじを使う点は似ているが、直すのは重みで、学習の前に決めるハイパーパラメータを探す方法ではない。（ア）のグリッドサーチは合っている。",
+      null,
+      "（ア）（イ）とも誤り。k 分割交差検証はモデルの成績を見積もる評価の方法、確率的勾配降下法は重みを直す学習の方法で、どちらもハイパーパラメータの組合せを探す方法ではない。"
+    ],
+    "memoryTip": "グリッド＝表を総当たり（回数は掛け算）。ランダム＝くじで決めた回数だけ。どちらも1つ1つの成績は交差検証で測る。",
+    "concepts": [
+      "C-A1-21-017",
+      "C-A1-21-016",
+      "C-A1-21-024",
+      "C-A1-21-039"
+    ],
+    "figures": [
+      "fig-a1-ai-grid-random-search"
+    ],
+    "sources": [
+      {
+        "title": "Google for Developers: Machine Learning Glossary（stochastic gradient descent）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "scikit-learn User Guide: Tuning the hyper-parameters of an estimator",
+        "url": "https://scikit-learn.org/stable/modules/grid_search.html"
+      },
+      {
+        "title": "Bergstra & Bengio (2012) Random Search for Hyper-Parameter Optimization. JMLR",
+        "url": "https://www.jmlr.org/papers/v13/bergstra12a.html"
+      },
+      {
+        "title": "Google for Developers: Machine Learning Glossary（hyperparameter）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "scikit-learn User Guide: Cross-validation（K-fold）",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+      },
+      {
+        "title": "scikit-learn API: GridSearchCV（refit）",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-010",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "機械学習"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "勾配降下法でモデルを学習するとき，学習率を大きくしすぎた場合に起こりやすいこととして，最も適切なものはどれか。",
+    "choices": [
+      "訓練データにだけ合わせすぎて，学習に使っていない未知のデータでの誤差が，訓練データでの誤差よりずっと大きくなる。",
+      "1回の更新で重みを大きく動かしすぎて誤差が最小になる点を飛び越え，誤差が下がらず振動したり増えたりする。",
+      "入力に近い層ほど勾配が掛け算で縮み，入力に近い層の重みがほとんど更新されなくなる。",
+      "学習のたびに一部のニューロンの出力がくじで0にされ，特定のニューロンに頼れなくなる。"
+    ],
+    "answer": 1,
+    "explanation": "学習率は、1回の更新で重みをどれだけ動かすかを決める係数。勾配降下法は『新しい重み＝いまの重み−学習率×勾配』で重みを直す。学習率が大きすぎると、1歩が大きすぎて谷底（誤差が最小の点）を飛び越え、反対側の斜面に出てしまう。Google の用語集も、学習率が大きすぎると勾配降下法は収束しにくいとしている。例（数は説明のための例）：誤差が（重み−3）の2乗で、いまの重みが1なら勾配は2×(1−3)＝−4。学習率0.1なら 1−0.1×(−4)＝1.4 と谷底の3へ近づくが、学習率1.2なら 1−1.2×(−4)＝5.8 と3を飛び越え、谷底からの距離が2から2.8に広がる。",
+    "whyWrong": [
+      "過学習の説明。訓練データに合わせすぎて未知のデータで外れる状態で、原因はモデルが複雑すぎることや訓練データの偏り・不足。学習率が大きすぎることで起きる、誤差が下がらない現象とは別。",
+      null,
+      "勾配消失問題の説明。層を深くしたとき、シグモイド関数のような傾きの小さい活性化関数で勾配が掛け算で縮むのが原因。学習率を上げても、入力に近い層と出力に近い層の勾配の差は縮まらないので、学習率が大きすぎることの結果ではない。",
+      "ドロップアウトの説明。過学習を防ぐために、学習のたびに一部のニューロンをくじで休ませる工夫で、人が選んで使うもの。学習率を大きくしすぎたことで起きる現象ではない。"
+    ],
+    "memoryTip": "学習率が大きすぎ＝谷を飛び越えて振動・発散。小さすぎ＝なかなか谷に着かない。",
+    "concepts": [
+      "C-A1-21-018",
+      "C-A1-21-039",
+      "C-A1-21-016",
+      "C-A1-21-020",
+      "C-A1-21-030",
+      "C-A1-21-041"
+    ],
+    "figures": [
+      "fig-a1-ai-learning-rate"
+    ],
+    "sources": [
+      {
+        "title": "Google for Developers: Machine Learning Glossary（learning rate）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "Google for Developers: Machine Learning Glossary（gradient descent）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "Goodfellow, Bengio & Courville \"Deep Learning\" Chapter 4 Numerical Computation（著者公開版）",
+        "url": "https://www.deeplearningbook.org/contents/numerical.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-011",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "機械学習"
+    ],
+    "format": "single",
+    "difficulty": 3,
+    "stem": "あるモデルは，訓練データを入れ替えて学習し直すたびに予測が大きく変わる。訓練データでの誤差は小さいが，未知のデータでの誤差は大きい。この状態の説明として，最も適切なものはどれか。",
+    "choices": [
+      "データドリフトの状態で，運用中に入ってくるデータの分布が，学習に使ったデータの分布から変わったことが原因である。",
+      "勾配消失の状態で，層が深いために，入力に近い層の重みがほとんど更新されないことが原因である。",
+      "バイアスが大きい状態で，訓練データでも未知のデータでも同じように外れる未学習（学習不足）に当たる。",
+      "バリアンスが大きい状態で，モデルを単純にするか正則化を強めると，未知のデータでの誤差が減ることがある。"
+    ],
+    "answer": 3,
+    "explanation": "訓練データを入れ替えるたびに予測が大きく変わる＝バリアンス（訓練に使うデータの取り方の違いによる予測のばらつき）が大きい。訓練データには合うのに未知のデータで外れるのは、過学習の典型。バイアス・バリアンスのトレードオフでは、モデルを複雑にするとバイアスは下がりやすくバリアンスは上がりやすい。そこで、モデルを単純にする・正則化を強める（重みを大きくするほど減点する）と、バリアンスが下がり、未知のデータでの誤差が減ることがある。例（数は説明のための例）：曲線のデータに9次式を当てはめると、訓練データを替えるたびに曲線の形が大きく変わる（バリアンス大）。3次式に下げると形が安定する。",
+    "whyWrong": [
+      "データドリフトは、運用を始めた後に、入ってくるデータの分布が学習のときから変わること。問題文のモデルは、訓練データを入れ替えるたびに予測が変わり、作った時点で未知のデータに外れている。時間とともに世の中が変わる話ではない。",
+      "勾配消失は、層を深くしたとき入力に近い層の重みがほとんど更新されず、学習が進まない問題。学習が進まなければ訓練データでの誤差も大きく残るので、訓練データでの誤差が小さい問題文の状態とは合わない。",
+      "バイアスが大きい状態（未学習）は、モデルが単純すぎて、どの訓練データで学んでも同じように外れる状態。訓練データでの誤差も大きくなる。問題文は訓練データでの誤差が小さく、データを替えるたびに予測が変わるので、バリアンスのほうが大きい。",
+      null
+    ],
+    "memoryTip": "データを替えると予測がぶれる＝バリアンス大（過学習側）→単純に・正則化。どれでも同じように外れる＝バイアス大（未学習側）→複雑に。",
+    "concepts": [
+      "C-A1-21-021",
+      "C-A1-21-020",
+      "C-A1-21-040",
+      "C-A1-21-022",
+      "C-A1-21-030"
+    ],
+    "figures": [
+      "fig-a1-ai-bias-variance"
+    ],
+    "sources": [
+      {
+        "title": "Goodfellow, Bengio & Courville \"Deep Learning\" Chapter 5 Machine Learning Basics（著者公開版）",
+        "url": "https://www.deeplearningbook.org/contents/ml.html"
+      },
+      {
+        "title": "Google for Developers: Machine Learning Glossary（L1 / L2 regularization）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "Google for Developers: ML Crash Course - Overfitting",
+        "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+      },
+      {
+        "title": "scikit-learn User Guide: Cross-validation",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-012",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "機械学習"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "ある会社は，ネット通販の不正な注文を見分けるモデルを1年前に作って運用している。作った時点の評価は良かったが，最近は見逃しが増えた。調べると，この1年で支払い方法の内訳が大きく変わり，モデルに入るデータの傾向が，学習に使ったデータと違ってきていた。この状況の説明と対策として，最も適切なものはどれか。",
+    "choices": [
+      "データドリフトによって精度が落ちた，モデルドリフトの状態である。最近のデータで学習し直し，運用中も入力の分布と精度を監視する。",
+      "訓練データに合わせすぎた過学習の状態である。1年前の訓練データにテストデータを加えて学習し直し，同じテストデータで評価し直す。",
+      "層が深いことによる勾配消失の状態である。活性化関数をシグモイド関数から ReLU 関数に替え，1年前のデータで学習し直す。",
+      "モデルが単純すぎるバイアス大の状態である。決定木の数を増やしたランダムフォレストに替え，1年前のデータで学習し直す。"
+    ],
+    "answer": 0,
+    "stemPlain": "1年前に作った不正注文の見分けが、最近は当たらなくなった。客の払い方が変わったせいらしい。何が起きていて、どう直すか、を選ぶ問題。",
+    "explanation": "運用中に、モデルに入るデータの傾向（分布）が学習のときから変わるのがデータドリフト。その結果として予測の当たり具合が時間とともに落ちるのがモデルドリフト。作った時点の評価が良かったのに後から外れ始めたこと、入力の傾向が変わっていたことの2点が、ドリフトのしるし。Google Cloud の Vertex AI の説明は、本番の入力の分布を基準と比べて監視し、ずれがしきい値を超えたら知らせ、モデルを評価し直すか学習し直すとしている。だから対策は、変わった後の最近のデータで学習し直し、運用中も入力の分布と精度を測り続けること。1年前のデータのままでは、何を直しても今の傾向は学べない。",
+    "whyWrong": [
+      null,
+      "過学習は、作った時点で訓練データに合わせすぎて未知のデータに弱い状態。問題文では作った時点の評価は良かったので過学習ではない。しかも、テストデータを訓練に混ぜて同じテストデータで評価すると、成績が高く見えるだけで本当の力は測れない。",
+      "勾配消失は、層が深いと入力に近い層の重みが学習で直らない問題で、学習のときに起きる。作った時点の評価は良く、運用中に入力の傾向が変わって外れ始めたという問題文の状況とは原因が違う。1年前のデータで学習し直しても、今の傾向は学べない。",
+      "バイアスが大きい状態は、モデルが単純すぎて、作った時点から訓練データにも未知のデータにも合わない状態。作った時点の評価が良かった問題文とは合わない。モデルを替えても、1年前のデータで学習する限り、今の傾向は学べない。"
+    ],
+    "memoryTip": "作った時は良かったのに、だんだん外れる＝ドリフト。入力が変わる＝データドリフト、成績が落ちる＝モデルドリフト。対策は監視と学習し直し。",
+    "concepts": [
+      "C-A1-21-022",
+      "C-A1-21-020",
+      "C-A1-21-030",
+      "C-A1-21-021",
+      "C-A1-21-008"
+    ],
+    "sources": [
+      {
+        "title": "Google Cloud『Introduction to Model Monitoring』（Vertex AI）",
+        "url": "https://cloud.google.com/vertex-ai/docs/model-monitoring/overview"
+      },
+      {
+        "title": "AWS『Data and model quality monitoring with Amazon SageMaker Model Monitor』",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      },
+      {
+        "title": "Google for Developers: ML Crash Course - Overfitting",
+        "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+      },
+      {
+        "title": "scikit-learn User Guide: Cross-validation",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-013",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "ディープラーニング"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "ディープラーニングに関する次の記述の（ア），（イ）に入れる字句の組合せとして，適切なものはどれか。\n\n層を深くしたニューラルネットワークを学習させると，誤差から逆向きにたどって求める勾配が，入力に近い層ほど掛け算で小さくなり，入力に近い層の重みがほとんど更新されなくなることがある。これを（ア）という。これを起こりにくくする工夫の一つに，隠れ層の活性化関数として（イ）を使うことがある。",
+    "choices": [
+      "（ア）過学習　（イ）ReLU 関数",
+      "（ア）勾配消失問題　（イ）シグモイド関数",
+      "（ア）過学習　（イ）シグモイド関数",
+      "（ア）勾配消失問題　（イ）ReLU 関数"
+    ],
+    "answer": 3,
+    "explanation": "（ア）勾配消失問題：勾配（重みをどちらへどれだけ直すかの量）は、出力側から入力側へ1層戻るごとに、その層の活性化関数の傾きが掛かる。シグモイド関数の傾きは最大でも0.25なので、0.25を4回掛けると約0.0039、10回で約0.000001まで縮み、入力に近い層の重みがほとんど動かない。（イ）ReLU 関数：入力が正ならそのまま出す関数で、正の側の傾きが1。×1を何回掛けても縮まないので、勾配が消えにくい。Google の用語集も、勾配消失問題に悩まされるモデルは学習が難しいか不可能になるとしている。",
+    "whyWrong": [
+      "（ア）が誤り。過学習は、訓練データに合わせすぎて未知のデータで外れる状態で、重みがよく更新された結果として起きる。入力に近い層の重みが更新されなくなる問題の名前ではない。（イ）の ReLU 関数は合っている。",
+      "（イ）が誤り。シグモイド関数は傾きが最大0.25で、層を重ねるたびに勾配を縮めるので、勾配消失を起こしやすい側の関数。起こりにくくする工夫ではない。（ア）の勾配消失問題は合っている。",
+      "（ア）（イ）とも誤り。過学習は訓練データへの合わせすぎで、重みが更新されない問題ではない。シグモイド関数は勾配消失を起こしやすい関数で、対策にならない。",
+      null
+    ],
+    "memoryTip": "勾配消失＝0.25 の掛け算で入力側が学ばない。対策は傾き1の ReLU（ほかに重みの初期値・スキップ接続など）。",
+    "concepts": [
+      "C-A1-21-030",
+      "C-A1-21-034",
+      "C-A1-21-032",
+      "C-A1-21-031",
+      "C-A1-21-020"
+    ],
+    "figures": [
+      "fig-a1-ai-vanishing-gradient"
+    ],
+    "sources": [
+      {
+        "title": "Google for Developers: Machine Learning Glossary（vanishing gradient problem）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "Glorot & Bengio (2010) Understanding the difficulty of training deep feedforward neural networks. AISTATS",
+        "url": "https://proceedings.mlr.press/v9/glorot10a.html"
+      },
+      {
+        "title": "Hochreiter (1998) The Vanishing Gradient Problem During Learning Recurrent Neural Nets and Problem Solutions. IJUFKS 6(2)（著者所属機関の公開版）",
+        "url": "https://www.bioinf.jku.at/publications/older/2304.pdf"
+      },
+      {
+        "title": "Goodfellow, Bengio & Courville \"Deep Learning\" Chapter 6 Deep Feedforward Networks（著者公開版）",
+        "url": "https://www.deeplearningbook.org/contents/mlp.html"
+      },
+      {
+        "title": "Goodfellow, Bengio & Courville \"Deep Learning\" Chapter 8 Optimization for Training Deep Models（著者公開版）",
+        "url": "https://www.deeplearningbook.org/contents/optimization.html"
+      },
+      {
+        "title": "Ioffe & Szegedy (2015) Batch Normalization (arXiv:1502.03167)",
+        "url": "https://arxiv.org/abs/1502.03167"
+      },
+      {
+        "title": "He et al. (2016) Identity Mappings in Deep Residual Networks (arXiv:1603.05027)",
+        "url": "https://arxiv.org/abs/1603.05027"
+      },
+      {
+        "title": "Hochreiter & Schmidhuber (1997) Long Short-Term Memory",
+        "url": "https://www.bioinf.jku.at/publications/older/2604.pdf"
+      },
+      {
+        "title": "Goodfellow, Bengio & Courville \"Deep Learning\" Chapter 10 Sequence Modeling: Recurrent and Recursive Nets（著者公開版）",
+        "url": "https://www.deeplearningbook.org/contents/rnn.html"
+      },
+      {
+        "title": "PyTorch Documentation: torch.nn.ReLU",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.ReLU.html"
+      },
+      {
+        "title": "Google for Developers: Machine Learning Glossary（Rectified Linear Unit）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "Glorot, Bordes & Bengio (2011) Deep Sparse Rectifier Neural Networks. AISTATS",
+        "url": "https://proceedings.mlr.press/v15/glorot11a.html"
+      },
+      {
+        "title": "PyTorch Documentation: torch.nn.Sigmoid",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Sigmoid.html"
+      },
+      {
+        "title": "Goodfellow, Bengio & Courville \"Deep Learning\" Chapter 3 Probability and Information Theory（著者公開版）",
+        "url": "https://www.deeplearningbook.org/contents/prob.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-014",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "ディープラーニング"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "画像を「犬」「猫」「鳥」の3つのクラスのどれかに分類するニューラルネットワークの出力層で，3つの出力を，それぞれ0〜1の値で合計が1になるように変換するのに使う関数として，最も適切なものはどれか。",
+    "choices": [
+      "シグモイド関数",
+      "Leaky ReLU 関数",
+      "ソフトマックス関数",
+      "tanh 関数"
+    ],
+    "answer": 2,
+    "explanation": "ソフトマックス関数は、複数の出力の値を、それぞれ0〜1で合計がちょうど1になる確率に変える関数で、多クラス分類の出力層に使う。Google の用語集も、多クラス分類モデルでクラスごとの確率を決め、確率の合計がちょうど1.0になる関数としている。計算は『その出力の e の何乗 ÷ 全部の出力の e の何乗の合計』（e は約2.718）。例（数は説明のための例）：出力が 2・1・0 なら、e の2乗≒7.39、e の1乗≒2.72、e の0乗＝1 で、合計≒11.11。確率は 7.39÷11.11≒0.67（犬）、2.72÷11.11≒0.24（猫）、1÷11.11≒0.09（鳥）で、足すと1になる。",
+    "whyWrong": [
+      "シグモイド関数は、1つの値を0〜1に変える関数。出力1つずつを0〜1にすることはできるが、3つの合計が1になるようにはそろえない。2クラスの分類（当たるか当たらないか）の出力に使うことが多い。",
+      "Leaky ReLU 関数は、入力が正ならそのまま、負なら小さな傾き（例：0.01）を掛けた値を出す、ReLU の改良版。負の値も1を超える値も出すので確率にはならず、合計も1にならない。主に隠れ層に使う。",
+      null,
+      "tanh 関数は、1つの値を−1〜1に変えるS字の関数。負の値も出すので確率にはならず、合計を1にそろえることもしない。"
+    ],
+    "memoryTip": "合計1の確率に＝ソフトマックス（多クラスの出力）。1つを0〜1に＝シグモイド。−1〜1＝tanh。負に小さな傾き＝Leaky ReLU。",
+    "concepts": [
+      "C-A1-21-036",
+      "C-A1-21-032",
+      "C-A1-21-035",
+      "C-A1-21-033",
+      "C-A1-21-031"
+    ],
+    "sources": [
+      {
+        "title": "Google for Developers: Machine Learning Glossary（softmax）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "PyTorch Documentation: torch.nn.Softmax",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Softmax.html"
+      },
+      {
+        "title": "PyTorch Documentation: torch.nn.Sigmoid",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Sigmoid.html"
+      },
+      {
+        "title": "Glorot & Bengio (2010) Understanding the difficulty of training deep feedforward neural networks. AISTATS",
+        "url": "https://proceedings.mlr.press/v9/glorot10a.html"
+      },
+      {
+        "title": "Goodfellow, Bengio & Courville \"Deep Learning\" Chapter 3 Probability and Information Theory（著者公開版）",
+        "url": "https://www.deeplearningbook.org/contents/prob.html"
+      },
+      {
+        "title": "Hochreiter (1998) The Vanishing Gradient Problem During Learning Recurrent Neural Nets and Problem Solutions. IJUFKS 6(2)（著者所属機関の公開版）",
+        "url": "https://www.bioinf.jku.at/publications/older/2304.pdf"
+      },
+      {
+        "title": "Goodfellow, Bengio & Courville \"Deep Learning\" Chapter 6 Deep Feedforward Networks（著者公開版）",
+        "url": "https://www.deeplearningbook.org/contents/mlp.html"
+      },
+      {
+        "title": "PyTorch Documentation: torch.nn.LeakyReLU",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.LeakyReLU.html"
+      },
+      {
+        "title": "Maas, Hannun & Ng (2013) Rectifier Nonlinearities Improve Neural Network Acoustic Models",
+        "url": "https://ai.stanford.edu/~amaas/papers/relu_hybrid_icml2013_final.pdf"
+      },
+      {
+        "title": "PyTorch Documentation: torch.nn.Tanh",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Tanh.html"
+      },
+      {
+        "title": "Glorot, Bordes & Bengio (2011) Deep Sparse Rectifier Neural Networks. AISTATS",
+        "url": "https://proceedings.mlr.press/v15/glorot11a.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-015",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "ディープラーニング"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "画像認識のモデルの作り方に関する次の記述の（ア）〜（ウ）に入れる字句の組合せとして，適切なものはどれか。\n\n大量の一般的な写真で先に学習しておく段階を（ア）という。その学習済みのモデルの知識を，工場の部品の傷を見分けるという別の課題に生かすことを（イ）という。そのやり方の一つとして，学習済みの重みを初期値にして，傷の写真で重みをさらに学習し直す方法を（ウ）という。",
+    "choices": [
+      "（ア）事前学習　（イ）蒸留　（ウ）コンテキスト内学習",
+      "（ア）事前学習　（イ）転移学習　（ウ）ファインチューニング",
+      "（ア）強化学習　（イ）蒸留　（ウ）ファインチューニング",
+      "（ア）強化学習　（イ）転移学習　（ウ）コンテキスト内学習"
+    ],
+    "answer": 1,
+    "explanation": "（ア）事前学習：大量のデータで先に一般的な特徴（輪郭・模様など）を学んでおく段階。（イ）転移学習：ある課題で学んだモデルの知識を、別の課題に生かすこと。（ウ）ファインチューニング：学習済みの重みを初期値にして、新しい課題のデータで重みの全部または一部を学習し直す方法。例（数は説明のための例）：一般の写真100万枚で事前学習したモデルなら、傷の写真が500枚しか無くても、ゼロから学習するよりずっと良い成績が出やすい。輪郭や模様の見分け方を最初から学び直さなくてよいから。",
+    "whyWrong": [
+      "（イ）と（ウ）が誤り。蒸留は、大きなモデルの出力をまねるように小さなモデルを学習させ、モデルを軽くする方法で、別の課題に知識を生かすこととは目的が違う。コンテキスト内学習は、重みを変えずにプロンプトの指示やお手本からその場でやり方をつかむ働きで、重みを学習し直す方法ではない。",
+      null,
+      "（ア）と（イ）が誤り。強化学習は、行動の結果の報酬の合計を大きくするように試行錯誤で学ぶ方法で、大量の写真で一般的な特徴を先に学ぶ段階の名前ではない。蒸留は、モデルを軽くするために小さなモデルへ知識を移す方法。",
+      "（ア）と（ウ）が誤り。強化学習は報酬をもとに行動の選び方を学ぶ方法で、写真で先に学ぶ段階ではない。コンテキスト内学習は重みを変えない働きなので、学習済みの重みを学習し直す方法の名前にはならない。"
+    ],
+    "memoryTip": "事前学習（先に広く学ぶ）→ 転移学習（別の課題に生かす）→ ファインチューニング（重みを学習し直す）。重みを変えないのはコンテキスト内学習、小さく移すのは蒸留。",
+    "concepts": [
+      "C-A1-21-037",
+      "C-A1-21-038",
+      "C-A1-21-056",
+      "C-A1-21-048",
+      "C-A1-21-015"
+    ],
+    "figures": [
+      "fig-a1-ai-transfer-learning"
+    ],
+    "sources": [
+      {
+        "title": "Devlin et al. (2018) BERT (arXiv:1810.04805)",
+        "url": "https://arxiv.org/abs/1810.04805"
+      },
+      {
+        "title": "TensorFlow 公式チュートリアル「転移学習とファインチューニング」",
+        "url": "https://www.tensorflow.org/tutorials/images/transfer_learning?hl=ja"
+      },
+      {
+        "title": "Keras 公式ガイド「Transfer learning & fine-tuning」",
+        "url": "https://keras.io/guides/transfer_learning/"
+      },
+      {
+        "title": "Hinton et al. (2015) Distilling the Knowledge in a Neural Network (arXiv:1503.02531)",
+        "url": "https://arxiv.org/abs/1503.02531"
+      },
+      {
+        "title": "Romero et al. (2014) FitNets: Hints for Thin Deep Nets (arXiv:1412.6550)",
+        "url": "https://arxiv.org/abs/1412.6550"
+      },
+      {
+        "title": "Brown et al. (2020) Language Models are Few-Shot Learners (arXiv:2005.14165)",
+        "url": "https://arxiv.org/abs/2005.14165"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-016",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "ディープラーニング"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "工場の機械の振動を1秒ごとに記録した値を，時刻の順に1つずつ読み込み，それまでの流れを踏まえて異常を見分けたい。前の時刻の中間の層の状態を，次の時刻の入力と一緒に戻して使う構造をもつニューラルネットワークとして，最も適切なものはどれか。",
+    "choices": [
+      "リカレントニューラルネットワーク（RNN）",
+      "畳み込みニューラルネットワーク（CNN）",
+      "Transformer",
+      "拡散モデル"
+    ],
+    "answer": 0,
+    "explanation": "リカレントニューラルネットワーク（RNN）は、文章・音声・センサーの値のように順番のあるデータを1つずつ読み、前の時刻の隠れ層（中間の層）の状態を次の時刻に入力と一緒に戻す（回帰結合）ことで、それまでの流れを覚えながら処理する。例（数は説明のための例）：振動の値が 0.2、0.3、0.9 と来たとき、3つ目を読む時点の中間の状態には前の2つの情報も混ざっているので、『急に跳ね上がった』という流れで判断できる。各時刻で同じ重みを使うので、長さの違う系列も同じネットワークで扱える。弱点は、長い系列で勾配消失が起きやすく、1つずつ順に計算するので並列にしにくいこと。",
+    "whyWrong": [
+      null,
+      "畳み込みニューラルネットワーク（CNN）は、画像のような格子状のデータから、近くの画素だけを見る畳み込みで小さな模様を段階的に取り出す。前の時刻の状態を次の時刻に戻す構造は持たない。",
+      "Transformer は、Attention（入力のどこに注目するかの重み付け）で系列の全ての位置を一度に見て並列に計算するモデル。系列を扱えるが、前の時刻の中間の状態を次の時刻に戻す回帰の構造は使わない（RNN の順番の計算をやめたのが特徴）。",
+      "拡散モデルは、データに少しずつノイズを加える過程の逆をたどり、ノイズから少しずつノイズを取り除いて画像などを作る生成モデル。時刻の順にデータを読んで状態を戻す構造ではない。"
+    ],
+    "memoryTip": "前の状態を次へ戻す＝RNN（順番のあるデータ）。近くを見て模様を取る＝CNN（画像）。全部を一度に見る＝Transformer。",
+    "concepts": [
+      "C-A1-21-043",
+      "C-A1-21-042",
+      "C-A1-21-046",
+      "C-A1-21-044"
+    ],
+    "figures": [
+      "fig-a1-ai-rnn-unroll"
+    ],
+    "sources": [
+      {
+        "title": "Goodfellow, Bengio & Courville (2016) Deep Learning, Chapter 10 Sequence Modeling: Recurrent and Recursive Nets",
+        "url": "https://www.deeplearningbook.org/contents/rnn.html"
+      },
+      {
+        "title": "Goodfellow, Bengio & Courville (2016) Deep Learning, Chapter 9 Convolutional Networks",
+        "url": "https://www.deeplearningbook.org/contents/convnets.html"
+      },
+      {
+        "title": "Vaswani et al. (2017) Attention Is All You Need (arXiv:1706.03762)",
+        "url": "https://arxiv.org/abs/1706.03762"
+      },
+      {
+        "title": "Ho et al. (2020) Denoising Diffusion Probabilistic Models (arXiv:2006.11239)",
+        "url": "https://arxiv.org/abs/2006.11239"
+      },
+      {
+        "title": "Dhariwal & Nichol (2021) Diffusion Models Beat GANs on Image Synthesis (arXiv:2105.05233)",
+        "url": "https://arxiv.org/abs/2105.05233"
+      },
+      {
+        "title": "Rombach et al. (2021) High-Resolution Image Synthesis with Latent Diffusion Models (arXiv:2112.10752)",
+        "url": "https://arxiv.org/abs/2112.10752"
+      },
+      {
+        "title": "Sohl-Dickstein et al. (2015) Deep Unsupervised Learning using Nonequilibrium Thermodynamics (arXiv:1503.03585)",
+        "url": "https://arxiv.org/abs/1503.03585"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-017",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "生成AI 技術"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "社内規程について質問に答えるチャットボットを，LLM（大規模言語モデル）を使って作る。規程は毎月のように改訂され，答えには根拠にした規程の箇所を示したい。この目的に最も合う方式はどれか。",
+    "choices": [
+      "改訂のたびに規程の全文で LLM をファインチューニングし，規程の内容を重みに覚えさせてから答えさせる。",
+      "規程の要点を数個のお手本にして，途中の考えを書かせる形でプロンプトに入れ，考えの段階を書かせてから答えさせる。",
+      "LLM を蒸留した小さなモデルを社内のサーバーで動かし，社員からの規程の質問に答えさせる。",
+      "質問のたびに規程の文書から関係する箇所を検索してプロンプトに加え，それを根拠にして答えを作らせる。"
+    ],
+    "answer": 3,
+    "stemPlain": "よく変わる社内のきまりについて、AI に答えさせたい。答えの根拠になったきまりの場所も見せたい。どんな作り方がよいか、を選ぶ問題。",
+    "explanation": "質問のたびに関係する文書を検索し、その文書を手がかりに答えを作らせるのが検索拡張生成（RAG）。Lewis ら（2020）は、大きな言語モデルは知識をパラメータ（重み）に持つが、答えの根拠を示すことや知識を新しくすることがまだ難しいとし、外の文書を検索で引く仕組みを組み合わせた。規程が改訂されたら、検索の対象の文書を差し替えればよく、モデルを学習し直さなくて済む。取り出した規程の箇所をそのまま根拠として示せる。",
+    "whyWrong": [
+      "ファインチューニングは、学習済みの重みを新しいデータで学習し直す方法。規程の内容は重みの中に溶け込むので、答えがどの箇所に基づくかを示しにくく、毎月の改訂のたびに学習し直す手間と費用もかかる。",
+      "CoT（Chain of Thought）の形で途中の考えを書かせる工夫は、何段階もの推論を正しく進めるのに効く。しかし、お手本に入れた要点しかモデルは見られず、改訂された最新の規程の全文を引くことも、根拠の箇所を示すこともできない。",
+      "蒸留は、大きなモデルの出力をまねるように小さなモデルを学習させ、モデルを軽く速くする方法。規程の最新の内容を答えに反映する仕組みではないので、改訂への追従や根拠を示す目的には合わない。",
+      null
+    ],
+    "memoryTip": "よく変わる知識・根拠を示したい＝RAG（検索して渡す）。重みに覚えさせるのはファインチューニング。",
+    "concepts": [
+      "C-A1-21-054",
+      "C-A1-21-038",
+      "C-A1-21-058",
+      "C-A1-21-056",
+      "C-A1-21-045"
+    ],
+    "figures": [
+      "fig-a1-ai-rag"
+    ],
+    "sources": [
+      {
+        "title": "Lewis et al. (2020) Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv:2005.11401)",
+        "url": "https://arxiv.org/abs/2005.11401"
+      },
+      {
+        "title": "Jurafsky & Martin, Speech and Language Processing (3rd ed. draft) Chapter 11: Information Retrieval and RAG",
+        "url": "https://web.stanford.edu/~jurafsky/slp3/11.pdf"
+      },
+      {
+        "title": "Guu et al. (2020) REALM: Retrieval-Augmented Language Model Pre-Training (arXiv:2002.08909)",
+        "url": "https://arxiv.org/abs/2002.08909"
+      },
+      {
+        "title": "Devlin et al. (2018) BERT (arXiv:1810.04805)",
+        "url": "https://arxiv.org/abs/1810.04805"
+      },
+      {
+        "title": "TensorFlow 公式チュートリアル「転移学習とファインチューニング」",
+        "url": "https://www.tensorflow.org/tutorials/images/transfer_learning?hl=ja"
+      },
+      {
+        "title": "Keras 公式ガイド「Transfer learning & fine-tuning」",
+        "url": "https://keras.io/guides/transfer_learning/"
+      },
+      {
+        "title": "Wei et al. (2022) Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (arXiv:2201.11903)",
+        "url": "https://arxiv.org/abs/2201.11903"
+      },
+      {
+        "title": "Yao et al. (2023) Tree of Thoughts: Deliberate Problem Solving with Large Language Models (arXiv:2305.10601)",
+        "url": "https://arxiv.org/abs/2305.10601"
+      },
+      {
+        "title": "Hinton et al. (2015) Distilling the Knowledge in a Neural Network (arXiv:1503.02531)",
+        "url": "https://arxiv.org/abs/1503.02531"
+      },
+      {
+        "title": "Romero et al. (2014) FitNets: Hints for Thin Deep Nets (arXiv:1412.6550)",
+        "url": "https://arxiv.org/abs/1412.6550"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-018",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "生成AI 技術"
+    ],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "学習済みのモデルを小さく軽くする方法に関する次の記述の（ア）〜（ウ）に入れる字句の組合せとして，適切なものはどれか。\n\n（ア）重要度の低い接続（重み）を取り除いて，パラメータの数を減らす。\n（イ）大きなモデルの出力（各クラスの確率）をまねるように，小さなモデルを学習させる。\n（ウ）重みを32ビットの浮動小数点数から8ビットの整数などに置き換え，少ないビット数で表す。",
+    "choices": [
+      "（ア）プルーニング　（イ）蒸留　（ウ）量子化",
+      "（ア）プルーニング　（イ）転移学習　（ウ）正則化",
+      "（ア）ドロップアウト　（イ）蒸留　（ウ）正則化",
+      "（ア）ドロップアウト　（イ）転移学習　（ウ）量子化"
+    ],
+    "answer": 0,
+    "explanation": "モデルの軽量化の3つ。（ア）プルーニング（枝刈り）は、学習済みのネットワークから重要度の低い接続を取り除き、残りを学習し直して重みの数を減らす。（イ）蒸留は、大きなモデル（教師）が出す各クラスの確率をまねるように、小さなモデル（生徒）を学習させる。（ウ）量子化は、1つの重みを表すビット数を減らす。例（数は説明用に計算した）：1億個の重みを32ビット（4バイト）で持つと400MB、8ビット（1バイト）にすると100MBで4分の1になる。重みの『数』を減らすのがプルーニング、1つの重みの『ビット数』を減らすのが量子化、別の小さなモデルに作り直すのが蒸留。",
+    "whyWrong": [
+      null,
+      "（イ）と（ウ）が誤り。転移学習は、ある課題で学んだモデルの知識を別の課題に生かすことで、モデルを小さくする方法ではない。正則化は、学習のときに重みを大きくするほど減点して過学習を防ぐ工夫で、ビット数を減らすことではない。",
+      "（ア）と（ウ）が誤り。ドロップアウトは、学習のたびに一部のニューロンをくじで休ませて過学習を防ぐ工夫で、推論のときは全部のニューロンを使うので、接続の数は減らない。正則化は過学習を防ぐ減点の工夫で、重みのビット数は変えない。",
+      "（ア）と（イ）が誤り。ドロップアウトは学習の間だけ一部を休ませる工夫で、接続を取り除いて数を減らすプルーニングとは違う。転移学習は知識を別の課題に生かすことで、小さなモデルに大きなモデルをまねさせる蒸留ではない。"
+    ],
+    "memoryTip": "軽量化の3つ：プルーニング＝数を減らす、量子化＝ビットを減らす、蒸留＝小さく作り直す。ドロップアウト・正則化は過学習の対策。",
+    "concepts": [
+      "C-A1-21-055",
+      "C-A1-21-056",
+      "C-A1-21-057",
+      "C-A1-21-041",
+      "C-A1-21-040",
+      "C-A1-21-038"
+    ],
+    "figures": [
+      "fig-a1-ai-model-compression"
+    ],
+    "sources": [
+      {
+        "title": "Han et al. (2015) Deep Compression (arXiv:1510.00149)",
+        "url": "https://arxiv.org/abs/1510.00149"
+      },
+      {
+        "title": "Hinton et al. (2015) Distilling the Knowledge in a Neural Network (arXiv:1503.02531)",
+        "url": "https://arxiv.org/abs/1503.02531"
+      },
+      {
+        "title": "Romero et al. (2014) FitNets: Hints for Thin Deep Nets (arXiv:1412.6550)",
+        "url": "https://arxiv.org/abs/1412.6550"
+      },
+      {
+        "title": "Jacob et al. (2017) Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference (arXiv:1712.05877)",
+        "url": "https://arxiv.org/abs/1712.05877"
+      },
+      {
+        "title": "Srivastava et al. (2014) Dropout: A Simple Way to Prevent Neural Networks from Overfitting. JMLR",
+        "url": "https://jmlr.org/papers/v15/srivastava14a.html"
+      },
+      {
+        "title": "PyTorch Documentation: torch.nn.Dropout",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Dropout.html"
+      },
+      {
+        "title": "Goodfellow, Bengio, Courville: Deep Learning, Chapter 7 Regularization for Deep Learning（7.12 Dropout）",
+        "url": "https://www.deeplearningbook.org/contents/regularization.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-019",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "生成AI 技術"
+    ],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "LLM（大規模言語モデル）のコンテキストウィンドウの説明として，最も適切なものはどれか。",
+    "choices": [
+      "言語モデルが文章を区切って扱う最小の単位で，語・語の一部・1文字などがこれに当たり，利用の料金もこの数で数えることが多い。",
+      "モデルが1回の処理で扱えるトークンの数の上限で，指示・会話の履歴・添えた資料などの入力をこの範囲に収める必要がある。",
+      "トークンなどを，意味の近いものほど近い位置に来るような数の並び（ベクトル）に置き換えたもので，検索などに使う。",
+      "会話や作業をまたいで残しておく記憶で，利用者の好みや過去の決定を外の置き場にしまい，要るときに読み出して使う。"
+    ],
+    "answer": 1,
+    "explanation": "コンテキストウィンドウは、モデルが1回のやり取りで扱えるトークン（言葉の切れ端）の数の上限。Google の用語集も、モデルが1つのプロンプトで処理できるトークンの数とし、大きいほど多くの情報を使って一貫した応答ができるとしている。指示・会話の履歴・添えた資料をすべてこの範囲に収める必要があり、あふれた分はモデルに見えない。例（数は説明のための例）：上限が8,000トークンのモデルに、6,000トークンの資料と3,000トークンの会話の履歴を渡すと、合計9,000で1,000トークン分はみ出す。",
+    "whyWrong": [
+      "トークンの説明。文章を区切った最小の単位で、コンテキストウィンドウはこのトークンを何個まで扱えるかという上限のほう。単位そのものと、その上限とを取り違えている。",
+      null,
+      "エンベディング（埋込み表現）の説明。トークンや文を、意味の近いものほど近い位置に来る数の並びにしたもので、RAG の検索などに使う。扱える量の上限ではない。",
+      "長期記憶（長期メモリ）の説明。会話をまたいで残すために外の置き場にしまう記憶で、コンテキストウィンドウに入りきらない情報を、要るときに読み出して入れ直すのに使う。1回で扱える量の上限そのものではない。"
+    ],
+    "memoryTip": "トークン＝単位、コンテキストウィンドウ＝1回に入る量の上限、エンベディング＝意味の座標、長期記憶＝外にしまうメモ。",
+    "concepts": [
+      "C-A1-21-052",
+      "C-A1-21-051",
+      "C-A1-21-053",
+      "C-A1-21-059"
+    ],
+    "figures": [
+      "fig-a1-ai-context-window"
+    ],
+    "sources": [
+      {
+        "title": "Google for Developers: Machine Learning Glossary（context window）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "OpenAI Help Center『Understanding and counting tokens』",
+        "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them"
+      },
+      {
+        "title": "Google for Developers: Machine Learning Glossary（token）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "Google Cloud『パラメータ値を試す』（Gemini の生成パラメータの説明）",
+        "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/adjust-parameter-values?hl=ja"
+      },
+      {
+        "title": "Google for Developers: Machine Learning Glossary（embedding vector・embedding space）",
+        "url": "https://developers.google.com/machine-learning/glossary"
+      },
+      {
+        "title": "Mikolov et al. (2013) Efficient Estimation of Word Representations in Vector Space (arXiv:1301.3781)",
+        "url": "https://arxiv.org/abs/1301.3781"
+      },
+      {
+        "title": "OpenAI『Memory and new controls for ChatGPT』（2024年2月13日。2025年4月10日などの更新を含む）",
+        "url": "https://openai.com/index/memory-and-new-controls-for-chatgpt/"
+      },
+      {
+        "title": "Docs by LangChain『Memory overview』",
+        "url": "https://docs.langchain.com/oss/python/concepts/memory"
+      },
+      {
+        "title": "Sumers et al. (2023) Cognitive Architectures for Language Agents (arXiv:2309.02427)",
+        "url": "https://arxiv.org/abs/2309.02427"
+      },
+      {
+        "title": "Anthropic『Effective context engineering for AI agents』（2025年9月29日）",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-020",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "AI エージェント技術"
+    ],
+    "format": "not",
+    "difficulty": 2,
+    "stem": "AI エージェントの技術に関する記述のうち，適切でないものはどれか。",
+    "choices": [
+      "MCP（Model Context Protocol）は，AI のアプリを外部の道具やデータにつなぐための共通の決まりで，Anthropic が2024年に公開した。",
+      "A2A（Agent2Agent Protocol）は，別々に作られた AI エージェントどうしが，相手の能力を知って仕事を頼み合うための共通の決まりである。",
+      "Agent Skills のスキルは，仕事の手順や資料をまとめたフォルダで，エージェントは起動時に各スキルの本文と資料を読み込み終えてから動き出す。",
+      "マルチエージェントは，役割の違う複数の AI エージェントが仕事を分け合い，結果を受け渡して1つの目標に取り組む作り方である。"
+    ],
+    "answer": 2,
+    "explanation": "適切でないのは Agent Skills の記述。スキルは SKILL.md（名前・説明・手順を書いたファイル）を含むフォルダだが、読み込みは段階的（progressive disclosure：段階的な開示）。起動時は全スキルの名前と説明だけを読み、仕事に合うと判断したら SKILL.md の本文を読み、さらに要るときだけ同じフォルダの資料を読む。Anthropic はこれをスキルの中心の設計原則としている。最初から本文と資料を読み込むと、コンテキストウィンドウ（一度に扱えるトークンの上限）がすぐ埋まってしまう。",
+    "whyWrong": [
+      "適切な記述。MCP は、AI のアプリと外部の道具・データをつなぐ共通の決まりで、Anthropic が2024年11月25日にオープンソースで公開した。つなぐ相手ごとに個別の作り込みをしなくて済む。",
+      "適切な記述。A2A は Google が2025年4月に発表した、エージェントどうしの共通の決まり。エージェントは自分の能力を Agent Card（名刺のようなもの）で示し、頼む側はそれを見て相手を選び、仕事を頼む。",
+      null,
+      "適切な記述。マルチエージェントでは、指揮役のエージェントが仕事を分けて配り、作業役のエージェントが並んで進めて結果を返す形がよく使われる。"
+    ],
+    "memoryTip": "スキルは『名前と説明だけ先に、本文と資料は必要になってから』。MCP＝道具とつなぐ、A2A＝エージェントどうしをつなぐ。",
+    "concepts": [
+      "C-A1-21-065",
+      "C-A1-21-060",
+      "C-A1-21-064",
+      "C-A1-21-063",
+      "C-A1-21-052"
+    ],
+    "sources": [
+      {
+        "title": "Anthropic『Equipping agents for the real world with Agent Skills』（2025年10月16日。2025年12月18日の更新を含む）",
+        "url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills"
+      },
+      {
+        "title": "Claude Docs『Skill authoring best practices』",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
+      },
+      {
+        "title": "Anthropic『Introducing the Model Context Protocol』（2024年11月25日）",
+        "url": "https://www.anthropic.com/news/model-context-protocol"
+      },
+      {
+        "title": "Model Context Protocol Specification（2026-07-28 版）",
+        "url": "https://modelcontextprotocol.io/specification/2026-07-28"
+      },
+      {
+        "title": "Anthropic『Donating the Model Context Protocol and establishing the Agentic AI Foundation』（2025年12月9日）",
+        "url": "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation"
+      },
+      {
+        "title": "Google for Developers Blog『Announcing the Agent2Agent Protocol (A2A)』（2025年4月9日）",
+        "url": "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/"
+      },
+      {
+        "title": "Linux Foundation『Linux Foundation Launches the Agent2Agent Protocol Project』（2025年6月23日）",
+        "url": "https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents"
+      },
+      {
+        "title": "A2A Protocol Specification（A2A and MCP の節）",
+        "url": "https://a2a-protocol.org/latest/specification/"
+      },
+      {
+        "title": "Anthropic『How we built our multi-agent research system』（2025年6月13日）",
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+      },
+      {
+        "title": "OpenAI『A practical guide to building agents』（PDF）",
+        "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-021",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "AI エージェント技術"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "AI エージェントの思考フレームの一つである ToT（Tree of Thought）の説明として，最も適切なものはどれか。",
+    "choices": [
+      "答えまでの途中の考えを，お手本にならって1本の筋で順に書き出させ，その流れの最後に答えを出させる。",
+      "質問に答える前に，外部の文書から関係する箇所を検索させ，その内容を根拠にして答えを組み立てさせる。",
+      "人がモデルの出力を比べて付けた順位から報酬を学ばせ，強化学習で人の好みに沿う出力に調整する。",
+      "途中の考えを複数の枝に分けて出させ，それぞれを評価して有望な枝を伸ばし，行き詰まったら戻らせる。"
+    ],
+    "answer": 3,
+    "explanation": "ToT は、考えを木の形に広げる思考フレーム。Yao ら（2023）は、CoT（思考の連鎖）を一般化し、考えのまとまりを途中の段階として、複数の推論の筋を考え、自分で評価して次の一手を決め、必要なら先を読んだり後戻りしたりする枠組みとした。4つの数で24を作るパズルでは、CoT を使った GPT-4 が解けたのは4％だったが、ToT では74％解けたとしている。最初の一歩を誤るとそのまま外れる1本道の弱点を、枝分かれと後戻りで補う。",
+    "whyWrong": [
+      "CoT（Chain of Thought）の説明。途中の推論の段階を書いたお手本を見せ、1本の筋で順に考えを書かせてから答えさせる。枝分かれや評価・後戻りは無いので、ToT ではない。",
+      "検索拡張生成（RAG）の説明。答える前に外の文書を検索して根拠にする仕組みで、知識を補うもの。考えを枝分かれさせて探す思考フレームではない。",
+      "RLHF（人間のフィードバックによる強化学習）の説明。人が付けた順位を使ってモデルの重みを調整する、アラインメント（人の意図に沿わせる調整）の方法。推論の進め方の型ではない。",
+      null
+    ],
+    "memoryTip": "CoT＝1本道で考えを書く。ToT＝枝分かれ＋評価＋後戻り（木の探索）。",
+    "concepts": [
+      "C-A1-21-058",
+      "C-A1-21-054",
+      "C-A1-21-050",
+      "C-A1-21-049"
+    ],
+    "figures": [
+      "fig-a1-ai-cot-tot"
+    ],
+    "sources": [
+      {
+        "title": "Wei et al. (2022) Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (arXiv:2201.11903)",
+        "url": "https://arxiv.org/abs/2201.11903"
+      },
+      {
+        "title": "Yao et al. (2023) Tree of Thoughts: Deliberate Problem Solving with Large Language Models (arXiv:2305.10601)",
+        "url": "https://arxiv.org/abs/2305.10601"
+      },
+      {
+        "title": "Lewis et al. (2020) Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv:2005.11401)",
+        "url": "https://arxiv.org/abs/2005.11401"
+      },
+      {
+        "title": "Jurafsky & Martin, Speech and Language Processing (3rd ed. draft) Chapter 11: Information Retrieval and RAG",
+        "url": "https://web.stanford.edu/~jurafsky/slp3/11.pdf"
+      },
+      {
+        "title": "Guu et al. (2020) REALM: Retrieval-Augmented Language Model Pre-Training (arXiv:2002.08909)",
+        "url": "https://arxiv.org/abs/2002.08909"
+      },
+      {
+        "title": "Ouyang et al. (2022) Training language models to follow instructions with human feedback (arXiv:2203.02155)",
+        "url": "https://arxiv.org/abs/2203.02155"
+      },
+      {
+        "title": "Christiano et al. (2017) Deep reinforcement learning from human preferences (arXiv:1706.03741)",
+        "url": "https://arxiv.org/abs/1706.03741"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-21-022",
+    "syllabus": [
+      "デジタル技術",
+      "AI 技術",
+      "AI エージェント技術"
+    ],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "LLM（大規模言語モデル）を使い，①問い合わせを読んで種類を判定させる，②種類ごとに決めた手順で返信の下書きを作らせる，③別の呼び出しで下書きを点検させ，直す点があれば②に戻す，という仕組みを作る。1回で答えさせて終わりにせず，このように段階に分けた呼び出しと評価・手直しを組み合わせて仕事を進めさせる作り方を表す語として，最も適切なものはどれか。",
+    "choices": [
+      "エージェンティックワークフロー",
+      "検索拡張生成（RAG）",
+      "コンテキスト内学習（In-Context Learning）",
+      "ファインチューニング"
+    ],
+    "answer": 0,
+    "explanation": "LLM を1回呼んで終わりにせず、段階に分けた呼び出し・道具の利用・評価と手直しを組み合わせて仕事を進めさせる作り方が、エージェンティックワークフロー。Anthropic（2024年12月）は、LLM と道具をあらかじめ決めたコードの道筋で動かすものをワークフローと呼び、その型として、入力の種類で行き先を分けるルーティング（問題文の①②）や、作る役と評価する役がやり取りを繰り返す評価者と最適化者（③）を挙げている。進め方まで LLM 自身に決めさせる形はエージェントと呼び、両方をエージェント的なシステムとしている。",
+    "whyWrong": [
+      null,
+      "検索拡張生成（RAG）は、答える前に関係する文書を検索して、その内容を手がかりに答えを作る仕組み。知識を補う方法で、判定・下書き・点検のように段階を分けて回す作り方の名前ではない（ワークフローの1段に組み込むことはある）。",
+      "コンテキスト内学習は、重みを変えずに、プロンプトの指示やお手本からその場でやり方をつかむ働き。1回の呼び出しの中での働きで、複数の呼び出しを段階につなぐ作り方の名前ではない。",
+      "ファインチューニングは、学習済みの重みを新しいデータで学習し直す方法。モデルそのものを作り変えることで、呼び出しを段階に分けて回す仕組みの作り方ではない。"
+    ],
+    "memoryTip": "1回で終わらせず、段階に分けて回す（判定→作る→点検→直す）＝エージェンティックワークフロー。",
+    "concepts": [
+      "C-A1-21-062",
+      "C-A1-21-054",
+      "C-A1-21-048",
+      "C-A1-21-038",
+      "C-A1-21-063"
+    ],
+    "sources": [
+      {
+        "title": "Anthropic『Building effective agents』（2024年12月19日）",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Lewis et al. (2020) Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv:2005.11401)",
+        "url": "https://arxiv.org/abs/2005.11401"
+      },
+      {
+        "title": "Jurafsky & Martin, Speech and Language Processing (3rd ed. draft) Chapter 11: Information Retrieval and RAG",
+        "url": "https://web.stanford.edu/~jurafsky/slp3/11.pdf"
+      },
+      {
+        "title": "Guu et al. (2020) REALM: Retrieval-Augmented Language Model Pre-Training (arXiv:2002.08909)",
+        "url": "https://arxiv.org/abs/2002.08909"
+      },
+      {
+        "title": "Brown et al. (2020) Language Models are Few-Shot Learners (arXiv:2005.14165)",
+        "url": "https://arxiv.org/abs/2005.14165"
+      },
+      {
+        "title": "Devlin et al. (2018) BERT (arXiv:1810.04805)",
+        "url": "https://arxiv.org/abs/1810.04805"
+      },
+      {
+        "title": "TensorFlow 公式チュートリアル「転移学習とファインチューニング」",
+        "url": "https://www.tensorflow.org/tutorials/images/transfer_learning?hl=ja"
+      },
+      {
+        "title": "Keras 公式ガイド「Transfer learning & fine-tuning」",
+        "url": "https://keras.io/guides/transfer_learning/"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類18 AI 技術）",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  }
+]

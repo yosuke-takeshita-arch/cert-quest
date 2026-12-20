@@ -1,0 +1,3163 @@
+[
+  {
+    "id": "C-A1-03-001",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "組織的管理策に関する技術・手法"
+    ],
+    "title": "脅威ハンティング（Threat Hunting）",
+    "oneLine": "アラートが鳴るのを待たずに、「もう侵入されているかもしれない」と考えて、攻撃の跡を自分から探しに行く活動。",
+    "why": "①背景: 高度な攻撃は、ウイルス対策ソフトや IDS の検知をすり抜けて、長く潜むことがある。アラートを待つだけでは見つからない。\n②例: 「攻撃者は侵入後に PowerShell で別の PC へ広がる」という仮説を立て、EDR の記録から、ふだん PowerShell を使わない経理部の PC で夜中に動いた記録を探す。見つかれば調べ、何もなければ別の仮説に移る。\n③根拠: NIST SP 800-53 の管理策 RA-10（Threat Hunting）は、組織のシステムで侵害の指標（IoC）を探すこと、既存の対策をすり抜けた脅威を見つけて追跡し、妨害することを求めている。\n④混同: SOC のアラート対応は「鳴ったものを調べる」受け身の活動、脅威ハンティングは「鳴っていないものを探す」攻めの活動。ペネトレーションテストは自社の弱点を攻撃役が試すもので、侵入の跡を探すものではない。",
+    "links": [
+      {
+        "id": "C-A1-03-036",
+        "relation": "端末の記録を探す道具"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST SP 800-53 Rev. 5 Security and Privacy Controls for Information Systems and Organizations",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+      },
+      {
+        "title": "NIST SP 800-61 Rev. 3 Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-002",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "組織的管理策に関する技術・手法"
+    ],
+    "title": "テイクダウン",
+    "oneLine": "自社をかたる偽サイトなどを、サイトの管理者やホスティング事業者に頼んで止めてもらうこと。",
+    "why": "①背景: フィッシングサイトの立ち上げそのものを防ぐことはできない。見つけたら、早く止めてもらうことで被害を減らす。\n②例: 「銀行のログイン画面そっくりのサイトがある」と通報を受けたら、本物の偽サイトか確かめ（トリアージ）、顧客に注意を呼びかけ、そのサイトの IP アドレスやドメインの管理者に停止を依頼する。海外のサーバなら、国際的な調整をしている JPCERT/CC に依頼することもできる。あわせて警察（フィッシング110番）やフィッシング対策協議会に情報を出す。\n③押さえどころ: JPCERT/CC のインシデントハンドリングマニュアルは、偽サイトを止めるには管理者に停止を「依頼」すると書いている。自分で相手のサーバを攻撃して止めることではない。\n④混同: 自社の Web サイトを止めて調べるのは封じ込めで、テイクダウンは他人が立てた偽サイトを止めてもらうこと。",
+    "links": [
+      {
+        "id": "C-A1-03-054",
+        "relation": "偽メールそのものを減らす対策"
+      },
+      {
+        "id": "C-A1-01-044",
+        "relation": "止める対象になる偽サイトの手口"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-003",
+        "point": "封じ込めは自社の被害を広げない対処。テイクダウンは他人が立てた偽サイトを止めてもらうこと"
+      }
+    ],
+    "sources": [
+      {
+        "title": "インシデントハンドリングマニュアル（JPCERT/CC）",
+        "url": "https://www.jpcert.or.jp/csirt_material/files/manual_ver1.0_20211130.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-003",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "組織的管理策に関する技術・手法"
+    ],
+    "title": "インシデントハンドリングとインシデント対応プロセス（準備，検知・分析，封じ込め・根絶・復旧，事後対応）",
+    "oneLine": "セキュリティの事故（インシデント）が起きたときに、見つけてから元に戻し、次に生かすまでの一連の対応。NIST の手引きでは「準備→検知・分析→封じ込め・根絶・復旧→事後対応」の4段階で考える。",
+    "why": "①背景: 事故が起きてから手順を考えると、慌てて証拠を消したり、対応が遅れて被害が広がったりする。段階を決めておけば、誰が何をするかが分かる。\n②例: マルウェア感染なら ・準備: 連絡先と手順を決め、ログを取っておく ・検知・分析: EDR のアラートから感染した PC と範囲を調べる ・封じ込め: その PC をネットワークから外す ・根絶: マルウェアと攻撃者のアカウントを消す ・復旧: きれいなバックアップから戻して監視を強める ・事後対応: 原因と対応を振り返り、手順を直す。\n③押さえどころ: NIST SP 800-61 Rev.2（2012年）がこの4段階を示した。2025年の Rev.3 は Rev.2 を置き換え、NIST サイバーセキュリティフレームワーク（CSF）2.0 の6つの機能に沿った形に組み直した。試験の用語例は Rev.2 の4段階の名前で書かれている。\n④混同: 封じ込め（広がりを止める）と根絶（原因を取り除く）は別の段階。封じ込める前に根絶しようとして PC を初期化すると、調べるための証拠が消える。",
+    "links": [
+      {
+        "id": "C-A1-03-001",
+        "relation": "検知・分析の前に自分から探す活動"
+      },
+      {
+        "id": "C-A1-03-002",
+        "relation": "偽サイトを止めてもらう対応"
+      },
+      {
+        "id": "C-A1-03-035",
+        "relation": "検知・分析で使うログの集約"
+      },
+      {
+        "id": "C-A1-08-023",
+        "relation": "セキュリティに限らないサービスの中断への対応"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST SP 800-61 Rev. 2 Computer Security Incident Handling Guide",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf"
+      },
+      {
+        "title": "NIST SP 800-61 Rev. 3 Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified",
+    "figures": [
+      "fig-a1-meas-ir-process"
+    ]
+  },
+  {
+    "id": "C-A1-03-004",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "人的管理策に関する技術・手法"
+    ],
+    "title": "組織における内部不正防止ガイドライン",
+    "oneLine": "社員や委託先など、内部の人による情報の持ち出しや不正を防ぐために、IPA がまとめた手引き。犯罪学の考え方をもとに、5つの基本原則で対策を整理している。",
+    "why": "①背景: 退職者が顧客名簿を持ち出す、委託先の社員がデータを売る、といった事件は外部からの攻撃と違い、正規の権限を持つ人が起こす。技術的な防御だけでは防ぎにくく、組織の管理として考える必要がある。\n②5つの基本原則（IPA ガイドライン 2-1）: ・犯行を難しくする（やりにくくする）・捕まるリスクを高める（やると見つかる）・犯行の見返りを減らす（割に合わない）・犯行の誘因を減らす（その気にさせない）・犯罪の弁明をさせない（言い訳させない）。犯罪学者 Cornish と Clarke の状況的犯罪予防の考え方を内部不正に当てはめたもの。\n③例: USB メモリへの書き出しを禁止する（難しくする）・操作ログを取り、取っていることを周知する（見つかる）・重要情報を暗号化して持ち出しても使えなくする（割に合わない）・公平な人事評価で不満を減らす（その気にさせない）・ルールを明文化し、誓約書を取る（言い訳させない）。\n④混同: 不正のトライアングル（動機・機会・正当化）は不正が起きる条件の説明、5つの基本原則は防ぐ側の対策の分け方。「正当化」に効くのが「弁明をさせない」、「機会」に効くのが「難しくする」。",
+    "links": [
+      {
+        "id": "C-A1-03-007",
+        "relation": "弁明をさせないための誓約書"
+      },
+      {
+        "id": "C-A1-01-020",
+        "relation": "不正が起きる3つの条件"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-01-020",
+        "point": "不正のトライアングルは不正が起きる条件。基本5原則は防ぐ側の対策の分け方"
+      }
+    ],
+    "sources": [
+      {
+        "title": "組織における内部不正防止ガイドライン 第5版（IPA）",
+        "url": "https://www.ipa.go.jp/security/guide/hjuojm00000055l0-att/ps6vr7000000jvcb.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-005",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "人的管理策に関する技術・手法"
+    ],
+    "title": "情報セキュリティ訓練（標的型メールに関する訓練 など）",
+    "oneLine": "事故への備えを、本番に近い形で練習すること。社員が偽メールを見抜けるかを試す訓練、攻撃役が実際に侵入を試みるレッドチーム演習、会議室で話し合って手順を確かめる机上演習などがある。",
+    "why": "①背景: 手順書があっても、使ったことがなければ本番で動けない。練習して初めて、手順の穴や連絡の遅れに気づく。\n②種類: ・標的型メールに関する訓練: 本物そっくりの訓練用メールを社員に送り、添付を開いた人の割合や、報告した人の数を測る ・レッドチーム演習: 攻撃役（レッドチーム）が、攻撃者になったつもりで実際に侵入を試み、守る側（ブルーチーム）が気づけるかを確かめる。NIST SP 800-53 の CA-8(2) は、敵の侵入の試みを模すレッドチーム演習を挙げている ・机上演習: 進行役がシナリオ（「月曜の朝、ファイルサーバが暗号化された」）を示し、参加者が役割や判断を話し合う。NIST SP 800-84 は、机上演習は話し合いだけで、機器を動かさないと説明している。\n③使いどころ: 訓練の結果で、教育の中身や手順書（インシデントレスポンス計画）を直す。\n④混同: レッドチーム演習は実際に攻撃を試す、机上演習は話し合うだけ。脆弱性診断は弱点の一覧を作る検査で、守る側の気づく力までは試さない。",
+    "links": [
+      {
+        "id": "C-A1-03-004",
+        "relation": "人の面からの対策の指針"
+      },
+      {
+        "id": "C-A1-03-003",
+        "relation": "訓練で試す対応の手順"
+      },
+      {
+        "id": "C-A1-01-045",
+        "relation": "訓練で備える標的型攻撃"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST SP 800-53 Rev. 5 Security and Privacy Controls for Information Systems and Organizations",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+      },
+      {
+        "title": "NIST SP 800-84 Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-84.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-006",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "人的管理策に関する技術・手法"
+    ],
+    "title": "セキュリティクリアランス",
+    "oneLine": "重要な秘密を扱う人について、信頼できるかを国などが前もって調べ、扱う資格を与える制度。日本では2025年5月に重要経済安保情報保護活用法のもとで運用が始まった。",
+    "why": "①背景: 国の安全にかかわる情報は、扱う人を絞らないと漏れたときの被害が大きい。企業が国と共同研究をするときにも、同じ基準で人を確かめる仕組みが要る。\n②しくみ（内閣府の資料）: 重要経済安保情報を扱えるのは、適性評価で「漏らすおそれがない」と認められた人などに限る。適性評価は本人の同意を前提に行い、調査は決められた7つの事項に限り、結果を目的外に使うことは禁止されている。民間の企業も、決められた基準に合う「適合事業者」になれば情報を受け取れる。\n③人的管理策としての意味: 情報の重要さに応じて、扱える人を事前の審査で絞る。社内でも、重要情報の担当者を決めて、それ以外の人には見せない考え方は同じ。\n④混同: アクセス制御は「システムが誰に何を許すか」を機械で決めること、クリアランスは「人に扱う資格を与える」審査。秘密保持契約は秘密を守る約束で、事前の審査ではない。",
+    "links": [
+      {
+        "id": "C-A1-03-007",
+        "relation": "秘密を守る約束"
+      },
+      {
+        "id": "C-A1-03-010",
+        "relation": "扱う人を絞る考え方"
+      },
+      {
+        "id": "C-A1-29-017",
+        "relation": "この制度を定める法律"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-007",
+        "point": "秘密保持契約は秘密を守る約束をすること。クリアランスは扱う人を事前に審査して資格を与えること"
+      }
+    ],
+    "sources": [
+      {
+        "title": "重要経済安保情報の保護及び活用に関する法律について（内閣府 資料）",
+        "url": "https://www.meti.go.jp/policy/economy/chizai/chiteki/pdf/forum/reiwa6/11_240628_CAO.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-007",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "人的管理策に関する技術・手法"
+    ],
+    "title": "秘密保持契約・誓約書",
+    "oneLine": "会社の秘密を外に漏らさないことを、契約や書面で約束させること。取引先とは秘密保持契約（NDA: Non-Disclosure Agreement）、社員からは入社時や退職時に誓約書を取る。",
+    "why": "①背景: 秘密を守る約束がはっきりしていないと、漏らした人が「秘密だとは知らなかった」と言い逃れでき、差止めや損害賠償を求めにくくなる。\n②例: IPA の内部不正防止ガイドラインは、雇用を終えるときに、必要に応じて秘密保持義務を課す誓約書の提出を求めるとしている。退職者が知った重要情報を公開するのを防ぐため。派遣社員は派遣先と労働契約がないので、派遣元に出した誓約書の写しを出してもらうなど、派遣元を通じて秘密を守らせる。\n③押さえどころ: 内部不正防止の5原則のうち「犯罪の弁明をさせない（言い訳させない）」に効く。何が秘密かを具体的に示し、定期的に確認するとよい。\n④混同: 秘密保持契約は「守る約束」、セキュリティクリアランスは「扱う資格の審査」。約束をしても技術的に持ち出せる状態なら、アクセス制御や DLP と組み合わせる。",
+    "links": [
+      {
+        "id": "C-A1-03-004",
+        "relation": "言い訳させないための対策"
+      },
+      {
+        "id": "C-A1-03-006",
+        "relation": "扱う人を事前に審査する"
+      },
+      {
+        "id": "C-A1-03-034",
+        "relation": "持ち出しを技術で止める"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-006",
+        "point": "セキュリティクリアランスは事前の審査で扱う資格を与える。秘密保持契約は秘密を守る約束"
+      }
+    ],
+    "sources": [
+      {
+        "title": "組織における内部不正防止ガイドライン 第5版（IPA）",
+        "url": "https://www.ipa.go.jp/security/guide/hjuojm00000055l0-att/ps6vr7000000jvcb.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-008",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "物理的管理策に関する技術・手法"
+    ],
+    "title": "セキュリティゾーニング",
+    "oneLine": "建物や部屋を、扱う情報の重要さで区域（ゾーン）に分け、内側の区域ほど入れる人を絞ること。",
+    "why": "①背景: 全員が全部の部屋に入れると、来客や委託先の人が重要な書類やサーバに近づける。重要なものほど奥に置き、入口を重ねて守る。\n②例: ・受付・会議室（来客も入れる）→ ・執務室（社員証で入る）→ ・サーバ室（担当者だけ、IC カードと暗証番号の2つで入る）と3段に分ける。外側から内側へ入るたびに確認を厳しくし、入退室の記録を残す。\n③押さえどころ: IPA の内部不正防止ガイドラインは、重要情報を扱う物理的な区画に入れる人を制限し、個人を識別できるようにし、入退の記録を個人ごとに残して確認するよう勧めている。ゾーンの境目で入退管理システムを使う。\n④混同: ネットワークを区画に分ける「セグメンテーション」や DMZ は、通信の区分け。セキュリティゾーニングは人が立ち入る物理的な区分け。",
+    "links": [
+      {
+        "id": "C-A1-03-009",
+        "relation": "ゾーンの境目で使う仕組み"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "組織における内部不正防止ガイドライン 第5版（IPA）",
+        "url": "https://www.ipa.go.jp/security/guide/hjuojm00000055l0-att/ps6vr7000000jvcb.pdf"
+      },
+      {
+        "title": "厚生労働省「医療情報システムの安全管理に関するガイドライン」6.4 物理的安全対策（2010年の会議資料。セキュリティ区画）",
+        "url": "https://www.mhlw.go.jp/shingi/2010/06/dl/s0616-4h_0036.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-009",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "物理的管理策に関する技術・手法"
+    ],
+    "title": "入退管理システムとアンチパスバック",
+    "oneLine": "入退管理システムは、IC カードや顔認証で、誰がいつどの部屋に出入りしたかを確かめて記録する仕組み。アンチパスバックは、入った記録がない人を出られなくする機能。",
+    "why": "①背景: 認証したカードの持ち主のすぐ後ろについて入る「共連れ」をされると、記録に残らない人が部屋にいることになる。\n②アンチパスバックの働き: 入るときに認証した記録がなければ、出るときの認証を通さない。共連れで入った人は出られなくなる。また、中にいる人がカードを外の人に渡しても、そのカードは「すでに入室中」なので、もう一度入る認証が通らない（NEC の説明）。\n③例: サーバ室で A さんが入室認証をしたとき、後ろから B さんが一緒に入った。B さんが出ようとカードをかざしても、B さんのカードには入室の記録がないので扉が開かず、警備に知らせが行く。\n④押さえどころ: アンチパスバックは共連れで「入ること」そのものは止められない。正規の人と一緒に出れば出られてしまう。入ることを物理的に止めるには、1人ずつしか通れないゲートや監視カメラと組み合わせる。",
+    "links": [
+      {
+        "id": "C-A1-03-008",
+        "relation": "入退管理を置く境目"
+      },
+      {
+        "id": "C-A1-03-024",
+        "relation": "入退の認証に使う生体認証"
+      },
+      {
+        "id": "C-A1-01-003",
+        "relation": "共連れはソーシャルエンジニアリングの1つ"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-008",
+        "point": "ゾーニングは区域の分け方。入退管理システムとアンチパスバックは区域の境目で人を確かめる仕組み"
+      }
+    ],
+    "sources": [
+      {
+        "title": "共連れを防止する対策とは？入退室管理システムの紹介（NEC）",
+        "url": "https://jpn.nec.com/nsi/ss/kaoato/column/05/index.html"
+      },
+      {
+        "title": "組織における内部不正防止ガイドライン 第5版（IPA）",
+        "url": "https://www.ipa.go.jp/security/guide/hjuojm00000055l0-att/ps6vr7000000jvcb.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-010",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "最小特権",
+    "oneLine": "人やプログラムには、仕事に必要な最小限の権限だけを与えるという原則。",
+    "why": "①背景: 全員が管理者の権限を持っていると、1人の ID が盗まれただけで、攻撃者は全部のシステムを操作できる。権限が小さければ、乗っ取られても被害の範囲が限られる。\n②例: 営業担当の PC のアカウントは一般ユーザにして、ソフトを勝手に入れられないようにする。Web サーバのプログラムが使う DB のアカウントには、注文表の読み書きだけを許し、表の削除や他の表の閲覧は許さない。こうすれば SQL インジェクションを受けても被害が注文表に限られる。\n③根拠: NIST SP 800-53 の AC-6（最小特権）は、利用者（とその代わりに動くプロセス）に、割り当てられた仕事を果たすのに必要なアクセスだけを許すよう求めている。\n④混同: 最小特権は「必要な分だけ与える」原則。職務の分離（1人に申請と承認の両方をさせない）は不正を防ぐ別の原則。どちらも組み合わせて使う。",
+    "links": [
+      {
+        "id": "C-A1-03-006",
+        "relation": "人に扱う資格を与える審査"
+      },
+      {
+        "id": "C-A1-03-034",
+        "relation": "持ち出しを見張る仕組み"
+      },
+      {
+        "id": "C-A1-01-014",
+        "relation": "権限の設定の誤りという弱点"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST SP 800-53 Rev. 5 Security and Privacy Controls for Information Systems and Organizations",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-011",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "ストレージ暗号化・ファイル暗号化・データベース暗号化",
+    "oneLine": "保存しているデータを暗号化して、媒体ごと盗まれても読めないようにすること。ディスク全体を暗号化するストレージ暗号化、ファイルやフォルダ単位で暗号化するファイル暗号化、データベースのファイルや列を暗号化するデータベース暗号化がある。",
+    "why": "①背景: ノート PC の盗難、廃棄したディスクからの読み出し、クラウドのストレージの設定ミスなど、データが「置いてある場所」から漏れることがある。\n②違いの例: ・ストレージ暗号化（ディスク全体）: PC の電源を入れて正しくログインすれば中身が読める。盗まれた電源オフの PC は読めない。ただしログイン中の PC を乗っ取られたら守れない ・ファイル暗号化: 1つのファイルに鍵をかける。メールで送った後も暗号化されたまま ・データベース暗号化: データのファイルを暗号化する方式（TDE）なら、アプリは何も変えずに使え、ディスクやバックアップが盗まれても読めない。\n③根拠: NIST SP 800-111 は、ディスク全体の暗号化・仮想ディスクやボリュームの暗号化・ファイルやフォルダの暗号化を分けて説明している。Microsoft の TDE（Transparent Data Encryption）は、保存中のデータ（data at rest）としてデータベースのファイルを暗号化する。\n④混同: どれも「保存中」のデータを守る。通信中のデータは TLS などで守る。また、DB 暗号化をしても、アプリ経由の SQL インジェクションでは正規の手順で復号されて読まれてしまう。",
+    "links": [
+      {
+        "id": "C-A1-03-069",
+        "relation": "暗号化の鍵を守る"
+      },
+      {
+        "id": "C-A1-03-048",
+        "relation": "通信中のデータを守る"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-048",
+        "point": "TLS は通信の途中を守る。ストレージ暗号化は保存されているデータを守る"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST SP 800-111 Guide to Storage Encryption Technologies for End User Devices",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-111.pdf"
+      },
+      {
+        "title": "Transparent data encryption (TDE)（Microsoft Learn）",
+        "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/transparent-data-encryption"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-012",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "メッセージダイジェスト",
+    "oneLine": "どんな長さのデータからでも、ハッシュ関数で計算した決まった長さの短い値（ハッシュ値）。データの「指紋」のようなもので、1文字でも変わると全く違う値になる。",
+    "why": "①背景: 大きなファイルが途中で書き換わっていないかを、中身を1文字ずつ比べて確かめるのは手間がかかる。短い値どうしを比べて済ませたい。\n②例: 配布元が、1 GB のインストール用ファイルの SHA-256 のメッセージダイジェスト（256 ビット＝16進数で64文字）をサイトに載せておく。受け取った人は手元のファイルから同じ計算をして、64文字が一致すれば、途中で壊れたり書き換わったりしていないと分かる。NIST SP 800-107 は、ハッシュアルゴリズムを、任意の長さのメッセージを決まった長さのメッセージダイジェストに写すもの、としている。\n③押さえどころ: メッセージダイジェストは鍵を使わずに誰でも計算できる。だから、攻撃者がファイルとダイジェストの両方を差し替えると見抜けない。「誰が作ったか」まで確かめるには、鍵を使うメッセージ認証符号（MAC・HMAC）や、秘密鍵で作るデジタル署名を使う。デジタル署名も、文書そのものではなく、文書のメッセージダイジェストに署名するのがふつう。\n④混同: メッセージダイジェストは「要約の値」で、元のデータに戻せない（暗号化ではない）。共通鍵で作る MAC はダイジェストに鍵の要素を足したもの。",
+    "links": [
+      {
+        "id": "C-A1-03-071",
+        "relation": "ダイジェストを作るハッシュ関数に求める性質"
+      },
+      {
+        "id": "C-A1-03-013",
+        "relation": "ダイジェストに署名する"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-014",
+        "point": "メッセージダイジェストは鍵なしで誰でも作れる。MAC・HMAC は共通鍵を知っている人しか作れないので、改ざんに加えて作った相手も確かめられる"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST SP 800-107 Rev.1 Recommendation for Applications Using Approved Hash Algorithms",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-107r1.pdf"
+      },
+      {
+        "title": "RFC 2104 HMAC: Keyed-Hashing for Message Authentication",
+        "url": "https://www.rfc-editor.org/rfc/rfc2104"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-013",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "デジタル署名",
+    "oneLine": "送る人が自分の秘密鍵で付ける「電子の印鑑」。受け取った人が送り主の公開鍵で確かめると、誰が作ったか（真正性）と、途中で書き換えられていないか（完全性）が分かる。",
+    "why": "①背景: 電子データは簡単にコピー・書き換えができ、送り主の名前も偽れる。本人しか作れず、誰でも確かめられる印が要る。\n②仕組みの例: A さんは文書のハッシュ値（文書から計算した短い要約の値）を、自分の秘密鍵で処理して署名を作り、文書と一緒に送る。B さんは届いた文書のハッシュ値を自分で計算し、署名を A さんの公開鍵で処理した結果と比べる。一致すれば、A さんが作り、書き換えられていないと分かる。\n③押さえどころ: 秘密鍵を持つのは本人だけなので、本人は後から「送っていない」と言えない（否認防止）。NIST の FIPS 186-5 は、デジタル署名で改ざんの検出と署名者の認証ができ、否認防止にも使えるとしている。XML の文書には XML デジタル署名（W3C の規格）を使い、文書の中の一部の要素だけに署名することもできる。\n④混同: デジタル署名は「秘密鍵で作り、公開鍵で確かめる」。暗号化（相手の公開鍵で暗号化し、相手の秘密鍵で戻す）と鍵の向きが逆。メッセージ認証符号（MAC）は共通鍵を使うので、第三者には誰が作ったか証明できない。",
+    "links": [
+      {
+        "id": "C-A1-03-014",
+        "relation": "共通鍵で改ざんを見つける方法"
+      },
+      {
+        "id": "C-A1-03-074",
+        "relation": "公開鍵が本人のものだと保証する仕組み"
+      },
+      {
+        "id": "C-A1-03-015",
+        "relation": "プログラムに付ける署名"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-014",
+        "point": "MAC は共通鍵で作るので、鍵を持つ2人のどちらが作ったか第三者に示せない。デジタル署名は署名者だけが作れる"
+      },
+      {
+        "id": "C-A1-03-066",
+        "point": "公開鍵暗号で秘密を送るときは受信者の公開鍵で暗号化する。署名は送信者の秘密鍵で作る"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST FIPS 186-5 Digital Signature Standard (DSS)",
+        "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf"
+      },
+      {
+        "title": "W3C XML Signature Syntax and Processing Version 1.1",
+        "url": "https://www.w3.org/TR/xmldsig-core1/"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-014",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "メッセージ認証符号（MAC）と HMAC",
+    "oneLine": "メッセージ認証符号（MAC: Message Authentication Code）は、送る人と受け取る人だけが知る共通鍵を使って作る、改ざん検出用の短い値。HMAC はそれをハッシュ関数で作る代表的な方式。",
+    "why": "①背景: ハッシュ値だけを付けても、途中の攻撃者がメッセージを書き換えてハッシュ値も計算し直せば見破れない。鍵を持つ人にしか計算できない値にすれば、書き換えに気づける。\n②例: 送信者はメッセージと共通鍵から HMAC-SHA256 の値を計算して付ける。受信者も同じ鍵で計算し、一致すれば「鍵を知っている相手が作り、書き換えられていない」と分かる。攻撃者は鍵を知らないので、正しい値を作れない。\n③根拠: RFC 2104 は HMAC を、暗号学的ハッシュ関数と秘密の共通鍵を組み合わせたメッセージ認証の仕組みと説明している（MD5 や SHA-1 などどのハッシュ関数とも組み合わせられる）。\n④混同: MAC は共通鍵なので、受信者も同じ値を作れる。だから第三者に「送信者が作った」とは証明できない（否認防止にならない）。それができるのはデジタル署名。",
+    "links": [
+      {
+        "id": "C-A1-03-013",
+        "relation": "第三者にも証明できる署名"
+      },
+      {
+        "id": "C-A1-03-071",
+        "relation": "HMAC が使うハッシュ関数"
+      },
+      {
+        "id": "C-A1-03-012",
+        "relation": "鍵を使わない要約の値"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-013",
+        "point": "デジタル署名は秘密鍵で作り、第三者も公開鍵で確かめられる。MAC は共通鍵で作り、鍵を持つ2人の間でだけ確かめられる"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 2104 HMAC: Keyed-Hashing for Message Authentication",
+        "url": "https://www.rfc-editor.org/rfc/rfc2104"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-015",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "コードサイニングとコードサイニング証明書",
+    "oneLine": "プログラムやアップデートにデジタル署名を付けて、作った会社と、配る途中で書き換えられていないことを確かめられるようにすること。署名に使う鍵が本物の開発元のものだと保証するのが、コードサイニング証明書。",
+    "why": "①背景: インターネットから入手したプログラムが、本物の開発元のものか、途中でマルウェアを仕込まれていないかは、見た目では分からない。\n②例: ソフト会社はビルドしたプログラムに自社の秘密鍵で署名する。利用者の OS は、インストールのときに署名を確かめ、署名がない・壊れている場合は警告を出す。署名に使った鍵の公開鍵は、認証局が発行したコードサイニング証明書で、開発元のものだと保証される。\n③根拠: NIST のホワイトペーパー「Security Considerations for Code Signing」は、コードへのデジタル署名で、コードが変更されていないこと（完全性）と署名した者（出どころ）を確かめられるとしている。\n④押さえどころ: 署名の鍵が盗まれると、攻撃者がマルウェアに正規の署名を付けられる。だから署名鍵は HSM で守る。署名は「誰が作ったか」を示すだけで、プログラムに悪意がないことまでは保証しない（ビルド環境が侵害されれば、悪いコードに正しい署名が付く）。",
+    "links": [
+      {
+        "id": "C-A1-03-013",
+        "relation": "コードサイニングで使う署名"
+      },
+      {
+        "id": "C-A1-01-053",
+        "relation": "署名をすり抜けるサプライチェーン攻撃"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-074",
+        "point": "サーバ証明書は Web サーバの身元を示す。コードサイニング証明書はプログラムの署名者の身元を示す"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST Cybersecurity White Paper: Security Considerations for Code Signing",
+        "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01262018.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-016",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "DNSSEC",
+    "oneLine": "DNS の応答にデジタル署名を付けて、受け取った側が「本物の管理者が出した、書き換えられていない応答か」を確かめられるようにする仕組み。DNSSEC は DNS Security Extensions の略。",
+    "why": "①背景: DNS キャッシュポイズニングでは、偽の応答をキャッシュサーバに覚え込ませ、利用者を偽サイトへ誘導する。応答が本物かを確かめる手段がもともとの DNS にはなかった。\n②仕組みの例: 権威 DNS サーバ（ドメインの持ち主が管理するサーバ）は、自分のゾーンのリソースレコード（「www は 192.0.2.10」などの登録情報）に署名を付けて公開する。キャッシュサーバ（リゾルバ）は、受け取ったときに署名を公開鍵で確かめ、合わなければ捨てる。公開鍵の正しさは、親のゾーン（.jp など）からの署名で順にたどる。\n③根拠: RFC 4033 は、DNSSEC が DNS にデータの出どころの認証とデータの完全性を加えると書き、提供しないもの（秘匿）も別の節で挙げている。\n④混同: DNSSEC は通信を暗号化しないので、問合せの盗み見は防げない。盗み見を防ぐのは DoH・DoT。また、似た文字のドメイン名（ホモグラフ）や打ち間違い（タイポスクワッティング）は、偽ドメイン側にも正しい署名が付けられるので防げない。",
+    "links": [
+      {
+        "id": "C-A1-03-013",
+        "relation": "DNSSEC が使う署名"
+      },
+      {
+        "id": "C-A1-01-043",
+        "relation": "DNSSEC で防ぐ攻撃"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "RFC 4033 DNS Security Introduction and Requirements",
+        "url": "https://www.rfc-editor.org/rfc/rfc4033"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-017",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "Kerberos 方式",
+    "oneLine": "一度ログインすると「チケット」がもらえ、そのチケットを見せることで、パスワードを送り直さずに社内の色々なサーバを使える認証の方式。Windows の Active Directory でも使われる。",
+    "why": "①背景: サーバごとにパスワードを送ると、送る回数だけ盗み見の機会が増え、パスワードを持つサーバも増える。信頼できる1か所（KDC）だけが鍵を持ち、あとはチケットで済ませる。\n②流れの例: ①利用者が朝ログインすると、KDC（Key Distribution Center: 鍵配布センター）の認証サーバ（AS）が、チケットを発行してもらうためのチケット（TGT: Ticket Granting Ticket）を渡す ②ファイルサーバを使うときは、TGT をチケット発行サーバ（TGS）に見せて、ファイルサーバ用のチケットをもらう ③そのチケットをファイルサーバに見せて使う。\n③根拠: RFC 4120 は、クライアントが AS に TGT を求め、TGT を使って TGS から目的のサーバ用のチケットを得る流れを定めている。チケットには有効期限があり、時刻がずれると認証に失敗するので、時刻の同期が要る。\n④混同: Kerberos は社内のネットワークでのシングルサインオンに使われる。インターネットをまたいだ Web のシングルサインオンには SAML や OpenID Connect が使われる。",
+    "links": [
+      {
+        "id": "C-A1-03-022",
+        "relation": "Kerberos で実現するシングルサインオン"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-019",
+        "point": "SAML は異なるドメインの Web サービスの間でアサーションを渡す。Kerberos は KDC が発行するチケットで認証する"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 4120 The Kerberos Network Authentication Service (V5)",
+        "url": "https://www.rfc-editor.org/rfc/rfc4120"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-018",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "アイデンティティ連携と IdP（Identity Provider）",
+    "oneLine": "1つのところで認証した結果を、ほかのサービスでも使えるようにすること（ID 連携）。認証してその結果を出す側を IdP（Identity Provider: ID を提供する側）、結果を受け取ってサービスを出す側を SP（Service Provider）や RP（Relying Party: 信頼する側）と呼ぶ。",
+    "why": "①背景: サービスごとにパスワードを作ると、使い回しや忘れが増え、退職者のアカウントも消し忘れる。認証を IdP に任せれば、サービス側はパスワードを持たずに済む。\n②例: 社員が会社の IdP にログインすると、経費精算・勤怠・チャットの各クラウドサービスに、もう一度パスワードを入れずに入れる。退職したら IdP のアカウントを止めるだけで、全部のサービスに入れなくなる。\n③代表的な規格: ・SAML: XML で認証結果（アサーション）を渡す。企業の Web のシングルサインオンで多い ・OpenID Connect: OAuth 2.0 の上に認証を足したもの。ID トークン（JWT の形）で結果を渡す ・OAuth 2.0: 認証ではなく、権限を渡す（認可）ための枠組み。\n④混同: IdP は「認証して結果を発行する側」、SP（RP）は「結果を信じてサービスを出す側」。サービス側が自分でパスワードを確かめるわけではない。",
+    "links": [
+      {
+        "id": "C-A1-03-019",
+        "relation": "ID 連携の規格"
+      },
+      {
+        "id": "C-A1-03-021",
+        "relation": "ID 連携の規格"
+      },
+      {
+        "id": "C-A1-03-020",
+        "relation": "認可の規格"
+      },
+      {
+        "id": "C-A1-03-022",
+        "relation": "ID 連携で実現すること"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-020",
+        "point": "OAuth 2.0 は権限を渡す認可の規格で、それだけでは「誰か」を確かめない。ID 連携の認証には SAML や OpenID Connect を使う"
+      }
+    ],
+    "sources": [
+      {
+        "title": "OASIS Security Assertion Markup Language (SAML) V2.0 Technical Overview",
+        "url": "https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html"
+      },
+      {
+        "title": "OpenID Connect Core 1.0",
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-019",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "SAML（Security Assertion Markup Language）",
+    "oneLine": "IdP が「この人は認証済みで、こういう属性・権限を持つ」と書いた XML の証明書き（アサーション）を、別のドメインのサービス（SP）に渡す規格。OASIS という標準化団体が定めた。",
+    "why": "①背景: 会社のドメインとクラウドサービスのドメインは別なので、Cookie を共有してシングルサインオンにすることはできない。ドメインをまたいで信頼できる形で認証結果を渡す必要がある。\n②流れの例: ①利用者がクラウドの経費精算（SP）を開く ②SP は利用者のブラウザを会社の IdP へ転送する ③IdP で認証すると、IdP が署名付きのアサーションを作り、ブラウザ経由で SP に届ける ④SP は署名を確かめ、問題なければ利用させる。\n③根拠: OASIS の SAML 2.0 の技術概要は、SAML をオンラインの事業者どうしでセキュリティ情報（認証・属性・認可）をやり取りするための規格とし、その情報はドメインの境界を越えて信頼できる「アサーション」として表すと説明している。\n④混同: SAML は XML、OpenID Connect は JSON（JWT）。リバースプロキシ方式やエージェント方式のシングルサインオンは、IdP とアサーションを使わない別の方式。Kerberos はチケットを使う。",
+    "links": [
+      {
+        "id": "C-A1-03-018",
+        "relation": "SAML が担う ID 連携"
+      },
+      {
+        "id": "C-A1-03-021",
+        "relation": "JSON を使う後発の規格"
+      },
+      {
+        "id": "C-A1-03-022",
+        "relation": "SAML で実現するシングルサインオン"
+      },
+      {
+        "id": "C-A1-03-013",
+        "relation": "アサーションに付ける署名"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-021",
+        "point": "SAML は XML のアサーションを使う。OpenID Connect は JWT の ID トークンを使う"
+      },
+      {
+        "id": "C-A1-03-017",
+        "point": "Kerberos は社内の KDC が発行するチケットを使う"
+      }
+    ],
+    "sources": [
+      {
+        "title": "OASIS Security Assertion Markup Language (SAML) V2.0 Technical Overview",
+        "url": "https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-020",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "OAuth 2.0",
+    "oneLine": "あるサービスに、利用者の代わりに別のサービスのデータを使う「限られた権限」を、パスワードを渡さずに与えるための仕組み（認可の枠組み）。",
+    "why": "①背景: 写真の印刷サービスに、クラウドの写真を読ませたい。昔はクラウドのパスワードを印刷サービスに教えていたが、それでは印刷サービスが何でもできてしまう。\n②流れの例: 登場人物は ・リソースオーナー（利用者）・クライアント（印刷サービス）・認可サーバ ・リソースサーバ（写真を置くクラウド）。①印刷サービスが利用者を認可サーバへ送る ②利用者が「写真の読み取りだけ許す」と同意する ③認可サーバがアクセストークンを発行する ④印刷サービスはトークンを見せて写真を読む。\n③根拠: RFC 6749 は、OAuth 2.0 を、第三者のアプリケーションが限られたアクセスを得るための認可の枠組みと定め、アクセストークンを「保護されたリソースにアクセスするための資格情報」と説明している。\n④混同: OAuth 2.0 は認可（何をしてよいか）の規格で、認証（誰か）の規格ではない。だから「アクセスしてきた人が本人か確かめる」のは OAuth 2.0 の役目ではなく、認証には OpenID Connect を使う。",
+    "links": [
+      {
+        "id": "C-A1-03-021",
+        "relation": "OAuth 2.0 に認証を足したもの"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-021",
+        "point": "OpenID Connect は ID トークンで「誰か」を伝える認証。OAuth 2.0 はアクセストークンで権限を渡す認可"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 6749 The OAuth 2.0 Authorization Framework",
+        "url": "https://www.rfc-editor.org/rfc/rfc6749"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-021",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "OpenID Connect",
+    "oneLine": "OAuth 2.0 の仕組みの上に、「この利用者は誰で、いつどう認証されたか」を伝える ID トークンを足した、認証のための規格。",
+    "why": "①背景: OAuth 2.0 はもともと権限を渡すための仕組みで、利用者が誰かを確かめる方法は決めていなかった。アクセストークンを「ログインの証拠」として使う誤った実装が問題になり、認証の決まりが必要になった。\n②例: 「Google でログイン」のボタンを押すと、利用者は Google（OpenID プロバイダ）で認証し、サービス（RP）は ID トークンを受け取る。ID トークンには、利用者の識別子・発行者・宛先のサービス・期限などが入り、署名で改ざんを確かめられる。\n③根拠: OpenID Connect Core 1.0 は、OAuth 2.0 に利用者の認証を可能にするための主な拡張が ID トークンであり、ID トークンは JWT で表すと定めている。\n④混同: ID トークンは「誰か」の証明で、RP が読むもの。アクセストークンは API を呼ぶための資格情報で、リソースサーバに見せるもの。",
+    "links": [
+      {
+        "id": "C-A1-03-020",
+        "relation": "土台の仕組み"
+      },
+      {
+        "id": "C-A1-03-018",
+        "relation": "ID 連携の規格の1つ"
+      },
+      {
+        "id": "C-A1-03-019",
+        "relation": "XML を使う別の規格"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-020",
+        "point": "OAuth 2.0 は認可の枠組み。OpenID Connect は ID トークンを足した認証の規格"
+      }
+    ],
+    "sources": [
+      {
+        "title": "OpenID Connect Core 1.0",
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-022",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "シングルサインオン（SSO）の方式（リバースプロキシ方式・エージェント方式・代理認証方式・フェデレーション方式）",
+    "oneLine": "一度のログインで、複数のシステムを使えるようにすること（SSO: Single Sign-On）。認証をどこで行うかで、リバースプロキシ方式・エージェント方式・代理認証方式・SAML などのフェデレーション方式に分かれる。",
+    "why": "①背景: システムごとにパスワードを入れるのは手間で、覚えきれずに使い回す原因になる。\n②方式の例: ・リバースプロキシ方式: 全部の通信が手前の中継サーバ（リバースプロキシ）を通り、そこで認証する。各システムにソフトを入れずに済むが、通信が中継サーバに集中し、そこが止まると全部止まる（単一障害点）・エージェント方式: 各 Web サーバに「エージェント」というソフトを入れ、認証サーバと連携して Cookie で SSO にする。サーバへの組み込みが要る ・代理認証方式: 利用者の PC に入れたソフトが、ログイン画面を見つけて ID とパスワードを代わりに入力する。ソフトは各システムではなく PC に入れる ・フェデレーション方式: SAML や OpenID Connect で、IdP の認証結果を各サービスに渡す。ドメインをまたげる。\n③押さえどころ: 「ソフトをどこに入れるか（各サーバか、PC か、どちらにも入れないか）」「通信がどこに集中するか」「ドメインをまたげるか」で見分ける。\n④混同: 代理認証方式は PC 側のソフトが代わりに入力する方式で、サーバ側にモジュールを組み込むのはエージェント方式。",
+    "links": [
+      {
+        "id": "C-A1-03-019",
+        "relation": "フェデレーション方式の代表"
+      },
+      {
+        "id": "C-A1-03-017",
+        "relation": "社内でのシングルサインオン"
+      },
+      {
+        "id": "C-A1-03-046",
+        "relation": "リバースプロキシ方式で使う中継サーバ"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-019",
+        "point": "SAML は IdP のアサーションを使う方式。リバースプロキシ方式は中継サーバで認証する方式"
+      }
+    ],
+    "sources": [
+      {
+        "title": "OASIS Security Assertion Markup Language (SAML) V2.0 Technical Overview",
+        "url": "https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html"
+      },
+      {
+        "title": "日立ソリューションズ「シングルサインオン（SSO）」（実現方式の説明）",
+        "url": "https://www.hitachi-solutions.co.jp/iam/sol_signon.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-023",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "IDaaS（Identity as a Service）",
+    "oneLine": "ID の管理・認証・シングルサインオンなどの機能を、クラウドのサービスとして使う形。IDaaS は Identity as a Service（ID 管理をサービスとして）の略。",
+    "why": "①背景: 社員が使うクラウドサービスが増え、社内の LDAP や Active Directory だけでは、社外のサービスとの連携や多要素認証の追加が難しくなった。\n②例: 会社が IDaaS を契約し、社員の ID を登録する。社員は IDaaS で多要素認証をしてから、契約しているクラウドサービス（メール・経費精算・チャット）に SAML や OpenID Connect で入る。入社・退職のときは IDaaS で ID を作る・止めるだけで、連携先にも反映される。\n③根拠: Microsoft Entra ID は、ユーザ・端末・アプリへの認証やポリシーの適用を行う、クラウドの ID とアクセスの管理サービスと説明されている。\n④混同: IDaaS は ID 管理と認証をクラウドで受ける形。CASB はクラウドの使われ方を見張る仕組み、PAM は特権 ID を管理する仕組み。IDaaS が止まると全部のサービスに入れなくなるので、可用性も確かめる。",
+    "links": [
+      {
+        "id": "C-A1-03-018",
+        "relation": "IDaaS が IdP になる"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-064",
+        "point": "CASB はクラウドサービスの利用状況を見て制御する。IDaaS は ID と認証を提供する"
+      }
+    ],
+    "sources": [
+      {
+        "title": "What is Microsoft Entra?（Microsoft Learn）",
+        "url": "https://learn.microsoft.com/en-us/entra/fundamentals/whatis"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-024",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "生体認証の身体的特徴と行動的特徴",
+    "oneLine": "生体認証は、体や振る舞いの特徴で本人を確かめる方法。指紋・顔・虹彩・静脈のような体の形の特徴（身体的特徴）と、署名の書き方・キーを打つリズム・歩き方のような動きの特徴（行動的特徴）がある。",
+    "why": "①背景: パスワードは忘れたり漏れたりするが、体の特徴は持ち歩かなくてよい。一方、体の特徴は変えられないので、漏れたときに取り替えられないという弱点がある。\n②例: ・身体的特徴: 指紋、顔、虹彩（黒目のまわりにある、ひだの模様）、手のひらや指の静脈 ・行動的特徴: 手書きの署名の筆圧や速さ、キーボードを打つ間隔、声の話し方。\n③押さえどころ: 生体の照合は「似ているか」の判定なので、本人を拒む誤り（FRR）と他人を受け入れる誤り（FAR）が必ずある。NIST SP 800-63B は、生体は所持の要素（物理的な認証器）と組み合わせた多要素認証の一部としてだけ使うとしている。\n④混同: 行動的特徴は「動き方」、身体的特徴は「形」。声は、声帯などの形の特徴と話し方の特徴の両方を含む。",
+    "links": [
+      {
+        "id": "C-A1-03-025",
+        "relation": "生体認証の精度の指標"
+      },
+      {
+        "id": "C-A1-03-026",
+        "relation": "偽物を見抜く技術"
+      },
+      {
+        "id": "C-A1-03-027",
+        "relation": "生体の照合を端末の中で行う方式"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST SP 800-63B Authentication and Lifecycle Management",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-025",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "本人拒否率（FRR）・他人受入率（FAR）・等価誤り率（EER）",
+    "oneLine": "FRR は本人なのに拒否される割合、FAR は他人なのに受け入れてしまう割合。この2つは片方を下げるともう片方が上がる関係で、2つが同じ値になるところを EER と呼ぶ。",
+    "why": "①名前: FRR は False Rejection Rate（誤って拒否する率）、FAR は False Acceptance Rate（誤って受け入れる率）、EER は Equal Error Rate（等しい誤りの率）。\n②例: 指紋がどれだけ似ていれば合格にするか（しきい値）を厳しくすると、他人はほぼ入れない（FAR 0.01%）が、指が乾いた本人がよく拒まれる（FRR 5%）。ゆるくすると本人はほぼ通る（FRR 0.1%）が、他人が入りやすくなる（FAR 1%）。しきい値を動かして FAR と FRR が同じ（例: どちらも 0.5%）になる点が EER。EER が小さい製品ほど精度がよい。\n③根拠: NIST の用語集（CNSSI 4009-2022、元は ISO/IEC 19795-1）は、FAR を「誤った身元の主張が誤って認められる照合の割合」、FRR を「正しい身元の主張が誤って拒まれる照合の割合」と定義している。\n④使い分け: 金庫室のように他人を絶対に入れたくない場所は FAR を下げる（本人が何度かやり直す手間は我慢する）。社員食堂の決済のように手間を減らしたい所は FRR を下げる。",
+    "links": [
+      {
+        "id": "C-A1-03-024",
+        "relation": "精度を測る対象"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST CSRC Glossary: false accept rate",
+        "url": "https://csrc.nist.gov/glossary/term/false_accept_rate"
+      },
+      {
+        "title": "NIST CSRC Glossary: false reject rate",
+        "url": "https://csrc.nist.gov/glossary/term/false_reject_rate"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified",
+    "figures": [
+      "fig-a1-meas-eer"
+    ]
+  },
+  {
+    "id": "C-A1-03-026",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "ライブネス検知（アクティブ検知，パッシブ検知）",
+    "oneLine": "生体認証で、カメラやセンサーの前にいるのが生きた本人か、写真・動画・作り物の偽物かを見分ける技術。利用者に動作をさせて確かめるアクティブ検知と、動作をさせずに見分けるパッシブ検知がある。",
+    "why": "①背景: SNS の写真を印刷して顔認証のカメラに見せる、ゼラチンで作った偽の指で指紋を読ませる、といった偽物で通ろうとする攻撃（プレゼンテーション攻撃）がある。\n②例: ・アクティブ検知: 「まばたきしてください」「顔を右に向けてください」と指示し、指示どおりに動くかを確かめる ・パッシブ検知: 利用者には何も求めず、肌の質感・画面の写り込み・奥行きなど、1枚の画像や映像の性質から偽物かを判定する。\n③根拠: NIST SP 800-63B は、生体は写真や物に残った指紋などから偽物を作られうるとし、ライブネス検知のような提示攻撃検知（PAD: Presentation Attack Detection）の技術がその危険を減らせると書いている。\n④混同: ライブネス検知は「本物の生きた人か」を見る。本人かどうか（照合）は別の段階で、FAR・FRR はそちらの精度。",
+    "links": [
+      {
+        "id": "C-A1-03-024",
+        "relation": "守る対象の生体認証"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-025",
+        "point": "FAR・FRR は本人かどうかの照合の誤りの率。ライブネス検知は偽物かどうかの判定"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST SP 800-63B Authentication and Lifecycle Management",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-027",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報アクセスの管理）"
+    ],
+    "title": "FIDO（FIDO2，WebAuthn，CTAP，パスキー）",
+    "oneLine": "パスワードの代わりに、端末の中の秘密鍵で署名してログインする規格。FIDO2 は、ブラウザとサイトのやり取りを決めた WebAuthn と、ブラウザと認証器（スマホやセキュリティキー）のやり取りを決めた CTAP からなる。パスキーは FIDO の資格情報の呼び名。",
+    "why": "①背景: パスワードはサーバから漏れる・使い回される・フィッシングでだまし取られる。サーバに秘密を置かず、だまされても使えない方式が求められた。\n②流れの例: ①登録: 端末が、そのサイト専用の鍵のペアを作り、公開鍵だけをサイトに送る ②ログイン: サイトが毎回違うチャレンジを送り、利用者が指紋や PIN で端末のロックを解くと、端末が秘密鍵でチャレンジに署名して返す ③サイトは公開鍵で署名を確かめる。\n③根拠: FIDO Alliance の説明では、指紋や PIN による端末のロック解除は端末の中だけで行い、サービスが受け取るのはログインの確認に必要な公開鍵と署名だけ。鍵はサービス（ドメイン）とアカウントごとに作られる。W3C の WebAuthn は、Relying Party（サイト）ごとに範囲を区切った公開鍵の資格情報を作る API を定める。CTAP は、持ち運ぶ認証器とパソコンなどの間のアプリケーション層のプロトコル。\n④押さえどころ: 生体情報はサーバにも IdP にも送られない。鍵がドメインに結び付くので、偽サイトでは使われず、フィッシング耐性がある。",
+    "links": [
+      {
+        "id": "C-A1-03-024",
+        "relation": "端末のロック解除に使う"
+      },
+      {
+        "id": "C-A1-03-066",
+        "relation": "使っている公開鍵暗号"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "W3C Web Authentication（Editor's Draft）",
+        "url": "https://w3c.github.io/webauthn/"
+      },
+      {
+        "title": "FIDO Alliance Client to Authenticator Protocol (CTAP) 2.1",
+        "url": "https://fidoalliance.org/specs/fido-v2.1-ps-20210615/fido-client-to-authenticator-protocol-v2.1-ps-20210615.html"
+      },
+      {
+        "title": "FIDO Alliance Passkeys",
+        "url": "https://fidoalliance.org/passkeys/"
+      },
+      {
+        "title": "How FIDO Works（FIDO Alliance）",
+        "url": "https://fidoalliance.org/how-fido-works/"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-028",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報資産運用に関する管理）"
+    ],
+    "title": "ヒューリスティック法",
+    "oneLine": "プログラムのコードの特徴や命令の並びを調べ、「マルウェアがよく使う書き方をしている」という経験則から、怪しさを推測して見つける方法。ヒューリスティックは「経験則による」という意味。",
+    "why": "①背景: パターンマッチング法は、定義ファイルに載っていない新種を見つけられない。マルウェアに共通する特徴を手がかりにすれば、未知のものも見つけられる。\n②例: 「自分自身を他のファイルにコピーする命令がある」「キー入力を記録する機能を呼んでいる」「中身を暗号化して隠している」といった特徴を点数にし、合計が高ければ疑わしいと判定する。\n③押さえどころ: Microsoft Defender は、機械学習・振る舞いの分析・ヒューリスティックを組み合わせて検知すると説明している。推測なので、正しいプログラムを誤って検知する（偽陽性）ことがある。\n④混同: ヒューリスティック法は主にコードの特徴を見る（静的に調べることが多い）。ビヘイビア法は実際の動きを見る。どちらも「未知のマルウェア」に効く点は同じ。",
+    "links": [
+      {
+        "id": "C-A1-03-030",
+        "relation": "動かさずに調べる静的解析"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "Overview of next-generation protection in Microsoft Defender for Endpoint（Microsoft Learn）",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/next-generation-protection"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-029",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報資産運用に関する管理）"
+    ],
+    "title": "未知マルウェア検出手法（サンドボックスなど）",
+    "oneLine": "定義ファイルにまだ載っていない新しいマルウェアを見つける方法の総称。添付ファイルなどを隔離した環境（サンドボックス）で実際に動かして様子を見る方法、ヒューリスティック法、ビヘイビア法、機械学習による判定などがある。",
+    "why": "①背景: 標的型攻撃では、その会社のために作ったマルウェアが使われることがあり、どの定義ファイルにも載っていない。\n②例（サンドボックス）: メールの添付ファイルを、本物の PC に届ける前に、仮想の PC の中で開いてみる。開いた直後に外部のサーバへ通信し、別のプログラムを落としてきたら、マルウェアと判定してメールを止める。\n③根拠: NIST の用語集（CNSSI 4009-2022）は、サンドボックスを「怪しいソフトウェアが、許された資源以外にアクセスできないようにした、制限され管理された実行環境」と定義している。\n④注意: サンドボックスで動かしていることに気づくと、悪い動きをしないマルウェアもある（仮想環境の検出、一定時間待ってから動くなど）。だから、端末での振る舞いの監視（EDR）と組み合わせる。",
+    "links": [
+      {
+        "id": "C-A1-03-028",
+        "relation": "特徴から推測する方法"
+      },
+      {
+        "id": "C-A1-03-036",
+        "relation": "端末での振る舞いの監視"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-030",
+        "point": "動的解析はマルウェアを動かして働きを調べる解析の方法。未知マルウェア検出手法は届く前に見つけて止める仕組みの総称"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST CSRC Glossary: sandbox",
+        "url": "https://csrc.nist.gov/glossary/term/sandbox"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-030",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報資産運用に関する管理）"
+    ],
+    "title": "動的解析と静的解析",
+    "oneLine": "マルウェアの働きを調べる2つのやり方。静的解析は、動かさずにファイルの中身（文字列・命令・構造）を読む。動的解析は、隔離した環境で実際に動かして、何をするかを観察する。",
+    "why": "①背景: 感染したマルウェアが何をするのか（情報を盗むのか、他へ広がるのか、どこと通信するのか）が分からないと、封じ込めも、IoC の作成もできない。\n②例: ・静的解析: ファイルのハッシュ値を取り、中の文字列から「evil.example」という URL を見つける。逆アセンブラで命令を読み、暗号化の処理があると分かる ・動的解析: サンドボックスで動かし、作られたファイル、書き換えられたレジストリ、通信先を記録する。\n③押さえどころ: NIST SP 800-83 Rev.1 は、マルウェアの振る舞いを、実際に動かして調べる（能動的）か、感染した機器の痕跡を調べる（フォレンジック的）方法で調べると書いている。静的解析は安全だが、難読化（読みにくく加工すること）されると読みにくい。動的解析は実際の働きが分かるが、動かす条件がそろわないと本性を見せないことがある。\n④混同: Web アプリの検査でも「静的（ソースコードを読む: SAST）」「動的（動かして攻撃を試す: DAST）」という同じ言葉を使う。何を調べるか（マルウェアかアプリか）で区別する。",
+    "links": [
+      {
+        "id": "C-A1-03-029",
+        "relation": "動的解析と同じ仕組みを検知に使う"
+      },
+      {
+        "id": "C-A1-03-028",
+        "relation": "静的に特徴を見る検知"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-029",
+        "point": "サンドボックスによる検知は届く前に止める仕組み。動的解析はマルウェアの働きを詳しく調べる作業"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST SP 800-83 Rev. 1 Guide to Malware Incident Prevention and Handling",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-83r1.pdf"
+      },
+      {
+        "title": "NIST CSRC Glossary: sandbox",
+        "url": "https://csrc.nist.gov/glossary/term/sandbox"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-031",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報資産運用に関する管理）"
+    ],
+    "title": "データのバックアップ、バックアップ分離と 3-2-1 ルール",
+    "oneLine": "バックアップを、ふだん使うシステムやネットワークから切り離して置くこと（バックアップ分離）。3-2-1 ルールは「コピーを3つ、媒体を2種類、1つは別の場所に」という置き方の目安。",
+    "why": "①背景: ランサムウェアは、つながっているファイルサーバや、ネットワーク越しに見えるバックアップまで暗号化・削除する。本番と同じネットワークにあるバックアップは、本番と一緒にやられる。\n②3-2-1 ルール（US-CERT の資料）: ・3: 大事なファイルのコピーを3つ（元の1つ＋バックアップ2つ）持つ ・2: 2種類の違う媒体に保存し、別々の原因の被害に備える ・1: 1つは社外など別の場所に置く。\n③例: 本番のサーバ（1つめ）、社内の NAS に毎晩のバックアップ（2つめ、ディスク）、毎週テープに取って別の拠点の金庫へ（3つめ、別の媒体・別の場所）。テープは取り出した後はネットワークにつながっていないので、ランサムウェアが届かない。\n④混同: バックアップ分離は「置き場所を攻撃から離す」こと、イミュータブルバックアップは「書き換え・削除できない形で保存する」こと。どちらも、戻せるかの検証（復旧手順の検証）と組み合わせて初めて役に立つ。",
+    "links": [
+      {
+        "id": "C-A1-03-032",
+        "relation": "消されない形で保存する"
+      },
+      {
+        "id": "C-A1-01-007",
+        "relation": "備える攻撃"
+      },
+      {
+        "id": "C-A1-23-057",
+        "relation": "写しの取り方（フル・差分・増分）"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-032",
+        "point": "イミュータブルバックアップは書き換え・削除ができない形にすること。バックアップ分離は置き場所を本番から切り離すこと"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Data Backup Options（US-CERT／CISA）",
+        "url": "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified",
+    "figures": [
+      "fig-a1-meas-321"
+    ]
+  },
+  {
+    "id": "C-A1-03-032",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報資産運用に関する管理）"
+    ],
+    "title": "WORM（Write Once Read Many）機能とイミュータブルバックアップ",
+    "oneLine": "WORM は「一度だけ書き込め、何度でも読める」形で保存し、決めた期間は書き換えも削除もできなくする機能。この形で取ったバックアップをイミュータブル（変更できない）バックアップと呼ぶ。",
+    "why": "①背景: 攻撃者は、身代金を払わせるために、管理者の権限を奪ってバックアップを先に消す。管理者でも消せない保存の形があれば、最後のよりどころになる。\n②例: クラウドのストレージで、バックアップのファイルに「90日間は削除・上書き不可」の設定を付ける。攻撃者が管理者のアカウントを乗っ取って削除しようとしても、期間が過ぎるまで消せない。ログの保存にも使い、改ざんされていない記録を残す。\n③根拠: Amazon S3 の Object Lock は、WORM のモデルで保存し、決めた期間（または無期限）オブジェクトの削除や上書きを防ぐ。Azure の不変ストレージも WORM の状態でデータを保存できる。\n④混同: WORM は「消せない・書き換えられない」こと。暗号化（読めなくする）とは目的が違う。保存期間を長くしすぎると、間違って保存した個人情報も消せなくなるので、期間は決めて使う。",
+    "links": [
+      {
+        "id": "C-A1-03-031",
+        "relation": "置き場所を分ける対策"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-031",
+        "point": "バックアップ分離は置き場所の切り離し。WORM は同じ場所にあっても消せない・書き換えられないようにする機能"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Locking objects with Object Lock（Amazon S3 ユーザーガイド）",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      },
+      {
+        "title": "Store business-critical blob data with immutable storage in a WORM state（Microsoft Learn）",
+        "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-033",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報資産運用に関する管理）"
+    ],
+    "title": "脆弱性管理（脆弱性情報の収集と適用判断）",
+    "oneLine": "使っている製品の脆弱性の情報を集め、どれを・どの順で・いつまでに直すかを決めること。深刻度（CVSS）や、実際に攻撃に使われているか（CISA の KEV カタログなど）を判断の材料にする。",
+    "why": "①背景: 毎月何百件もの脆弱性が公表され、全部をすぐ直すのは無理。危ないものから直す順番を決める必要がある。\n②集める先の例: JVN（日本の脆弱性対策情報のポータル。JPCERT/CC と IPA が運営）、製品の開発元のお知らせ、CISA の KEV（Known Exploited Vulnerabilities: 実際に悪用が確認された脆弱性）カタログ。\n③判断の例: CVSS（脆弱性の深刻度を数値で表す共通の方法。v4.0 は基本・脅威・環境・補足の4つの評価の群からなる）の基本値が 9.8 でも、その機能を使っていなければ急がなくてよい場合がある。逆に 7.5 でも、インターネットに公開した VPN 機器で、KEV に載って実際に攻撃されているなら、すぐ当てる。CISA は KEV を、悪用が確認された脆弱性の情報源として、優先順位付けに使うよう勧めている。\n④混同: 脆弱性情報（製品の弱点）と IoC（攻撃を受けた痕跡）は別物。直すまでの間は、設定の変更や WAF などの回避策で守る。",
+    "links": [
+      {
+        "id": "C-A1-03-062",
+        "relation": "直すまでの回避策"
+      },
+      {
+        "id": "C-A1-03-043",
+        "relation": "パッチの状態を確かめてから接続させる"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "FIRST CVSS v4.0 Specification Document",
+        "url": "https://www.first.org/cvss/v4.0/specification-document"
+      },
+      {
+        "title": "Known Exploited Vulnerabilities Catalog（CISA）",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-034",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報資産運用に関する管理）"
+    ],
+    "title": "DLP（Data Loss Prevention）",
+    "oneLine": "機密情報が外に出ていくのを、中身を見て見つけ、止める仕組み。DLP は Data Loss Prevention（データの漏えいの防止）の略。",
+    "why": "①背景: 正規の権限を持つ社員でも、うっかり、または悪意で、顧客名簿をメールに添付したり USB メモリにコピーしたりできてしまう。アクセス権だけでは「持ち出し」は止められない。\n②例: 「マイナンバーの形の12桁の数字が10件以上含まれるファイル」「社外秘の印が付いた文書」を決めておく。社員がそれを社外あてのメールに添付すると、DLP が送信を止めて、上長に知らせる。USB メモリへのコピーや、個人のクラウドストレージへのアップロードも同じように見張る。\n③根拠: NIST の用語集は DLP を、使用中（端末の操作）・移動中（ネットワーク）・保存中（ストレージ）のデータを、通信の中身の検査や状況の分析で見つけ、監視し、守る能力と定義している。\n④混同: DLP は「中身を見て持ち出しを止める」。暗号化は持ち出されても読めなくする、アクセス制御は見られる人を絞る。CASB はクラウドの利用を見張る仕組みで、DLP の機能を持つこともある。",
+    "links": [
+      {
+        "id": "C-A1-03-004",
+        "relation": "内部不正を防ぐ対策の1つ"
+      },
+      {
+        "id": "C-A1-03-064",
+        "relation": "クラウドでの持ち出しを見る"
+      },
+      {
+        "id": "C-A1-03-011",
+        "relation": "持ち出されても読めなくする"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-064",
+        "point": "CASB はクラウドサービスの利用状況を可視化・制御する。DLP は送る中身を見て機密情報の持ち出しを止める"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST CSRC Glossary: data loss prevention",
+        "url": "https://csrc.nist.gov/glossary/term/data_loss_prevention"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-035",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報資産運用に関する管理）"
+    ],
+    "title": "SIEM（Security Information and Event Management）",
+    "oneLine": "色々な機器のログを1か所に集めて保存し、突き合わせて分析し、怪しい出来事を知らせる仕組み。SIEM は Security Information and Event Management（セキュリティの情報と出来事の管理）の略。",
+    "why": "①背景: ファイアウォール・サーバ・端末・クラウドがそれぞれ別の形でログを出すと、人がつなげて見るのは無理。1か所に集めて同じ形にそろえ、機械で照合する。\n②例: ファイアウォール、プロキシ、Active Directory、EDR のログを SIEM に送る。SIEM のルールに「同じアカウントで5分以内に10回ログイン失敗の後に成功し、その後に管理者のグループへ追加」を入れておくと、それぞれの機器では気づけない流れでアラートが出る。\n③根拠: NIST の用語集（SP 800-92）は SIEM のソフトウェアを「さまざまな種類のログを集中して記録する機能を持つプログラム」とする。SP 800-61 Rev.3 は、SIEM や SOAR を使ってログを継続して監視し、相関を取るよう勧めている。\n④混同: SIEM は「ログを集めて分析し、知らせる」まで。決めた手順で対応まで自動で動かすのは SOAR。端末に入れて動きを記録し、隔離までするのは EDR。",
+    "links": [
+      {
+        "id": "C-A1-03-038",
+        "relation": "分析の後の対応を自動化する"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-038",
+        "point": "SOAR は対応の手順を自動で動かす。SIEM はログを集めて相関分析し、知らせる"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST CSRC Glossary: security information and event management",
+        "url": "https://csrc.nist.gov/glossary/term/security_information_and_event_management"
+      },
+      {
+        "title": "NIST SP 800-61 Rev. 3 Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-036",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報資産運用に関する管理）"
+    ],
+    "title": "EDR（Endpoint Detection and Response）",
+    "oneLine": "PC やサーバ（エンドポイント）に入れて、プロセスの起動・ファイルの操作・通信などの動きの情報を集め続け、怪しい動きを見つけたら端末を隔離するなどの対応までできる製品。EDR は Endpoint Detection and Response（端末での検知と対応）の略。",
+    "why": "①背景: 入ってくるのを止める対策だけでは、すり抜けて入った後の動きに気づけない。侵入された前提で、端末の中で何が起きたかを記録し、すぐ対応できるようにしたい。\n②例: 経理の PC で、Word が PowerShell を起動し、PowerShell が外部からファイルを落として実行した。EDR はこの親子関係の流れを記録して怪しいと判定し、管理者は画面から PC をネットワークから切り離す。後から、いつ・どこから入って・何をしたかを記録でたどれる。\n③押さえどころ: 検知だけでなく、隔離・プロセスの停止・調査（記録をさかのぼる）まで行える点が「Response」。脅威ハンティングの材料にもなる。\n④混同: EDR は端末を見る、NDR はネットワークの通信を見る、XDR は端末・ネットワーク・メール・クラウドなどをまとめて見る。",
+    "links": [
+      {
+        "id": "C-A1-03-037",
+        "relation": "複数をまとめて見る仕組み"
+      },
+      {
+        "id": "C-A1-03-001",
+        "relation": "記録を使って跡を探す"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "What is Microsoft Defender XDR?（Microsoft Learn）",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender"
+      },
+      {
+        "title": "Microsoft Learn「Overview of endpoint detection and response capabilities」",
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/overview-endpoint-detection-response"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-037",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報資産運用に関する管理）"
+    ],
+    "title": "XDR（Extended Detection and Response）",
+    "oneLine": "端末・ネットワーク・メール・ID・クラウドなど、複数の場所の検知の情報をまとめて突き合わせ、一連の攻撃として検知・調査・対応できるようにした製品。XDR は Extended Detection and Response（広げた検知と対応）の略。",
+    "why": "①背景: EDR・メールの防御・ID の監視を別々の画面で見ていると、同じ攻撃の別々の断片として、ばらばらにアラートが出る。担当者が手でつなぐのは大変。\n②例: 「フィッシングメールが届く（メール）→ 利用者がリンクを開いて ID とパスワードを入れる（ID）→ その ID で海外からクラウドにログイン（クラウド）→ PC で怪しいプログラムが動く（端末）」を、XDR が1つの事案としてまとめて見せ、メールの削除・アカウントの停止・端末の隔離を一度に行う。\n③根拠: Microsoft Defender XDR は、端末・ID・メール・アプリケーションをまたいで、検知・防御・調査・対応を連携して行う防御の製品群と説明されている。\n④混同: XDR は検知と対応の製品を横につないだもの。SIEM は多くの種類のログを集めて分析する基盤で、XDR より幅広いログを扱うが、対応の機能は別（SOAR）になっていることが多い。",
+    "links": [
+      {
+        "id": "C-A1-03-036",
+        "relation": "XDR が束ねる仕組みの1つ"
+      },
+      {
+        "id": "C-A1-03-035",
+        "relation": "ログを集める基盤"
+      },
+      {
+        "id": "C-A1-03-038",
+        "relation": "対応の自動化"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-035",
+        "point": "SIEM はさまざまなログを集めて相関分析する基盤。XDR は端末やメールなどの検知製品をつないで対応まで行う"
+      }
+    ],
+    "sources": [
+      {
+        "title": "What is Microsoft Defender XDR?（Microsoft Learn）",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-038",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報資産運用に関する管理）"
+    ],
+    "title": "SOAR（Security Orchestration, Automation and Response）",
+    "oneLine": "アラートが出たときの対応の手順をあらかじめ書いておき、複数のセキュリティ製品を連携させて自動で動かす仕組み。SOAR は Security Orchestration, Automation and Response（セキュリティ製品の連携・自動化・対応）の略。",
+    "why": "①背景: SOC には毎日何千ものアラートが届き、1件ごとに「送信元を調べる→脅威情報で照合する→危なければ遮断する」を人がやると追いつかない。決まった作業は機械に任せたい。\n②例: 手順書（プレイブック）に「フィッシングの報告が来たら、①メールの URL を脅威インテリジェンスで照合 ②危険なら、同じメールを全員の受信箱から削除 ③URL をプロキシで遮断 ④チケットを作って担当者に知らせる」と書く。SOAR がメールシステム・プロキシ・チケット管理を順に操作する。\n③根拠: Microsoft Sentinel の自動化の説明は SOAR を「セキュリティの連携・自動化・対応」の機能として示している。NIST SP 800-61 Rev.3 も、SIEM や SOAR などの道具でログを継続して監視することを勧めている。\n④混同: SOAR は「対応を自動で動かす」、SIEM は「ログを集めて分析し、知らせる」。脅威情報を組織の間で交換するプロトコルは TAXII、全員を信用しない考え方はゼロトラスト。",
+    "links": [
+      {
+        "id": "C-A1-03-035",
+        "relation": "アラートを出す基盤"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-035",
+        "point": "SIEM はログを集めて相関分析する。SOAR は分析の後の対応の手順を自動化する"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Automation in Microsoft Sentinel: Security orchestration, automation, and response (SOAR)（Microsoft Learn）",
+        "url": "https://learn.microsoft.com/en-us/azure/sentinel/automation/automation"
+      },
+      {
+        "title": "NIST SP 800-61 Rev. 3 Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-039",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報資産運用に関する管理）"
+    ],
+    "title": "MSS（Managed Security Service）と MDR（Managed Detection and Response）",
+    "oneLine": "MSS は、ファイアウォールや IDS などのセキュリティ機器の運用と監視を、専門の会社に任せるサービス。MDR は、EDR などを使った脅威の検知に加え、調査と対応（端末の隔離など）まで専門の会社が行うサービス。",
+    "why": "①背景: 24時間365日の監視には、交代で働く専門の人が何人も要り、中小の組織では自前の SOC を持てない。\n②例: ・MSS: 委託先が、自社のファイアウォールや UTM の設定変更・ログの監視・月次の報告を行う。怪しい通信があれば知らせてくるが、対応は自社で行う ・MDR: 委託先が、自社の PC に入れた EDR を見張り、夜中にランサムウェアらしい動きを見つけたら、その場で PC を隔離し、調べた結果を報告する。\n③押さえどころ: 任せても、事故の責任と最終的な判断は自社に残る。どこまで委託先が対応してよいか（隔離してよいか、止めてよいか）を契約で決めておく。\n④混同: MSS は機器の運用・監視が中心、MDR は検知した脅威への対応まで踏み込む。SOC は組織（自社でも委託先でも）の呼び名。",
+    "links": [
+      {
+        "id": "C-A1-03-036",
+        "relation": "MDR が使う道具"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "日本セキュリティオペレーション事業者協議会（ISOG-J）「マネージドセキュリティサービス（MSS）選定ガイドライン Ver.2.0」",
+        "url": "https://www.jnsa.org/isog-j/output/2020/MSS-Guideline_v200.pdf"
+      },
+      {
+        "title": "Microsoft Security 101「What is MDR (managed detection and response)?」",
+        "url": "https://www.microsoft.com/en-us/security/business/security-101/what-is-mdr-managed-detection-response"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-040",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "ファイアウォール（パケットフィルタリング型，ステートフルインスペクション型，アプリケーションゲートウェイ型）",
+    "oneLine": "ネットワークの境目で、決めた規則に合う通信だけを通す装置。見る深さによって、パケットの宛先や番号だけを見るパケットフィルタリング型、通信の流れ（状態）を覚えて判断するステートフルインスペクション型、アプリの中身まで中継して確かめるアプリケーションゲートウェイ型がある。",
+    "why": "①背景: 外から内側への通信を全部通すと、社内のサーバに誰でもつなげてしまう。必要な通信だけを通す関所が要る。\n②3つの型（NIST SP 800-41 Rev.1）: ・パケットフィルタリング型: 送信元・宛先の IP アドレスとポート番号などを見て、1つずつのパケットを通すか決める。戻りの通信も規則で別に許す必要がある ・ステートフルインスペクション型: パケットフィルタリングを拡張し、接続の状態を表（状態表）に覚えておく。内から出た要求に対応する戻りのパケットだけを自動で通し、つじつまの合わないパケットは止める ・アプリケーションゲートウェイ型（アプリケーションプロキシ）: 利用者とサーバの間に入って、それぞれと別々に接続を作り（直接はつながせない）、HTTP などの中身まで確かめて中継する。\n③例: 社内の PC が外の Web サーバに出した要求の戻りは、ステートフルインスペクション型なら「出ていった要求の答え」として通り、頼んでもいないのに外から来た同じ形のパケットは止まる。\n④混同: アドレス変換（NAT）で内部の構成を隠すのは別の機能。暗号化された中身を復号して見るのは、TLS の復号機能を持つ製品の働きで、ステートフルインスペクションそのものではない。",
+    "links": [
+      {
+        "id": "C-A1-03-062",
+        "relation": "Web アプリの中身を見る専用の装置"
+      },
+      {
+        "id": "C-A1-03-061",
+        "relation": "ファイアウォールを含む統合製品"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-062",
+        "point": "WAF は HTTP の中身を見て Web アプリへの攻撃を止める。パケットフィルタリング型は IP アドレスとポート番号で判断する"
+      },
+      {
+        "id": "C-A1-03-041",
+        "point": "IDS は攻撃を見つけて知らせる。ファイアウォールは規則で通すかを決める"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST SP 800-41 Rev. 1 Guidelines on Firewalls and Firewall Policy",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-041",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "IDS／IPS（NIDS，HIDS）",
+    "oneLine": "IDS は不正な通信や操作を見つけて知らせる仕組み、IPS は見つけたうえで止めるところまで行う仕組み。ネットワークを見る NIDS（ネットワーク型）と、サーバの中を見る HIDS（ホスト型）がある。IDS は Intrusion Detection System（侵入検知システム）、IPS は Intrusion Prevention System（侵入防止システム）の略。",
+    "why": "①背景: ファイアウォールは規則に合う通信は通してしまう。許可されたポートの中を通る攻撃（Web サーバへの攻撃コードなど）を見つけるには、中身を調べる仕組みが要る。\n②置き方（NIST SP 800-94）: ・インライン: 監視する通信が装置の中を通るように、通信の経路の上に置く。通信を止められるので IPS に使う ・パッシブ: スイッチのミラーポート（スパニングポート）などから通信の写しを受け取って見る。通信は装置を通らないので、止めることには向かない。\n③見つけ方: シグネチャ型（既知の攻撃の特徴と比べる）とアノマリ型（ふだんの状態からのずれを見る）がある。置き方と見つけ方は別の軸で、「インラインで動くアノマリ型の IPS」のように組み合わせる。\n④混同: NIDS はネットワークの通信を見る、HIDS はそのホスト（サーバ）のログやファイルの書き換えを見る。暗号化された通信の中身は NIDS では見えないが、HIDS ならサーバの中で見える。",
+    "links": [
+      {
+        "id": "C-A1-03-040",
+        "relation": "規則で通すかを決める装置"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-040",
+        "point": "ファイアウォールはアドレスやポートの規則で通すかを決める。IDS／IPS は通信の中身から攻撃を見つける"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST SP 800-94 Guide to Intrusion Detection and Prevention Systems (IDPS)",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-042",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "VPN（リバースプロキシ方式，ポートフォワーディング方式，L2 フォワーディング方式）",
+    "oneLine": "インターネットの上に、暗号化した仮想の専用回線（VPN: Virtual Private Network）を作り、外から社内のシステムを安全に使えるようにする仕組み。ブラウザで使う SSL-VPN には、Web アプリだけを中継するリバースプロキシ方式、決まったポートの通信だけを通すポートフォワーディング方式、社内の LAN に参加したのと同じ状態にする L2 フォワーディング方式がある。",
+    "why": "①背景: テレワークで社内のシステムを使いたいが、社内のサーバをインターネットにそのまま公開するのは危ない。\n②3つの方式（NIST SP 800-113 の言う proxying・port forwarding・network extension に当たる）: ・リバースプロキシ方式: VPN 装置が社内の Web アプリへの要求を中継する。ブラウザだけで使えるが、Web 以外のアプリは使えない ・ポートフォワーディング方式: 端末の小さなプログラムが、決まった TCP や UDP のポートの通信だけを VPN 装置まで運ぶ。メールや決まった業務アプリに使う ・L2 フォワーディング方式: 端末に仮想の LAN カードを作り、社内の LAN にじかに参加したのと同じにする。どのアプリも使えるが、端末が感染していると社内に広げてしまう。\n③押さえどころ: SP 800-113 は、ネットワーク全体に参加させる方式は最も使いやすいが、その分慎重に使うべきとしている。使える範囲が広い方式ほど、端末の健全性の確認（検疫）が大事になる。\n④混同: IPsec-VPN はネットワーク層で暗号化し、拠点どうしをつなぐのによく使う。ZTNA は VPN と違い、許されたアプリにだけつなぐ。",
+    "links": [
+      {
+        "id": "C-A1-03-049",
+        "relation": "ネットワーク層の VPN"
+      },
+      {
+        "id": "C-A1-03-043",
+        "relation": "つなぐ前の端末の検査"
+      },
+      {
+        "id": "C-A1-03-046",
+        "relation": "リバースプロキシ方式の土台"
+      },
+      {
+        "id": "C-A1-19-068",
+        "relation": "VPN の通り道を作る『包む』技術"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST SP 800-113 Guide to SSL VPNs",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-113.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-043",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "検疫ネットワーク",
+    "oneLine": "社内のネットワークにつなごうとする PC を、まず隔離した区画（検疫ネットワーク）に入れて、パッチやウイルス対策の状態を調べ、合格した PC だけを社内のネットワークにつなぐ仕組み。",
+    "why": "①背景: 出張先から持ち帰った PC や、長く使っていなかった PC は、パッチが古かったりマルウェアに感染していたりする。そのまま社内につなぐと、感染が広がる。\n②流れの例: ①PC をつなぐと、まず検疫用に分けた区画に入る ②OS のパッチ・ウイルス対策ソフトの状態・セキュリティの設定を調べる ③合格なら業務用の区画につなぐ ④不合格なら、パッチ配布サーバにだけつながる「治療用」の区画に置き、直したら再検査する。\n③押さえどころ: 「つなぐ前に健康診断」をするのが検疫ネットワーク。端末の健全性を確かめてアクセスを決める NAC の一つの形。\n④混同: 検疫ネットワークは端末の状態を確かめる仕組み。MAC アドレスフィルタリングは登録した機器かどうかだけを見るので、健康状態は分からない。",
+    "links": [
+      {
+        "id": "C-A1-03-051",
+        "relation": "接続の認証に使う規格"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-044",
+        "point": "MAC アドレスフィルタリングは登録した機器かを見るだけ。検疫ネットワークはパッチや定義ファイルの状態まで調べる"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST SP 800-41 Rev. 1 Guidelines on Firewalls and Firewall Policy",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"
+      },
+      {
+        "title": "NEC「InfoCage PC検疫」",
+        "url": "https://jpn.nec.com/infocage/pc_quarantine/index.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-044",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "MAC アドレスフィルタリング",
+    "oneLine": "アクセスポイントやスイッチに、つないでよい機器の MAC アドレス（ネットワークの部品ごとに割り当てられた番号）を登録し、それ以外の機器をつながせない機能。",
+    "why": "①背景: 無線 LAN は電波が届けば誰でもつなごうとできる。登録した機器だけに絞れば、手軽に部外者を減らせる。\n②例: 会社のアクセスポイントに、社員の PC 30台の MAC アドレスを登録する。来客のスマホは登録されていないので、パスワードを知っていてもつながらない。\n③弱点: MAC アドレスは暗号化されずに電波に乗るので、盗聴すれば登録済みの番号が分かり、攻撃者が自分の機器の番号をそれに書き換えればつながってしまう。NIST SP 800-97 も、MAC アドレスは暗号化されないので通信を盗聴して番号を知るのは簡単だと書いている。\n④押さえどころ: MAC アドレスフィルタリングは補助的な対策で、それだけに頼らない。利用者の認証には IEEE 802.1X、通信の暗号化には WPA3 を使う。SSID（無線 LAN の名前）を知っている人だけを入れる、という考え方もアクセス制御にはならない。",
+    "links": [
+      {
+        "id": "C-A1-03-051",
+        "relation": "利用者を認証する仕組み"
+      },
+      {
+        "id": "C-A1-03-053",
+        "relation": "通信を暗号化する仕組み"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST SP 800-97 Establishing Wireless Robust Security Networks: A Guide to IEEE 802.11i",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-97.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-045",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "認証VLAN（認証の結果で VLAN を割り当てる）",
+    "oneLine": "PC を LAN につないだとき、まず利用者や端末を認証し、その結果に応じて入れる VLAN（スイッチの中で区切った論理的なネットワーク）を決める仕組み。",
+    "why": "①背景: フリーアドレスの職場では、同じ LAN ポートに日によって違う人がつなぐ。ポートごとに VLAN を固定する方法（スタティック VLAN）では、「この席につないだ人は幹部」とは決められない。\n②例: 幹部が空いている席のポートに PC をつなぐと、スイッチ（オーセンティケータ）が IEEE 802.1X で認証を求め、認証サーバ（RADIUS）が「幹部」と確かめると、幹部用の VLAN を割り当てる。その VLAN には幹部用のセグメントの IP アドレスが配られ、重要なサーバはそのセグメントからだけ受け付ける。一般の社員が同じポートにつなぐと、一般用の VLAN に入る。RFC 3580 は、認証の結果にもとづいてポートを特定の VLAN に置けること、RADIUS サーバが許可の応答の中で VLAN を指定することを書いている。\n③押さえどころ: 「どこにつないだか」ではなく「誰がつないだか」で入るネットワークが決まる。\n④混同: スタティック VLAN はポートごとに VLAN を固定で決める。検疫ネットワークは端末の健康状態（パッチなど）を確かめて入れる区画を決める仕組みで、利用者の身元で分けるのとは見るものが違う。",
+    "links": [
+      {
+        "id": "C-A1-03-051",
+        "relation": "認証の仕組み"
+      },
+      {
+        "id": "C-A1-03-043",
+        "relation": "端末の状態で区画を分ける仕組み"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-043",
+        "point": "検疫ネットワークは端末のパッチや定義ファイルの状態を見る。認証VLAN は利用者や端末の身元を認証して VLAN を決める"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 3580 IEEE 802.1X Remote Authentication Dial In User Service (RADIUS) Usage Guidelines",
+        "url": "https://www.rfc-editor.org/rfc/rfc3580"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-046",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "リバースプロキシ",
+    "oneLine": "インターネットからの要求を、公開する Web サーバの手前で代わりに受け取り、後ろのサーバへ中継する仕組み。利用者からは、リバースプロキシが Web サーバに見える。",
+    "why": "①背景: Web サーバを直接インターネットにさらすと、サーバの構成が知られ、攻撃を直接受ける。手前に受け付け役を置けば、後ろのサーバを隠し、まとめて守れる。\n②例: 利用者が https://www.example.jp にアクセスすると、リバースプロキシが受け取って TLS を終わらせ、要求を確かめてから、社内の複数のアプリサーバに振り分ける。WAF の機能や、認証（シングルサインオン）の機能をリバースプロキシに持たせることも多い。\n③押さえどころ: ふつうの（フォワード）プロキシは「社内の利用者の代わりに外のサイトへ出ていく」もの、リバースプロキシは「外からの要求を、サーバの代わりに受ける」もの。全部の通信が集まるので、そこが止まると後ろの全サービスが止まる（単一障害点）ため、冗長化する。\n④混同: CDN は、世界中にある多くのサーバに内容の写しを置き、利用者に近いサーバから配る仕組み。",
+    "links": [
+      {
+        "id": "C-A1-03-062",
+        "relation": "リバースプロキシに持たせることが多い機能"
+      },
+      {
+        "id": "C-A1-03-022",
+        "relation": "リバースプロキシ方式のシングルサインオン"
+      },
+      {
+        "id": "C-A1-03-047",
+        "relation": "CDN などによる DDoS 対策"
+      },
+      {
+        "id": "C-A1-19-020",
+        "relation": "利用者の側に置くプロキシとの比べ方"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-042",
+        "point": "リバースプロキシ方式の SSL-VPN は、外の利用者に社内の Web アプリを中継する使い方。リバースプロキシそのものは公開サーバの手前で要求を受ける仕組み"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 9110 HTTP Semantics（3.7 Intermediaries）",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110"
+      },
+      {
+        "title": "NIST SP 800-44 Version 2 Guidelines on Securing Public Web Servers（8.2.5 Reverse Proxies）",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-44ver2.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-047",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "DDoS 対策（CDN，スクラビングセンター，Anycast，レート制限）",
+    "oneLine": "大量の通信でサービスを止める DDoS 攻撃に、通信を広く分散して受け止める（CDN・Anycast）、悪い通信だけを取り除く（スクラビングセンター）、量を絞る（レート制限）といった方法で備えること。",
+    "why": "①背景: 自社の回線やサーバの能力を超える量の通信が来ると、自社の中の対策だけでは受け止めきれない。回線そのものが埋まれば、ファイアウォールの手前で止まってしまう。\n②方法の例: ・CDN（Content Delivery Network）: 世界中のサーバに内容を置いて配り、攻撃の通信も分散して吸収する（CISA の資料は、CDN の利用を DDoS の緩和策に挙げている）・Anycast: 同じ IP アドレスを複数のデータセンターで受け、要求を近いデータセンターに振り分ける。攻撃の通信も各地に分散される ・スクラビングセンター: 通信をいったん遠くの専用のデータセンターに通し、攻撃の通信を洗い落として（scrub）、正常な通信だけを返す ・レート制限: 1つの送信元から一定時間に受ける要求の数に上限を設ける（CISA の資料はファイアウォールでのレート制限を挙げている）。\n③押さえどころ: 回線を埋めるほどの攻撃は、自社の外（通信事業者やクラウドの防御サービス）で止める必要がある。\n④混同: レート制限は DDoS 対策にも Bot 対策にも使う。IPS は攻撃のパターンを見て止める装置で、通信の量そのものを吸収する仕組みではない。",
+    "links": [
+      {
+        "id": "C-A1-03-046",
+        "relation": "CDN の土台"
+      },
+      {
+        "id": "C-A1-01-046",
+        "relation": "防ぎたい攻撃"
+      },
+      {
+        "id": "C-A1-01-047",
+        "relation": "増幅して届く攻撃"
+      },
+      {
+        "id": "C-A1-16-001",
+        "relation": "通信を分散して受け止める配信の仕組み"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "Understanding and Responding to DDoS Attacks（CISA）",
+        "url": "https://www.cisa.gov/sites/default/files/publications/understanding-and-responding-to-ddos-attacks_508c.pdf"
+      },
+      {
+        "title": "What is an Anycast network?（Cloudflare Learning Center）",
+        "url": "https://www.cloudflare.com/learning/cdn/glossary/anycast-network/"
+      },
+      {
+        "title": "What is DDoS mitigation?（Cloudflare Learning Center）",
+        "url": "https://www.cloudflare.com/learning/ddos/ddos-mitigation/"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-048",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "TLS（TLS 1.2，TLS 1.3，暗号スイート，SSL 及び TLS 1.0／1.1 の廃止）",
+    "oneLine": "Web やメールの通信を暗号化し、相手のサーバが本物かを確かめる手順（プロトコル）。TLS は Transport Layer Security の略。古い SSL や TLS 1.0・1.1 は弱点があるため使用をやめ、TLS 1.2 か 1.3 を使う。",
+    "why": "①背景: 通信の途中で盗み見られたり、書き換えられたり、偽のサーバにつながされたりするのを防ぐ。\n②流れの例: ①ブラウザとサーバが、使う暗号の組合せ（暗号スイート）を決め、鍵交換で共通鍵を作る ②サーバはサーバ証明書を見せ、ブラウザは認証局の署名をたどって本物か確かめる ③以後の通信は共通鍵で暗号化し、改ざんも検出する。必要ならクライアント証明書で利用者側も認証する（証明書は IC カードに入れて持ち歩くこともできる）。\n③TLS 1.3 の変化（RFC 8446）: 静的な RSA や DH による鍵交換をやめ、公開鍵による鍵交換はすべて前方秘匿性を持つものだけになった。暗号スイートは、記録を守る AEAD（認証付き暗号）の方式と、鍵の導出に使うハッシュの組で表すように変わった（鍵交換や認証の方式は別に決める）。ServerHello より後のハンドシェイクは暗号化される。\n④廃止: RFC 7568 は SSL 3.0 を、RFC 8996 は TLS 1.0 と 1.1 を「使ってはならない」とした。古い版に戻させるダウングレード攻撃にも注意する。",
+    "links": [
+      {
+        "id": "C-A1-03-074",
+        "relation": "サーバ証明書を保証する仕組み"
+      },
+      {
+        "id": "C-A1-19-037",
+        "relation": "TLS の上で動く Web の通信"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-049",
+        "point": "IPsec はネットワーク層で IP パケットを守る。TLS はトランスポート層の上でアプリの通信を守る"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 8446 The Transport Layer Security (TLS) Protocol Version 1.3",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446"
+      },
+      {
+        "title": "RFC 8996 Deprecating TLS 1.0 and TLS 1.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc8996"
+      },
+      {
+        "title": "RFC 7568 Deprecating Secure Sockets Layer Version 3.0",
+        "url": "https://www.rfc-editor.org/rfc/rfc7568"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-049",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "IPsec（ESP，AH，IKE）",
+    "oneLine": "IP パケットを、ネットワーク層で暗号化したり改ざんを検出したりする仕組み。暗号化と認証をする ESP、認証だけをする AH、鍵を交換する IKE からなる。",
+    "why": "①背景: TLS はアプリごとに対応が要るが、IPsec はネットワーク層で守るので、上で動くどのアプリの通信もまとめて守れる。拠点どうしを結ぶ VPN でよく使う。IPv4 でも IPv6 でも使える。\n②部品（RFC 4301 など）: ・ESP（Encapsulating Security Payload）: 中身の暗号化（秘匿）、出どころの認証、改ざんの検出、再送の防止 ・AH（Authentication Header）: 認証と改ざんの検出だけで、暗号化はしない。IP ヘッダの一部まで守る ・IKE（Internet Key Exchange。今は IKEv2）: 通信の前に相手を認証し、使う鍵を決める。\n③モード: ・トランスポートモード: 元の IP ヘッダはそのままで、中身だけを守る（端末どうし）・トンネルモード: 元の IP パケットを丸ごと包んで新しい IP ヘッダを付ける（拠点の VPN 装置どうし）。ネットワーク層のパケットを IP パケットで包んでトンネルを作れる。\n④混同: L2TP は PPP のフレームを運ぶトンネルで、暗号化は持たない（IPsec と組み合わせる）。TLS はトランスポート層の上、SSH はアプリの遠隔操作を守る。",
+    "links": [
+      {
+        "id": "C-A1-03-042",
+        "relation": "IPsec でよく作る VPN"
+      },
+      {
+        "id": "C-A1-03-048",
+        "relation": "上の層で守る仕組み"
+      },
+      {
+        "id": "C-A1-03-068",
+        "relation": "IKE で使う鍵交換"
+      },
+      {
+        "id": "C-A1-19-068",
+        "relation": "トンネルモードで使う『包む』技術"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-048",
+        "point": "TLS はアプリの通信を守る。IPsec はネットワーク層で IP パケットを守る"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 4301 Security Architecture for the Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc4301"
+      },
+      {
+        "title": "RFC 4302 IP Authentication Header",
+        "url": "https://www.rfc-editor.org/rfc/rfc4302"
+      },
+      {
+        "title": "RFC 4303 IP Encapsulating Security Payload (ESP)",
+        "url": "https://www.rfc-editor.org/rfc/rfc4303"
+      },
+      {
+        "title": "RFC 7296 Internet Key Exchange Protocol Version 2 (IKEv2)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7296"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-050",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "QUIC",
+    "oneLine": "UDP の上で動き、TLS 1.3 の暗号化を最初から組み込んだ通信の手順。HTTP/3 の土台に使われる。",
+    "why": "①背景: TCP の上で TLS を使うと、TCP の接続を作るやり取りと、TLS のやり取りを順に行うので、つながるまでに時間がかかる。また、1つのパケットが失われると、同じ接続の他のデータも待たされる。\n②例: QUIC は UDP の上で、接続の確立と暗号化の鍵交換を同時に行う。1つの接続の中に複数の流れ（ストリーム）を持ち、1つが詰まっても他は進む。スマホが Wi-Fi から携帯の回線に切り替わっても、接続を続けやすい。\n③根拠: RFC 9000 は QUIC を「UDP を使った、多重化された安全なトランスポート」と定め、RFC 9001 は QUIC を守るのに TLS をどう使うかを定めている。\n④押さえどころ: QUIC はヘッダの多くまで暗号化するので、途中の機器（ファイアウォールや IDS）から中身が見えにくい。組織のファイアウォールで UDP 443 番を止めると、ブラウザは TCP の HTTPS に戻ることが多い。",
+    "links": [
+      {
+        "id": "C-A1-03-048",
+        "relation": "組み込んでいる暗号化"
+      },
+      {
+        "id": "C-A1-19-034",
+        "relation": "同じ仕組みをネットワークの面から見たカード"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "RFC 9000 QUIC: A UDP-Based Multiplexed and Secure Transport",
+        "url": "https://www.rfc-editor.org/rfc/rfc9000"
+      },
+      {
+        "title": "RFC 9001 Using TLS to Secure QUIC",
+        "url": "https://www.rfc-editor.org/rfc/rfc9001"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-051",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "IEEE 802.1X（サプリカント・オーセンティケータ・認証サーバ）",
+    "oneLine": "LAN や無線 LAN に機器がつながるときに、利用者や機器を認証し、認証できたものだけを通す仕組みの規格。認証を求める側（サプリカント）、中継役の機器（オーセンティケータ）、判断する認証サーバの3者で動く。",
+    "why": "①背景: スイッチのポートに LAN ケーブルを挿す、無線 LAN の電波に入る、それだけで社内のネットワークに入れてしまうのを防ぎたい。\n②3者の役割（RFC 3580）: ・サプリカント: 認証を求めるクライアント側（PC の OS に入ったソフトなど）・オーセンティケータ: サプリカントに認証を求める側で、アクセスポイントやスイッチ。サプリカントの認証情報を受け取って認証サーバに送り、結果に従ってポートを開け閉めする。認証サーバとの間では RADIUS のクライアントとして動く ・認証サーバ: 認証を判断する（ふつうは RADIUS サーバ）。\n③例: 社員の PC（サプリカント）が社内の無線 LAN のアクセスポイント（オーセンティケータ）につなぐと、EAP という手順で証明書やパスワードを送る。アクセスポイントはそれを RADIUS で認証サーバに中継し、許可が出たら通信を通す。\n④混同: 802.1X は「認証の枠組み」で、実際の認証の方法は EAP の種類（EAP-TLS など）で決まる。無線 LAN の暗号化そのものは WPA2・WPA3 が担う。",
+    "links": [
+      {
+        "id": "C-A1-03-052",
+        "relation": "使う認証の方法"
+      },
+      {
+        "id": "C-A1-03-053",
+        "relation": "802.1X を使う Enterprise の方式"
+      },
+      {
+        "id": "C-A1-03-045",
+        "relation": "認証の結果で VLAN を決める使い方"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "RFC 3580 IEEE 802.1X Remote Authentication Dial In User Service (RADIUS) Usage Guidelines",
+        "url": "https://www.rfc-editor.org/rfc/rfc3580"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-052",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "EAP（Extensible Authentication Protocol）と EAP-TLS",
+    "oneLine": "EAP は、色々な認証の方法を差し込んで使える「認証の入れ物」の手順。EAP-TLS はその中の1つで、クライアントと認証サーバがお互いにデジタル証明書を見せ合って認証する方法。",
+    "why": "①背景: 認証の方法（パスワード・証明書・SIM カードなど）ごとに通信の仕組みを作り直すのは大変。共通の入れ物を決めておけば、中身の方法だけを替えられる。\n②例: IEEE 802.1X で無線 LAN につなぐとき、PC とアクセスポイントの間は EAP（EAPOL）、アクセスポイントと RADIUS サーバの間は RADIUS の中に EAP を入れて運ぶ。EAP-TLS なら、PC は自分のクライアント証明書を、認証サーバはサーバ証明書を見せ、お互いに本物か確かめる（相互認証）。\n③根拠: RFC 3748 は EAP を、複数の認証方法を使える認証の枠組みとする。RFC 5216 は、TLS が相互認証などを提供することを使って、証明書に基づく相互認証を行う EAP-TLS を定めている。\n④押さえどころ: EAP-TLS はパスワードを使わないので、パスワードの漏えいや推測に強いが、全端末に証明書を配る手間がかかる。EAP そのものは暗号化の方式ではない。",
+    "links": [
+      {
+        "id": "C-A1-03-051",
+        "relation": "EAP を使う枠組み"
+      },
+      {
+        "id": "C-A1-03-074",
+        "relation": "証明書を発行する仕組み"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "RFC 3748 Extensible Authentication Protocol (EAP)",
+        "url": "https://www.rfc-editor.org/rfc/rfc3748"
+      },
+      {
+        "title": "RFC 5216 The EAP-TLS Authentication Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc5216"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-053",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "WPA3（Personal，Enterprise，Enhanced Open）",
+    "oneLine": "無線 LAN の通信を暗号化して守る、Wi-Fi Alliance（無線 LAN の業界団体）の規格。家庭向けの Personal、組織向けで IEEE 802.1X の認証を使う Enterprise があり、合言葉なしで暗号化する Enhanced Open も同じ時期に発表された。",
+    "why": "①背景: WEP は短時間で破られ、WPA2 パーソナルも合言葉が弱いと推測されたり、知っている人に解読されたりする。2018年に WPA3 と Enhanced Open が発表された。\n②種類: ・WPA3-Personal: 合言葉を使うが、総務省の手引きによれば、キーが漏えいしても直ちに通信内容が盗まれることはなく、弱いキーのときの安全性も WPA2 パーソナルより改良された ・WPA3-Enterprise: IEEE 802.1X で利用者を認証し、利用者ごとに動的に配られる鍵で暗号化する ・Wi-Fi CERTIFIED Enhanced Open: 合言葉なしで接続でき、端末ごとに個別の暗号鍵で通信を秘匿する。不特定多数に提供する公衆 Wi-Fi 向け。仕組みは RFC 8110 の OWE（Opportunistic Wireless Encryption: 認証しない暗号化）にもとづく。\n③押さえどころ: Enhanced Open は「暗号化はするが、相手の認証はしない」。偽のアクセスポイントかどうかは見分けられない。\n④混同: SSID は無線 LAN の名前で、鍵ではない。EAP は認証の手順、RADIUS は認証サーバとの通信で、どちらも暗号化の規格ではない。",
+    "links": [
+      {
+        "id": "C-A1-03-051",
+        "relation": "Enterprise が使う認証"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-027",
+        "point": "FIDO2 や WebAuthn は Web へのログインの規格。Enhanced Open は無線 LAN の通信を暗号化する規格"
+      }
+    ],
+    "sources": [
+      {
+        "title": "公衆Wi-Fi提供者向け セキュリティ対策の手引き（令和7年2月版。総務省）",
+        "url": "https://www.soumu.go.jp/main_content/000990289.pdf"
+      },
+      {
+        "title": "RFC 8110 Opportunistic Wireless Encryption",
+        "url": "https://www.rfc-editor.org/rfc/rfc8110"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-054",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "送信ドメイン認証と SPF",
+    "oneLine": "送信ドメイン認証は、メールの送信元のドメイン名が偽られていないかを、受け取る側で確かめる技術の総称。SPF（Sender Policy Framework）は、ドメインの持ち主が「このドメインのメールを送ってよいサーバの IP アドレス」を DNS に登録し、受け取る側が送ってきたサーバの IP アドレスと照らし合わせる方式。",
+    "why": "①背景: メールの送信元アドレスは簡単に偽れるので、銀行や取引先をかたる偽メールが届く。送信元のドメインが本物かを確かめたい。\n②例: example.co.jp の持ち主は、DNS に「v=spf1 ip4:192.0.2.10 -all」（192.0.2.10 のサーバだけが送ってよい）という SPF レコードを登録する。受け取るメールサーバは、送信者のドメインの SPF レコードを DNS で引き、実際に送ってきた IP アドレスが 192.0.2.10 かを確かめる。\n③根拠: 総務省の資料は、SPF を「送信者のメールアドレスのドメイン名と送信元の IP アドレスが、送信側の管理者が設定したものと一致するか」を確かめる技術とし、送信側は DNS サーバに SPF レコードを登録するだけなので導入が比較的容易だとしている。\n④弱点と混同: メールを転送すると、送ってくるサーバが変わり、SPF が失敗しやすい。電子署名で確かめるのは DKIM、両者の結果を使って失敗時の扱いを決めるのが DMARC。",
+    "links": [
+      {
+        "id": "C-A1-03-055",
+        "relation": "電子署名で確かめる方式"
+      },
+      {
+        "id": "C-A1-03-056",
+        "relation": "結果をもとに扱いを決める仕組み"
+      },
+      {
+        "id": "C-A1-01-044",
+        "relation": "防ぎたいなりすましメール"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-055",
+        "point": "DKIM は送信側が付けた署名を公開鍵で確かめる。SPF は送ってきたサーバの IP アドレスを DNS の登録と照らす"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 7208 Sender Policy Framework (SPF)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7208"
+      },
+      {
+        "title": "特定電子メール等による電子メールの送受信上の支障の防止に資する技術の研究開発及び電子メール通信役務を提供する電気通信事業者によるその導入の状況（令和元年7月 総務省）",
+        "url": "https://www.soumu.go.jp/main_content/000631883.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-055",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "DKIM（DomainKeys Identified Mail）",
+    "oneLine": "送信側のメールサーバがメールに電子署名を付け、受信側がその署名を、DNS に公開された公開鍵で確かめる送信ドメイン認証の方式。",
+    "why": "①背景: SPF は送ってきたサーバの IP アドレスを見るので、転送されると失敗しやすい。メールそのものに署名を付ければ、経路が変わっても確かめられ、本文の改ざんにも気づける。\n②例（総務省の資料）: 送信側は、自分のドメインの公開鍵を DNS に登録する。送信メールサーバは、メールを送るときに1通ずつ秘密鍵で署名を作り、関連の情報とともにメールのヘッダーに付ける。受信側は、ヘッダーから情報を取り出して DNS から公開鍵を取り、署名を確かめる。\n③押さえどころ: 総務省の資料は、DKIM は転送で配送経路が変わっても署名が崩れない限り正しく認証でき、本文の改ざんも検知できる一方、鍵の作成・管理などで SPF より導入の手間が大きいとしている。\n④混同: DKIM の署名はメールサーバ（ドメイン）単位で付ける。利用者ごとに付けて相手の人まで守るのは S/MIME の署名。",
+    "links": [
+      {
+        "id": "C-A1-03-054",
+        "relation": "IP アドレスで確かめる方式"
+      },
+      {
+        "id": "C-A1-03-056",
+        "relation": "DKIM の結果を使う仕組み"
+      },
+      {
+        "id": "C-A1-03-013",
+        "relation": "DKIM が使う署名"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-054",
+        "point": "SPF は送信元の IP アドレスを DNS の登録と照らす。DKIM はヘッダーの電子署名を公開鍵で確かめる"
+      },
+      {
+        "id": "C-A1-03-059",
+        "point": "S/MIME の署名は利用者が付ける。DKIM の署名は送信側のメールサーバがドメインとして付ける"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 6376 DomainKeys Identified Mail (DKIM) Signatures",
+        "url": "https://www.rfc-editor.org/rfc/rfc6376"
+      },
+      {
+        "title": "特定電子メール等による電子メールの送受信上の支障の防止に資する技術の研究開発及び電子メール通信役務を提供する電気通信事業者によるその導入の状況（令和元年7月 総務省）",
+        "url": "https://www.soumu.go.jp/main_content/000631883.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-056",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "DMARC（ポリシー（none，quarantine，reject），集約レポート）",
+    "oneLine": "SPF と DKIM の結果を使い、認証に失敗したメールを受信側がどう扱うかを、送信側のドメインの持ち主が DNS で宣言する仕組み。結果の報告を受信側から送ってもらうこともできる。DMARC は Domain-based Message Authentication, Reporting, and Conformance の略。",
+    "why": "①背景: SPF や DKIM で失敗しても、受け取る側が「とりあえず届ける」と、なりすましは止まらない。送信側が「失敗したら捨ててほしい」と伝えられる仕組みが要る。\n②ポリシー（RFC 7489）: ・none: 特に何もしなくてよい（まず様子を見る段階）・quarantine: 失敗したメールを疑わしいものとして扱ってほしい（迷惑メールのフォルダに入れるなど）・reject: 失敗したメールを受け取らないでほしい。\n③レポート: 受信側は、認証の結果をまとめた集約レポートを、送信側が指定した宛先へ定期的に送る。送信側はそれを見て、自分の正規のメールが失敗していないかを確かめ、none→quarantine→reject と段階的に強める。\n④押さえどころ: DMARC は、メールの見た目の送信者（ヘッダーの From）のドメインと、SPF・DKIM で確かめたドメインが一致することも求める（アライメント）。DMARC 自体は新しい認証の方式ではなく、SPF と DKIM の結果をまとめて扱いを決める仕組み。",
+    "links": [
+      {
+        "id": "C-A1-03-054",
+        "relation": "DMARC が使う結果"
+      },
+      {
+        "id": "C-A1-03-055",
+        "relation": "DMARC が使う結果"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-054",
+        "point": "SPF は送信元の IP アドレスを確かめる方式。DMARC は SPF・DKIM が失敗したときの扱いを送信側が宣言する仕組み"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 7489 Domain-based Message Authentication, Reporting, and Conformance (DMARC)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7489"
+      },
+      {
+        "title": "特定電子メール等による電子メールの送受信上の支障の防止に資する技術の研究開発及び電子メール通信役務を提供する電気通信事業者によるその導入の状況（令和元年7月 総務省）",
+        "url": "https://www.soumu.go.jp/main_content/000631883.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-057",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "SMTP-AUTH とサブミッションポート（587 番）",
+    "oneLine": "SMTP-AUTH は、メールソフトがメールサーバにメールを出すときに、利用者 ID とパスワードなどで利用者を認証する SMTP の拡張。認証を必須にしたメール投稿用の受付口が、サブミッションポート（587 番）。",
+    "why": "①背景: もともとの SMTP は送る人を確かめないので、誰でもメールサーバを使って迷惑メールを出せた。\n②例: メールソフトは、ISP のメールサーバの 587 番につなぎ、AUTH コマンドで ID とパスワードを送って認証を受けてから送信する（RFC 4954）。587 番は「投稿（submission）」専用で、認証が必須（RFC 6409・RFC 5068）。25 番はサーバどうしの配送に使う。\n③押さえどころ: 総務省の資料は、OP25B に関連して投稿用の 587 番（または 465 番）を使い、その提供には SMTP AUTH が必須だとしている。認証の ID とパスワードが平文で流れないよう、TLS と組み合わせる。\n④混同: POP before SMTP は、受信（POP）で認証した IP アドレスからの送信を一定時間許す古い方式で、同じ IP アドレスを使う他の人も送れてしまう弱点がある。SMTP-AUTH は送信そのもので認証する。",
+    "links": [
+      {
+        "id": "C-A1-03-058",
+        "relation": "587 番を使う理由になる対策"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-058",
+        "point": "OP25B は ISP が 25 番への外向きの通信を止めること。SMTP-AUTH は送信のときに利用者を認証すること"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 4954 SMTP Service Extension for Authentication",
+        "url": "https://www.rfc-editor.org/rfc/rfc4954"
+      },
+      {
+        "title": "RFC 6409 Message Submission for Mail",
+        "url": "https://www.rfc-editor.org/rfc/rfc6409"
+      },
+      {
+        "title": "特定電子メール等による電子メールの送受信上の支障の防止に資する技術の研究開発及び電子メール通信役務を提供する電気通信事業者によるその導入の状況（令和元年7月 総務省）",
+        "url": "https://www.soumu.go.jp/main_content/000631883.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-058",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "OP25B",
+    "oneLine": "ISP が、自分の管理する動的 IP アドレスの機器から、外部のメールサーバの 25 番ポートへ直接送られる通信を止める対策。OP25B は Outbound Port 25 Blocking（外向きの 25 番ポートの遮断）の略。",
+    "why": "①背景: 迷惑メールの送信者は、ISP のメールサーバの対策をすり抜けるため、ボットに感染した家庭の PC など（動的 IP アドレス）から、相手のメールサーバの 25 番に直接メールを送る。\n②しくみ（総務省の資料）: メールの配送は相手のメールサーバの 25 番ポートに向けて行われる。OP25B は、ISP のメールサーバ以外の、動的 IP アドレスを持つ機器から 25 番ポートに向けた通信を遮断する。こうすれば、ISP の管理下から外へ直接出る迷惑メールを止められる。\n③副作用と対処: 正当な利用者も、他の ISP や会社のメールサーバに 25 番で送れなくなる。そこで、認証が必須の投稿用ポート 587 番（または 465 番）と SMTP AUTH を使ってもらう。\n④混同: OP25B は「自分の管理下から外へ出る」迷惑メールを止める（出口の対策）。外から届く迷惑メールを見分けるのは、受信側の送信ドメイン認証（SPF・DKIM・DMARC）。",
+    "links": [
+      {
+        "id": "C-A1-03-057",
+        "relation": "代わりに使う送信の方法"
+      },
+      {
+        "id": "C-A1-03-054",
+        "relation": "受信側で偽の送信元を見分ける"
+      },
+      {
+        "id": "C-A1-01-041",
+        "relation": "迷惑メールに悪用される中継"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-054",
+        "point": "SPF は受信側で送信元の IP アドレスを確かめる。OP25B は ISP が外向きの 25 番への通信を止める"
+      }
+    ],
+    "sources": [
+      {
+        "title": "特定電子メール等による電子メールの送受信上の支障の防止に資する技術の研究開発及び電子メール通信役務を提供する電気通信事業者によるその導入の状況（令和元年7月 総務省）",
+        "url": "https://www.soumu.go.jp/main_content/000631883.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-059",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "S/MIME（Secure MIME）と PGP",
+    "oneLine": "メールそのものを、利用者ごとの鍵で暗号化したり、電子署名を付けたりする方式。S/MIME は認証局が発行した証明書で公開鍵を保証し、PGP は利用者どうしが互いの鍵を信頼し合う方式（信頼の輪）で保証する。",
+    "why": "①背景: TLS で守れるのは通信の途中だけで、メールサーバに着いたメールは読める。送った人から受け取る人まで（エンドツーエンド）守るには、メールそのものを暗号化する。\n②例: A さんが B さんに S/MIME で暗号化メールを送るときは、B さんのメールアドレスの証明書に入った公開鍵で暗号化する。B さんは自分の秘密鍵で読む。署名を付けるときは、A さんの秘密鍵で署名し、B さんは A さんの証明書の公開鍵で確かめる。\n③根拠: RFC 8551 は、S/MIME の電子署名で認証・完全性・否認防止、暗号化で秘匿性が得られるとしている。PGP は OpenPGP（RFC 9580）として標準化されている。\n④押さえどころ: 公開鍵を用意する単位は、S/MIME も PGP もメールアドレス（利用者）ごと。SMTP over TLS はメールサーバごと。",
+    "links": [
+      {
+        "id": "C-A1-03-074",
+        "relation": "S/MIME の証明書を発行する仕組み"
+      },
+      {
+        "id": "C-A1-03-013",
+        "relation": "付ける署名"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-055",
+        "point": "DKIM はメールサーバがドメインとして付ける署名。S/MIME の署名は送った本人が付ける"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 8551 Secure/Multipurpose Internet Mail Extensions (S/MIME) Version 4.0 Message Specification",
+        "url": "https://www.rfc-editor.org/rfc/rfc8551"
+      },
+      {
+        "title": "RFC 9580 OpenPGP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9580"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-060",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "SSH",
+    "oneLine": "遠くのコンピュータに、通信を暗号化し、利用者を認証して、安全にログインして操作するための手順。SSH は Secure Shell の略。",
+    "why": "①背景: 昔の TELNET（ポート 23）は、パスワードもコマンドも暗号化せずに送るので、途中で盗み見られた。\n②例: 管理者は、自分の PC からサーバの 22 番ポートに SSH でつなぐ。最初にサーバの公開鍵（ホスト鍵）で相手のサーバが本物かを確かめ、通信を暗号化し、利用者はパスワードか、より安全な公開鍵の認証でログインする。ファイルの転送（SFTP）や、通信の転送（ポートフォワーディング）にも使う。\n③根拠: RFC 4251 は、SSH を「安全でないネットワークの上で、安全な遠隔ログインやその他の安全なネットワークサービスを行うためのプロトコル」と定めている。\n④混同: SSH は遠隔の操作（ログイン）を守る。LDAP はディレクトリへの問合せ、RADIUS はネットワークの接続の認証、L2TP はトンネルを作るだけで暗号化は持たない。",
+    "links": [
+      {
+        "id": "C-A1-03-048",
+        "relation": "アプリの通信を守る別の仕組み"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-048",
+        "point": "TLS は主に Web やメールなどのアプリの通信を守る。SSH は遠隔ログインとその上の操作を守る"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 4251 The Secure Shell (SSH) Protocol Architecture",
+        "url": "https://www.rfc-editor.org/rfc/rfc4251"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-061",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "統合脅威管理（UTM）",
+    "oneLine": "ファイアウォール・ウイルス対策・侵入防止・URL フィルタリングなど、複数のセキュリティの機能を1台の装置にまとめた製品。UTM は Unified Threat Management の略。",
+    "why": "①背景: 小さな会社で、機能ごとに別々の装置を買って設定・管理するのは、お金も人手も足りない。\n②例: 社員 30 人の事務所で、インターネットとの境目に UTM を1台置き、ファイアウォール・ゲートウェイでのウイルス検査・迷惑メールの除去・IPS・危ないサイトへの接続の遮断を、1つの管理画面で設定する。\n③根拠: NIST SP 800-41 Rev.1 は、典型的な UTM が、ファイアウォール・マルウェアの検出と除去・不審な探りの検知と遮断などを持つとし、1台にまとめると管理が簡単になる一方で、必要な機能をすべて備え、処理の能力が足りる必要があると書いている。\n④押さえどころ: 機能を全部有効にすると処理が重くなり、通信が遅くなる。1台に頼るので、故障するとすべての機能が止まる（単一障害点）。",
+    "links": [
+      {
+        "id": "C-A1-03-040",
+        "relation": "UTM の中心の機能"
+      },
+      {
+        "id": "C-A1-03-041",
+        "relation": "UTM に含まれる機能"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-062",
+        "point": "WAF は Web アプリへの攻撃を見る専用の製品。UTM は複数の機能を1台にまとめた製品"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST SP 800-41 Rev. 1 Guidelines on Firewalls and Firewall Policy",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-062",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "WAF（Web Application Firewall）",
+    "oneLine": "Web サーバの手前に置き、HTTP の通信の中身を調べて、SQL インジェクションやクロスサイトスクリプティングのような Web アプリへの攻撃を止める装置やサービス。",
+    "why": "①背景: Web アプリの脆弱性は、すぐに作り直せないことがある。ファイアウォールは 443 番を通すので、その中の攻撃までは見ない。アプリの手前で中身を見て止める仕組みが要る。\n②例: 検索欄に「' OR 1=1 --」のような SQL の命令が入ったリクエストを見つけたら、アプリに届く前に止める。脆弱性が見つかってから修正が終わるまでの間、その攻撃だけを止める規則を足す（応急の対策）。\n③根拠: IPA の「Web Application Firewall 読本」は WAF の概要と導入のポイントをまとめている。NIST SP 800-41 Rev.1 は、Web サーバの前に置く専用のアプリケーションファイアウォールが、HTTP を悪用する多くの攻撃を検知できるとしている。\n④注意: 規則が厳しすぎると、正当なリクエスト（数式に「<」を含む入力など）を攻撃と誤って止める（偽陽性）。逆に、リクエストを分割したり、WAF が調べない独自のフィールドに攻撃を埋め込んだりされると見逃す（偽陰性）。WAF は脆弱性そのものを直すものではない。",
+    "links": [
+      {
+        "id": "C-A1-03-046",
+        "relation": "WAF を置く場所"
+      },
+      {
+        "id": "C-A1-03-063",
+        "relation": "検査の名簿の種類"
+      },
+      {
+        "id": "C-A1-01-031",
+        "relation": "止めたい攻撃"
+      },
+      {
+        "id": "C-A1-01-034",
+        "relation": "止めたい攻撃"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-040",
+        "point": "ファイアウォールはアドレスとポートで判断する。WAF は HTTP の中身を見て Web アプリへの攻撃を止める"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Web Application Firewall 読本 改訂第2版（IPA）",
+        "url": "https://www.ipa.go.jp/files/000017312.pdf"
+      },
+      {
+        "title": "NIST SP 800-41 Rev. 1 Guidelines on Firewalls and Firewall Policy",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-063",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "許可リスト（アローリスト／パスリスト）と拒否リスト（ブロックリスト）",
+    "oneLine": "許可リストは「載っているものだけ通し、ほかは全部止める」名簿。拒否リストは「載っているものだけ止め、ほかは通す」名簿。以前はホワイトリスト・ブラックリストと呼んだ。",
+    "why": "①背景: 通信・プログラム・メールの送り主などを、通すか止めるかを決める基準が要る。名簿の作り方で、守りの強さと手間が逆になる。\n②例: ・許可リスト: 社内の PC で動いてよいプログラムを20本だけ登録し、それ以外は起動させない。未知のマルウェアも登録されていないので動かない。ただし業務で新しいソフトを使うたびに登録が要る ・拒否リスト: 既に知られている悪いサイトの URL を名簿にして、そこへのアクセスだけを止める。手間は少ないが、名簿にまだ載っていない新しい悪いサイトは通ってしまう。IPA の WAF の資料は、攻撃の検出パターンである「ブラックリスト」による検査に加えて、正常な通信を定義した「ホワイトリスト」による検査もできることを WAF の特徴に挙げている。NIST SP 800-83 は、マルウェア対策の一つにアプリケーションの許可リスト（application whitelisting）を挙げている。\n③押さえどころ: 許可リストは守りが固いが運用の手間が大きい。拒否リストは手軽だが、未知のものに弱い。\n④混同: IPA の WAF の資料のように、古い資料はホワイトリスト・ブラックリストと呼んでいる。科目A-1 のシラバス案は、許可リスト（アローリスト／パスリスト）・拒否リスト（ブロックリスト）の名で挙げている。呼び名が違うだけで中身は同じ。",
+    "links": [
+      {
+        "id": "C-A1-03-062",
+        "relation": "両方の検査を使う機器"
+      },
+      {
+        "id": "C-A1-03-040",
+        "relation": "許可した通信だけ通すフィルタ"
+      },
+      {
+        "id": "C-A1-03-029",
+        "relation": "拒否リストで捕まえられない未知のマルウェア"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "IPA Web Application Firewall 読本 改訂第2版",
+        "url": "https://www.ipa.go.jp/files/000017312.pdf"
+      },
+      {
+        "title": "NIST SP 800-83 Rev.1 Guide to Malware Incident Prevention and Handling for Desktops and Laptops",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-83r1.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-064",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "CASB（Cloud Access Security Broker）",
+    "oneLine": "社員とクラウドサービスの間に入り、どのクラウドサービスが・誰に・どう使われているかを見える化し、規則に合わない使い方を止める仕組み。CASB は Cloud Access Security Broker（クラウドへのアクセスの安全を仲介する者）の略。",
+    "why": "①背景: 社員が会社の許可を得ずに個人のクラウドストレージやチャットを業務に使う（シャドー IT）と、情報がどこに置かれたか分からなくなる。\n②できることの例: ・プロキシやファイアウォールのログから、社員が使っている全部のクラウドサービスを一覧にし、許可していないサービスの利用者を見つける ・許可したサービスでも、機密のファイルを社外の人と共有しようとしたら止める（DLP）・不審なログインや大量のダウンロードを見つける。\n③根拠: Microsoft Defender for Cloud Apps は、CASB の基本の機能として、シャドー IT の発見、クラウドアプリの利用状況の見える化、アプリを使った脅威からの保護、情報の保護を挙げている。\n④混同: CASB は「使う側（クラウドを利用する組織）」が入れるもの。クラウドの事業者が自分のサービスに行う DDoS 対策や、データセンターの入退室の管理とは別物。クラウドの設定の誤りを見つけるのは CSPM。",
+    "links": [
+      {
+        "id": "C-A1-03-034",
+        "relation": "CASB が持つ情報保護の機能"
+      },
+      {
+        "id": "C-A1-03-065",
+        "relation": "CASB を含むサービスの形"
+      },
+      {
+        "id": "C-A1-01-013",
+        "relation": "見つけたいシャドー IT"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "Overview of Microsoft Defender for Cloud Apps（Microsoft Learn）",
+        "url": "https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-065",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "技術的管理策に関する技術・手法（情報システムの適正利用の管理）"
+    ],
+    "title": "SASE（Secure Access Service Edge）",
+    "oneLine": "ネットワークへの接続とセキュリティの機能（ZTNA・CASB・Web の通信の検査など）を、1つのクラウドのサービスにまとめて提供する形。SASE は Secure Access Service Edge の略で、「サッシー」と読む。",
+    "why": "①背景: テレワークやクラウドの利用が増えると、全部の通信をいったん本社のデータセンターに集めて検査するのは遠回りで遅い。利用者の近くのクラウドで、つなぐことと守ることを一緒に行いたい。\n②例: 自宅の社員の PC は、近くの SASE の拠点（クラウド）につなぐ。そこで利用者と端末を確かめ（ZTNA）、Web の通信を検査し、クラウドサービスの使い方を見張り（CASB）、許された社内システムやクラウドサービスへ届ける。本社や支店も同じ SASE につなぐ。\n③根拠: Cloudflare の説明では、SASE はネットワークの接続とネットワークのセキュリティの機能を、1つのクラウドの基盤にまとめる構成のモデルで、制御を企業のデータセンターではなくクラウドの端（エッジ）に置き、場所にかかわらず一貫した安全な接続を提供する。\n④混同: SASE は「形（つなぎ方と守り方をまとめたクラウドのサービス）」の名前。ZTNA や CASB はその中の部品。CSPM や CWPP は自社のクラウドの環境を守るもので、SASE の部品とは役割が違う。",
+    "links": [
+      {
+        "id": "C-A1-03-064",
+        "relation": "SASE に含まれる機能"
+      },
+      {
+        "id": "C-A1-03-042",
+        "relation": "SASE が置き換える従来の接続"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-064",
+        "point": "CASB はクラウドの利用を見える化・制御する1つの機能。SASE は接続とセキュリティの機能をまとめたサービスの形"
+      }
+    ],
+    "sources": [
+      {
+        "title": "What is SASE?（Cloudflare Learning Center）",
+        "url": "https://www.cloudflare.com/learning/access-management/what-is-sase/"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-066",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "共通鍵暗号方式と公開鍵暗号方式（RSA 暗号，DSA など）",
+    "oneLine": "共通鍵暗号方式は、暗号化と復号に同じ鍵を使う方式。公開鍵暗号方式は、誰に知られてもよい公開鍵と、本人だけが持つ秘密鍵のペアを使う方式で、片方で処理したものはもう片方でしか戻せない。",
+    "why": "①背景: 共通鍵暗号は速いが、鍵を相手に安全に渡す方法（鍵配送）が問題になる。また、相手ごとに別の鍵が要り、n 人が互いに通信すると n(n−1)/2 個の鍵が要る（100人なら 4,950 個）。公開鍵暗号なら、各人が鍵のペアを1組持てば済む（100人なら 100 組）。\n②使い方の例: ・秘密を送る: B さんの公開鍵で暗号化し、B さんだけが自分の秘密鍵で戻す ・署名: A さんが自分の秘密鍵で署名し、誰でも A さんの公開鍵で確かめる。RSA 暗号は大きな数の素因数分解が難しいことを、DSA は離散対数の問題が難しいことを安全の根拠にする。\n③押さえどころ: 公開鍵暗号は共通鍵暗号より何桁も遅いので、実際の通信では、鍵を渡すのに公開鍵暗号（や鍵交換）、本体の暗号化に共通鍵暗号を使う（ハイブリッド暗号）。NIST の FIPS 186-5 では、DSA は新しく署名を作るのには使わない方式になった（署名の検証は認める）。\n④混同: 公開鍵が本人のものかは、公開鍵暗号だけでは分からない。それを保証するのが PKI（認証局の証明書）。",
+    "links": [
+      {
+        "id": "C-A1-03-013",
+        "relation": "公開鍵暗号を使う署名"
+      },
+      {
+        "id": "C-A1-03-074",
+        "relation": "公開鍵の持ち主を保証する"
+      },
+      {
+        "id": "C-A1-03-072",
+        "relation": "共通鍵暗号の種類"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-013",
+        "point": "暗号化は相手の公開鍵で行い、署名は自分の秘密鍵で作る。鍵の向きが逆"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST FIPS 186-5 Digital Signature Standard (DSS)",
+        "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf"
+      },
+      {
+        "title": "RFC 8017 PKCS #1: RSA Cryptography Specifications Version 2.2",
+        "url": "https://www.rfc-editor.org/rfc/rfc8017"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-067",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "楕円曲線暗号と ECDSA（楕円曲線 DSA）",
+    "oneLine": "楕円曲線という数学の曲線の上の計算が難しいことを安全の根拠にした公開鍵暗号。RSA よりずっと短い鍵で同じ強さが得られる。ECDSA は、楕円曲線を使ったデジタル署名の方式。",
+    "why": "①背景: RSA の鍵は、強さを保つために長くなり続け、計算や通信の負担が大きい。スマホや IoT 機器では短い鍵で済む方式が望まれる。\n②例: NIST SP 800-57 の比べ方では、128 ビットの安全性に必要な鍵の長さは、RSA が 3,072 ビット、楕円曲線暗号は 256〜383 ビット。TLS のサーバ証明書の署名に ECDSA（例: P-256 という曲線）を使うと、RSA よりハンドシェイクのデータが小さくなる。\n③押さえどころ: ECDSA は署名の方式で、FIPS 186-5 が定めている。楕円曲線を鍵交換に使うのが ECDH。\n④混同: 楕円曲線暗号も、大きな量子コンピュータが実用化されると解読されうる（RSA と同じ）。これに備えるのが耐量子計算機暗号（PQC）。",
+    "links": [
+      {
+        "id": "C-A1-03-068",
+        "relation": "楕円曲線を使った鍵交換"
+      },
+      {
+        "id": "C-A1-03-070",
+        "relation": "鍵の長さと安全性の比べ方"
+      },
+      {
+        "id": "C-A1-03-079",
+        "relation": "量子コンピュータへの備え"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-079",
+        "point": "楕円曲線暗号は量子コンピュータで解読されうる。PQC は量子コンピュータでも安全と考えられる方式"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST SP 800-57 Part 1 Rev. 5 Recommendation for Key Management",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf"
+      },
+      {
+        "title": "NIST FIPS 186-5 Digital Signature Standard (DSS)",
+        "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-068",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "鍵共有と Diffie-Hellman（DH）鍵共有方式",
+    "oneLine": "通信の途中を見られていても、2人が公開の値をやり取りするだけで、同じ秘密の共通鍵を作り出せる方法。DH は Diffie-Hellman（考えた2人の名前）、ECDH は楕円曲線を使う DH。",
+    "why": "①背景: 共通鍵暗号を使うには、まず2人で同じ鍵を持つ必要がある。鍵そのものを送ると盗み見られる。送らずに、同じ鍵を「作り出す」方法がほしい。\n②たとえ: 2人が共通の絵の具（公開）に、それぞれ自分だけの秘密の色を混ぜて相手に送る。受け取った色に自分の秘密の色を混ぜると、2人とも同じ色になる。途中で見た人は、混ざった色から秘密の色を取り出せない（混ぜた色を分けるのが難しい、が離散対数の問題に当たる）。\n③押さえどころ: DH だけでは相手が本物か分からないので、途中の人がそれぞれとすり替わる中間者攻撃を受ける。署名や証明書と組み合わせて相手を確かめる。毎回使い捨ての値で行う DH（DHE・ECDHE）は前方秘匿性を持つ。NIST SP 800-56A は離散対数にもとづく鍵の確立の方式を定めている。\n④混同: DH は鍵を「作り出す」方法で、データの暗号化や署名はしない。",
+    "links": [
+      {
+        "id": "C-A1-03-067",
+        "relation": "楕円曲線の土台"
+      },
+      {
+        "id": "C-A1-03-048",
+        "relation": "鍵交換に使う代表例"
+      },
+      {
+        "id": "C-A1-03-049",
+        "relation": "IKE での鍵交換"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST SP 800-56A Rev. 3 Pair-Wise Key-Establishment Schemes Using Discrete Logarithm Cryptography",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Ar3.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-069",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "鍵生成・鍵管理と鍵のライフサイクル（生成，配送，保管，更新，廃棄）",
+    "oneLine": "暗号の鍵を、作ってから捨てるまで（生成・配送・保管・更新・廃棄）の全部の段階で守ること。暗号がどれだけ強くても、鍵が漏れれば意味がない。",
+    "why": "①背景: 実際の事故は、暗号の方式が破られるより、鍵がソースコードに書かれていた・使い回されていた・廃棄したディスクに残っていた、という鍵の扱いの誤りで起きることが多い。\n②段階ごとの例: ・生成: 予測できない乱数（暗号用の乱数生成器）で作る ・配送: 公開鍵暗号や鍵交換で守って渡す。人手で渡すなら分割して別々に運ぶ ・保管: HSM や鍵管理システム（KMS）に入れ、使える人を絞る ・更新: 決めた期間（暗号期間）ごとに新しい鍵に替える。漏れた疑いがあればすぐ替える ・廃棄: 使わなくなった鍵は、復元できない形で消す。\n③根拠: NIST SP 800-57 Part 1 は、鍵の管理の推奨として、鍵の種類ごとの使える期間（暗号期間）や、鍵のライフサイクルの各段階を示している。\n④混同: 鍵を「どれだけの期間使ってよいか」は暗号期間、アルゴリズムを「いつまで使ってよいか」は危殆化の見通しで決まる。",
+    "links": [
+      {
+        "id": "C-A1-03-070",
+        "relation": "鍵や方式が安全でなくなること"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST SP 800-57 Part 1 Rev. 5 Recommendation for Key Management",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-070",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "危殆化と暗号強度（ビットセキュリティ）",
+    "oneLine": "危殆化は、暗号の方式や鍵が、計算機の進歩や新しい解読法、鍵の漏えいで安全でなくなること。暗号強度（ビットセキュリティ）は、破るのに必要な手間を「2 の何乗回の計算か」で表した物差しで、方式や鍵の長さが違っても比べられる。",
+    "why": "①背景: 「RSA 2048 ビットと AES 128 ビット、どちらが強い？」は、鍵の長さの数字だけでは比べられない。破るための計算量にそろえて比べる。\n②例: NIST SP 800-57 の表では、・112 ビットの安全性: RSA 2048 ビット ・128 ビットの安全性: AES-128、RSA 3072 ビット、楕円曲線暗号 256〜383 ビット ・256 ビットの安全性: AES-256、RSA 15360 ビット。1 ビット増えると手間は 2 倍。\n③危殆化の例: MD5 や SHA-1 は衝突を見つける攻撃が見つかり、署名には使えなくなった。DES は鍵が短く総当たりで破れるようになった。CRYPTREC の暗号リストは、安全性が下がった方式を「運用監視暗号リスト」に移し、互換性のためだけに使うものとしている。\n④押さえどころ: NIST の用語集は compromise（危殆化）を、許されない人への情報の開示や、セキュリティ方針の違反が起きたという判断とする。鍵については「漏れた疑いがある」段階で危殆化として扱い、失効・更新する。量子コンピュータが実用化されると、RSA や楕円曲線暗号の強さは大きく下がると見込まれている。",
+    "links": [
+      {
+        "id": "C-A1-03-079",
+        "relation": "量子コンピュータに備える方式"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST SP 800-57 Part 1 Rev. 5 Recommendation for Key Management",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf"
+      },
+      {
+        "title": "電子政府における調達のために参照すべき暗号のリスト（CRYPTREC 暗号リスト）",
+        "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r1.pdf"
+      },
+      {
+        "title": "NIST CSRC Glossary: compromise",
+        "url": "https://csrc.nist.gov/glossary/term/compromise"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-071",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "ハッシュ関数の安全性（原像計算困難性（一方向性），第二原像発見困難性，衝突発見困難性）",
+    "oneLine": "暗号に使うハッシュ関数に求める3つの性質。原像計算困難性は、ハッシュ値から元のデータを求められないこと。第二原像発見困難性は、あるデータと同じハッシュ値になる別のデータを見つけられないこと。衝突発見困難性は、同じハッシュ値になるデータの組を何でもよいから1組見つけることもできないこと。",
+    "why": "①背景: パスワードの保存、改ざんの検出、デジタル署名は、どれもハッシュ関数の性質に頼っている。どの性質が破れると何が困るかを区別する。\n②例: ・原像計算困難性（一方向性）: パスワードのハッシュ値が漏れても、元のパスワードを計算で求められない ・第二原像発見困難性: 契約書 A のハッシュ値と同じになる、別の契約書 B を作れない（決まった A に合わせる）・衝突発見困難性: 攻撃者が自由に選んだ2つの文書 X と Y で同じハッシュ値になる組を作れない。作れると、X に署名させてから Y にすり替えられる。\n③数の目安: NIST SP 800-107 Rev.1 は、L ビットのハッシュ関数の衝突への強さは L/2 ビットと期待されるとしている。SHA-256 なら、衝突を見つける手間はおよそ 2 の 128 乗（誕生日のパラドックス。23人いれば同じ誕生日の2人がいる確率が半分を超えるのと同じ理屈）。原像を求める手間はおよそ 2 の 256 乗。\n④混同: 衝突は「2つの元のデータで、ハッシュ値が一致する」こと。「ハッシュ値から元のデータを求める」のは原像の話。",
+    "links": [
+      {
+        "id": "C-A1-03-013",
+        "relation": "衝突に弱いと困る署名"
+      },
+      {
+        "id": "C-A1-03-012",
+        "relation": "ハッシュ関数が出す値"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST SP 800-107 Rev. 1 Recommendation for Applications Using Approved Hash Algorithms",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-107r1.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-072",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "ブロック暗号（AES（Advanced Encryption Standard） など）とストリーム暗号（KCipher-2 など）",
+    "oneLine": "ブロック暗号は、データを決まった長さの塊（ブロック）に区切って、塊ごとに暗号化する共通鍵暗号。ストリーム暗号は、鍵から作ったでたらめなビットの列（鍵ストリーム）を、データに1ビット（1バイト）ずつ重ねて暗号化する共通鍵暗号。",
+    "why": "①背景: どちらも共通鍵暗号だが、処理の単位が違う。ブロック暗号は広く使われ、ストリーム暗号は少しずつ届くデータや、処理の軽さが要る所に向く。\n②例: ・AES: NIST の FIPS 197 が定めるブロック暗号。ブロックの長さは 128 ビットで、鍵の長さは 128・192・256 ビットから選ぶ ・KCipher-2: 日本で作られたストリーム暗号で、128 ビットの鍵と 128 ビットの初期化ベクトル（IV）を使う（RFC 7008）。CRYPTREC の電子政府推奨暗号リストにも、AES・Camellia（128 ビットのブロック暗号）と並んで載っている。\n③押さえどころ: ブロック暗号を長いデータに使うときは、ブロックどうしのつなぎ方（暗号利用モード）を決める。CTR モードを使うと、ブロック暗号をストリーム暗号のように使える。\n④混同: AES の鍵の長さは、ブロックの長さより何ビット長い・短いと決まるものではなく、3つの長さから選ぶ。",
+    "links": [
+      {
+        "id": "C-A1-03-073",
+        "relation": "ブロック暗号のつなぎ方"
+      },
+      {
+        "id": "C-A1-03-066",
+        "relation": "共通鍵暗号の位置付け"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-073",
+        "point": "暗号利用モードはブロック暗号のつなぎ方。ブロック暗号は1つの塊を暗号化する関数"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIST FIPS 197 Advanced Encryption Standard (AES)",
+        "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf"
+      },
+      {
+        "title": "RFC 7008 A Description of the KCipher-2 Encryption Algorithm",
+        "url": "https://www.rfc-editor.org/rfc/rfc7008"
+      },
+      {
+        "title": "電子政府における調達のために参照すべき暗号のリスト（CRYPTREC 暗号リスト）",
+        "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r1.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-073",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "暗号利用モード（CBC，CTR など）",
+    "oneLine": "ブロック暗号で、ブロックより長いデータを暗号化するときの、ブロックどうしのつなぎ方。前の暗号文を次に混ぜる CBC、数え上げるカウンタを暗号化して鍵ストリームを作る CTR などがある。",
+    "why": "①背景: 同じ鍵でブロックを1つずつ別々に暗号化する（ECB モード）と、同じ平文のブロックは同じ暗号文になり、画像なら輪郭が透けて見える。つなぎ方を工夫して、同じ平文でも違う暗号文にする。\n②例（NIST SP 800-38A）: ・CBC: 1つめの平文のブロックに初期化ベクトル（IV）を排他的論理和で重ねて暗号化し、その暗号文を次の平文に重ねる、をくり返す。前のブロックの結果を待つので暗号化は並列にできない（復号は並列にできる）。平文はブロックの長さの倍数にそろえる必要があり、足りなければパディング（詰め物）を足す ・CTR: カウンタの値を暗号化して鍵ストリームを作り、平文と排他的論理和を取る。暗号化も復号も同じ操作で、各ブロックは独立なので並列にでき、パディングも要らない。暗号文の1ビットの誤りは、復号した平文の同じ1ビットだけに表れる。\n③押さえどころ: CTR では、同じ鍵で同じカウンタの値を2回使うと、2つの平文の排他的論理和が漏れる。CBC や CTR は改ざんを検出しないので、検出も要るなら認証付き暗号（GCM など）を使う。\n④混同: ビットの誤りがそのブロック全体と次のブロックの1ビットに広がるのは CBC の性質。",
+    "links": [
+      {
+        "id": "C-A1-03-072",
+        "relation": "つなぐ対象のブロック暗号"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST SP 800-38A Recommendation for Block Cipher Modes of Operation",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-074",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "公開鍵基盤（PKI）と認証局（CA）・登録局（RA）・検証局（VA）",
+    "oneLine": "「この公開鍵は確かにこの人（このサーバ）のもの」と、信頼できる第三者が証明書で保証する仕組み（PKI: Public Key Infrastructure）。証明書を発行して署名するのが認証局（CA）、申請者の本人確認と申請の受付・承認をするのが登録局（RA）、証明書がいま有効かの問合せに答えるのが検証局（VA）。",
+    "why": "①背景: 公開鍵暗号では、受け取った公開鍵が本物の相手のものか分からない。攻撃者が自分の公開鍵を「銀行の公開鍵」と偽って渡せば、なりすませる。\n②流れの例: ①Web サイトの運営者が鍵のペアを作り、公開鍵と身元の情報で証明書を申請する ②RA が申請者の身元（ドメインの持ち主か、会社が実在するか）を確かめて承認する ③CA が、公開鍵と身元の情報に CA の秘密鍵で署名した証明書を発行する ④利用者のブラウザは、あらかじめ持っているルート CA の証明書から署名をたどって確かめ、VA（OCSP レスポンダなど）に失効していないかを問い合わせる。\n③押さえどころ: 証明書は「申請者の公開鍵」に CA が署名したもの。申請者の秘密鍵は CA に渡さない。ルート CA は、下位の CA の公開鍵などに、ルート CA の「秘密鍵」で署名する。TLS では、証明書を相手の認証と鍵交換（の署名）に使う。\n④混同: 属性証明書（役職などの属性を証明する）を発行する機関や、失効リストの管理は、RA の役割ではない。",
+    "links": [
+      {
+        "id": "C-A1-03-077",
+        "relation": "失効の確かめ方"
+      },
+      {
+        "id": "C-A1-03-013",
+        "relation": "CA が付ける署名"
+      },
+      {
+        "id": "C-A1-03-075",
+        "relation": "CA が発行するもの"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-013",
+        "point": "デジタル署名は秘密鍵で作る印。PKI はその検証に使う公開鍵の持ち主を保証する仕組み"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 5280 Internet X.509 Public Key Infrastructure Certificate and CRL Profile",
+        "url": "https://www.rfc-editor.org/rfc/rfc5280"
+      },
+      {
+        "title": "RFC 6960 X.509 Internet Public Key Infrastructure Online Certificate Status Protocol - OCSP",
+        "url": "https://www.rfc-editor.org/rfc/rfc6960"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-075",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "デジタル証明書（公開鍵証明書）とルート証明書",
+    "oneLine": "デジタル証明書は「この公開鍵は確かにこの人（このサーバ）のもの」と認証局（CA）が署名して保証した電子の証明書。ルート証明書は、信頼のいちばん上にいるルート CA が自分で自分に署名した証明書で、ブラウザや OS に最初から入っている。",
+    "why": "①背景: 公開鍵はただの数の並びで、誰のものかは書いていない。攻撃者が自分の公開鍵を「銀行の公開鍵」と言って配れば、なりすませる。\n②中身の例（RFC 5280 の X.509 証明書）: 持ち主の名前（例 www.example.jp）、持ち主の公開鍵、発行した CA の名前、有効期間、シリアル番号、そして CA の秘密鍵で作った署名。\n③信頼のたどり方: ブラウザは、サーバの証明書の署名を、発行した中間 CA の公開鍵で確かめ、中間 CA の証明書の署名をルート CA の公開鍵で確かめる。ルート CA の証明書は、自分の秘密鍵で自分に署名した「自己署名証明書」で、RFC 5280 は、自己署名証明書の署名は証明書の公開鍵と対になる秘密鍵で作る、としている。ルート証明書が信頼できるのは、署名のおかげではなく、OS やブラウザの作り手が審査して最初から入れているから。\n④混同: 証明書に入っているのは公開鍵で、秘密鍵は入らない。有効期間内でも失効していることがあるので、CRL や OCSP で確かめる。サーバ証明書・クライアント証明書・コードサイニング証明書は、使い道で分けた呼び名で、仕組みは同じ。",
+    "links": [
+      {
+        "id": "C-A1-03-074",
+        "relation": "証明書を発行する仕組み"
+      },
+      {
+        "id": "C-A1-03-077",
+        "relation": "失効の確かめ方"
+      },
+      {
+        "id": "C-A1-03-015",
+        "relation": "ソフトウェアの署名に使う証明書"
+      }
+    ],
+    "confusions": [
+      {
+        "id": "C-A1-03-013",
+        "point": "デジタル署名はデータに付ける印、デジタル証明書は公開鍵の持ち主を CA が保証する書類。証明書そのものにも CA のデジタル署名が付いている"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFC 5280 Internet X.509 Public Key Infrastructure Certificate and CRL Profile",
+        "url": "https://www.rfc-editor.org/rfc/rfc5280"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-076",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "政府認証基盤（GPKI）",
+    "oneLine": "日本の政府機関が、電子申請や行政機関どうしのやり取りで使う証明書を発行・運用する、政府の公開鍵基盤。GPKI は Government Public Key Infrastructure の略で、デジタル庁が案内している。",
+    "why": "①背景: 行政の手続きを電子化すると、「この文書は確かにその省庁が出した」「この申請は確かにその人が出した」と確かめる必要がある。政府としての信頼の起点が要る。\n②しくみの例: 当初（2001年4月の運用開始）は、各府省の認証局（府省認証局）が証明書を発行していた。2008年1月から順次廃止され、今は1つの政府共用認証局に集約されている。政府共用認証局の中の官職認証局が、処分をする大臣などの官職証明書を発行し、ブリッジ認証局が、行政機関側の認証局と民間の認証局などとの間の信頼を仲介する。申請した人や企業は、ブリッジ認証局が提供する官職証明書と失効情報を使って、届いた通知の証明書が有効かを確かめられる。\n③根拠: デジタル庁が案内する GPKI のホームページは、GPKI がブリッジ認証局と政府共用認証局から成ることと、それぞれの役割を説明している。\n④混同: GPKI は政府の PKI。マイナンバーカードの電子証明書を発行する公的個人認証サービス（JPKI）は、個人の本人確認のための別の仕組み。",
+    "links": [
+      {
+        "id": "C-A1-03-074",
+        "relation": "GPKI の土台の仕組み"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "政府認証基盤（GPKI）",
+        "url": "https://www.gpki.go.jp/"
+      },
+      {
+        "title": "政府認証基盤（GPKI）「政府認証基盤とは」（仕組みと構成・役割）",
+        "url": "https://www.gpki.go.jp/documents/gpki.html"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-077",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "証明書失効リスト（CRL）と OCSP",
+    "oneLine": "CRL（Certificate Revocation List）は、有効期限の前に無効にされた（失効した）証明書のシリアル番号を、認証局が並べて署名した一覧。OCSP（Online Certificate Status Protocol）は、1枚の証明書がいま有効かを、その場でサーバに問い合わせる手順。",
+    "why": "①背景: 秘密鍵が漏れた、社員が退職した、などの理由で、有効期限の前に証明書を使えなくしたいことがある。期限だけ見ていると、失効した証明書を信じてしまう。\n②例: ・CRL: 認証局が定期的に「失効した証明書のシリアル番号の一覧」を公開する。利用者はそれをダウンロードして、受け取った証明書の番号が載っていないか確かめる。一覧が大きくなる・更新の間隔の間は最新でない、という弱点がある ・OCSP: 利用者が OCSP レスポンダ（VA）に「シリアル番号 1234 は有効か」と聞き、署名付きの答え（有効・失効・不明）を受け取る。CRL を取得しなくてもよい。\n③根拠: RFC 5280 は、失効した証明書は CRL の中でシリアル番号で示され、CRL のエントリは失効した証明書の有効期間を過ぎた後の定期の CRL に1回載るまでは消してはならないとしている（「失効後1年間載せる」という決まりはない）。RFC 6960 は、CRL を使わずに証明書の現在の状態を確かめる OCSP を定めている。\n④混同: CRL に載るのは「期限の前に失効した証明書」で、発行した全部の証明書の期限の一覧ではない。ルート CA の公開鍵がブラウザに入っていても、失効の確認は別に要る。",
+    "links": [
+      {
+        "id": "C-A1-03-074",
+        "relation": "失効を管理する認証局と VA"
+      },
+      {
+        "id": "C-A1-03-075",
+        "relation": "失効させる対象"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "RFC 5280 Internet X.509 Public Key Infrastructure Certificate and CRL Profile",
+        "url": "https://www.rfc-editor.org/rfc/rfc5280"
+      },
+      {
+        "title": "RFC 6960 X.509 Internet Public Key Infrastructure Online Certificate Status Protocol - OCSP",
+        "url": "https://www.rfc-editor.org/rfc/rfc6960"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-078",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "ゼロ知識証明",
+    "oneLine": "自分が秘密（パスワードなど）を知っている、またはある主張が正しいことを、秘密そのものは一切見せずに、相手に納得させる方法。",
+    "why": "①背景: パスワードを送って確かめると、相手（や途中の人）にパスワードを知られる。知っていることだけを証明できれば、秘密は渡さずに済む。\n②たとえ: 輪になった洞窟の奥に、合言葉で開く扉がある。証明する人は左右どちらかの道から入る。確かめる人は入口で「右から出てこい」と言う。合言葉を知っていれば、どちらから入っても指示どおりに出てこられる。これを何十回くり返して毎回成功すれば、知っていると納得できるが、合言葉は一度も聞いていない。\n③根拠: NIST の用語集は、ゼロ知識証明を「証明する者が、確かめる者に、主張が正しいということ以外の情報を一切与えずに、主張が正しいと納得させられる暗号の方式」と定義している。年齢が18歳以上であることだけを示し、生年月日は見せない、といった使い方が考えられている。\n④混同: ゼロ知識証明は「知っていることを示す」。秘密分散は「分けて預ける」、準同型暗号は「暗号化したまま計算する」。",
+    "links": [
+      {
+        "id": "C-A1-03-066",
+        "relation": "鍵のペアで本人であることを示す仕組み"
+      },
+      {
+        "id": "C-A1-03-079",
+        "relation": "ほかの新しい暗号技術"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST CSRC Glossary: zero-knowledge proof",
+        "url": "https://csrc.nist.gov/glossary/term/zero_knowledge_proof"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-03-079",
+    "syllabus": [
+      "セキュリティ",
+      "情報セキュリティ対策",
+      "暗号技術（技術的管理策のうち「暗号の利用」に対応）"
+    ],
+    "title": "耐量子計算機暗号（PQC，ML-KEM，ML-DSA）",
+    "oneLine": "大きな量子コンピュータが作られても解読されにくいと考えられる、ふつうのコンピュータで動く公開鍵暗号。PQC は Post-Quantum Cryptography の略。NIST は2024年8月に、鍵を共有する ML-KEM（FIPS 203）と署名の ML-DSA（FIPS 204）などを標準にした。",
+    "why": "①背景: 量子コンピュータで動く Shor のアルゴリズムを使うと、RSA や楕円曲線暗号が頼る素因数分解や離散対数の問題が効率よく解けてしまう。攻撃者がいま暗号化された通信を記録しておき、将来解読する（Harvest Now, Decrypt Later）おそれもあるので、早めに移る必要がある。\n②中身: ・ML-KEM（Module-Lattice-Based Key-Encapsulation Mechanism。元の名前は CRYSTALS-Kyber）: 格子の問題にもとづく、鍵をカプセルに入れて共有する方式 ・ML-DSA（Module-Lattice-Based Digital Signature Algorithm。元の名前は CRYSTALS-Dilithium）: 格子の問題にもとづく署名 ・ほかに、ハッシュにもとづく署名 SLH-DSA（FIPS 205）。\n③押さえどころ: PQC は量子コンピュータを「使う」暗号ではなく、量子コンピュータで「攻撃されても」耐える暗号。ふつうのコンピュータで計算する。NIST IR 8547（案）は、今の公開鍵暗号から PQC への移行の見通しを示している。\n④混同: 量子鍵配送（QKD）は量子の通信路で鍵を共有する物理の技術で、PQC とは別物。",
+    "links": [
+      {
+        "id": "C-A1-03-067",
+        "relation": "量子コンピュータで解かれうる方式"
+      }
+    ],
+    "confusions": [],
+    "sources": [
+      {
+        "title": "NIST FIPS 203 Module-Lattice-Based Key-Encapsulation Mechanism Standard（ML-KEM）",
+        "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf"
+      },
+      {
+        "title": "NIST FIPS 204 Module-Lattice-Based Digital Signature Standard（ML-DSA）",
+        "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf"
+      },
+      {
+        "title": "NIST Releases First 3 Finalized Post-Quantum Encryption Standards（NIST, 2024年8月）",
+        "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"
+      },
+      {
+        "title": "NIST IR 8547 (Initial Public Draft) Transition to Post-Quantum Cryptography Standards",
+        "url": "https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf"
+      },
+      {
+        "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1",
+        "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf"
+      }
+    ],
+    "status": "verified"
+  }
+]

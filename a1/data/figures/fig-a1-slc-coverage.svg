@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 470" role="img" aria-labelledby="fig-a1-slc-coverage-t fig-a1-slc-coverage-d">
+<title id="fig-a1-slc-coverage-t">網羅の基準（命令網羅・判定条件網羅・条件網羅・複数条件網羅）</title>
+<desc id="fig-a1-slc-coverage-d">上の区画は例の流れ図。判定「X＞5 または Y＝1」が真なら処理Pをして、偽なら何もしない。下の区画は、この流れ図に4つの網羅の基準を当てたときのテストケースの表。命令網羅は、全部の命令を1回は通せばよいので、処理Pを通る1件（X＝8，Y＝0）で足りる。判定条件網羅（分岐網羅）は、判定の真と偽の両方を通すので2件（X＝8，Y＝0 で真、X＝2，Y＝0 で偽）。条件網羅は、2つの条件がそれぞれ真と偽になればよいので2件（X＝8，Y＝0 と X＝2，Y＝1）。ただしこの2件はどちらも判定が真になり、偽の道を通らない。複数条件網羅は、2つの条件の真と偽の組合せ4通りを全部試すので4件。</desc>
+<text x="12" y="20" class="tb">網羅の基準＝テストで「どこまで通したか」</text>
+<rect x="8" y="30" width="304" height="132" class="fs sa" stroke-width="1.5" rx="8"/>
+<text x="18" y="50" class="tb">例の流れ図</text>
+<polygon points="110,60 190,88 110,116 30,88" class="fas sb" stroke-width="1"/>
+<text x="110" y="85" text-anchor="middle">X＞5 または</text>
+<text x="110" y="101" text-anchor="middle">Y＝1</text>
+<line x1="190" y1="88" x2="214" y2="88" class="l w1"/>
+<text x="196" y="80" class="tm">真</text>
+<rect x="214" y="72" width="86" height="32" class="fas sb" stroke-width="1" rx="4"/>
+<text x="257" y="93" text-anchor="middle">処理P</text>
+<line x1="110" y1="116" x2="110" y2="146" class="l w1"/>
+<text x="118" y="136" class="tm">偽（何もしない）</text>
+<line x1="257" y1="104" x2="257" y2="146" class="l w1"/>
+<line x1="257" y1="146" x2="110" y2="146" class="l w1"/>
+<rect x="8" y="174" width="304" height="286" class="fs sa" stroke-width="1.5" rx="8"/>
+<text x="18" y="196" class="tb">基準ごとに要るテストケース</text>
+<text x="18" y="222" class="tb">命令網羅：1件</text>
+<text x="28" y="240">全部の命令を1回通す</text>
+<text x="28" y="258" class="tm">（X＝8，Y＝0）→ 真で処理Pを通る</text>
+<line x1="18" y1="268" x2="302" y2="268" class="l sb w1"/>
+<text x="18" y="288" class="tb">判定条件網羅（分岐網羅）：2件</text>
+<text x="28" y="306">判定の真と偽を両方通す</text>
+<text x="28" y="324" class="tm">（X＝8，Y＝0）真　（X＝2，Y＝0）偽</text>
+<line x1="18" y1="334" x2="302" y2="334" class="l sb w1"/>
+<text x="18" y="354" class="tb">条件網羅：2件</text>
+<text x="28" y="372">条件ごとに真と偽を出す</text>
+<text x="28" y="390" class="tm">（X＝8，Y＝0）（X＝2，Y＝1）</text>
+<text x="28" y="408" class="twn">→ どちらも判定は真。偽の道は通らない</text>
+<line x1="18" y1="418" x2="302" y2="418" class="l sb w1"/>
+<text x="18" y="438" class="tb">複数条件網羅：4件</text>
+<text x="28" y="454">2つの条件の真偽の組合せを全部</text>
+</svg>

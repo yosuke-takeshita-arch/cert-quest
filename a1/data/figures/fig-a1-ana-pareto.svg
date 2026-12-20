@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" role="img" aria-labelledby="fig-a1-ana-pareto-t fig-a1-ana-pareto-d">
+<title id="fig-a1-ana-pareto-t">パレート図：件数の多い順の棒と、累積の割合の折れ線</title>
+<desc id="fig-a1-ana-pareto-d">ある月の機械の故障100件を要因ごとに数え、多い順に棒を並べた図（数は例）。摩耗42件、配線26件、設定14件、汚れ10件、その他8件。左の目盛りは棒の件数、右の目盛りは折れ線の累積の割合で0%から100%。折れ線は 42%、68%、82%、92%、100% と上がる。上の2つの要因（摩耗と配線）で 42＋26＝68件、全体の68%を占めるので、まずこの2つを対策すると効き目が大きいと読める。</desc>
+<text x="12" y="20" class="tb">パレート図＝多い順の棒＋累積の折れ線</text>
+<text x="12" y="40" class="tm">例：ある月の機械の故障100件の要因（数は例）</text>
+<line x1="46" y1="70" x2="46" y2="240" class="l w1"/>
+<line x1="274" y1="70" x2="274" y2="240" class="l w1"/>
+<line x1="46" y1="240" x2="274" y2="240" class="l w1"/>
+<text x="40" y="244" class="tm" text-anchor="end">0</text>
+<text x="280" y="244" class="tm" text-anchor="start">0%</text>
+<text x="40" y="159" class="tm" text-anchor="end">50</text>
+<text x="280" y="159" class="tm" text-anchor="start">50%</text>
+<text x="40" y="74" class="tm" text-anchor="end">100</text>
+<text x="280" y="74" class="tm" text-anchor="start">100%</text>
+<text x="40" y="58" class="tm" text-anchor="middle">件数</text>
+<text x="280" y="58" class="tm" text-anchor="middle">累積の割合</text>
+<rect x="51" y="168.6" width="35.6" height="71.4" class="fas l w1"/>
+<text x="68.8" y="164.6" class="tb" text-anchor="middle">42</text>
+<text x="68.8" y="258" text-anchor="middle">摩耗</text>
+<circle cx="91.6" cy="168.6" r="3" class="fa"/>
+<rect x="96.6" y="195.8" width="35.6" height="44.2" class="fas l w1"/>
+<text x="114.4" y="191.8" class="tb" text-anchor="middle">26</text>
+<text x="114.4" y="258" text-anchor="middle">配線</text>
+<circle cx="137.2" cy="124.4" r="3" class="fa"/>
+<rect x="142.2" y="216.2" width="35.6" height="23.8" class="fas l w1"/>
+<text x="160" y="212.2" class="tb" text-anchor="middle">14</text>
+<text x="160" y="258" text-anchor="middle">設定</text>
+<circle cx="182.8" cy="100.6" r="3" class="fa"/>
+<rect x="187.8" y="223" width="35.6" height="17" class="fas l w1"/>
+<text x="205.6" y="219" class="tb" text-anchor="middle">10</text>
+<text x="205.6" y="258" text-anchor="middle">汚れ</text>
+<circle cx="228.4" cy="83.6" r="3" class="fa"/>
+<rect x="233.4" y="226.4" width="35.6" height="13.6" class="fas l w1"/>
+<text x="251.2" y="222.4" class="tb" text-anchor="middle">8</text>
+<text x="251.2" y="258" text-anchor="middle">その他</text>
+<circle cx="274" cy="70" r="3" class="fa"/>
+<polyline points="46,240 91.6,168.6 137.2,124.4 182.8,100.6 228.4,83.6 274,70" class="l sa w2"/>
+<text x="139.2" y="116.4" class="ta tb" text-anchor="middle">68%</text>
+<text x="12" y="282" class="tm">左の目盛り＝棒（件数）、右の目盛り＝折れ線（%）</text>
+<text x="12" y="306">摩耗と配線で 42＋26＝68件＝全体の68%</text>
+<text x="12" y="328" class="tb">→ まずこの2つを対策すると効き目が大きい</text>
+</svg>

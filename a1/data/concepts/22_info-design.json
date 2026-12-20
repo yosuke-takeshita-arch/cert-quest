@@ -1,0 +1,644 @@
+[
+  {
+    "id": "C-A1-22-001",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "情報デザイン"],
+    "title": "LATCH の法則",
+    "oneLine": "情報を整理する基準は、位置（Location）・アルファベット（Alphabet）・時間（Time）・カテゴリ（Category）・連続量（Hierarchy）の5つしかない、という考え方。頭文字を並べて LATCH と呼ぶ。",
+    "why": "困りごと：大量の情報を並べるとき、何を基準に並べるかを決めないと、探す人が迷う。中身：情報デザインの分野で知られるリチャード・ソール・ワーマンが『究極の5個の帽子掛け』として示した。文部科学省の高等学校『情報Ⅰ』の教員研修用教材は、情報を整理する基準を『位置』『アルファベット』『時間』『カテゴリ』『連続量』の5つしかないとしている、と紹介する。例：旅行の写真なら、撮った場所で分ける（位置）、写っている人の名前順に並べる（アルファベット。日本語なら五十音）、撮った日付順に並べる（時間）、風景・料理・人物に分ける（カテゴリ）、評価の高い順に並べる（連続量）。押さえどころ：Hierarchy は『階層』と訳されがちだが、ここでは大きさ・重さ・人気など、量の大小で並べること。混同しやすい点：カテゴリは種類で分ける（順序が無い）、連続量は量で並べる（順序がある）。",
+    "links": [
+      { "id": "C-A1-22-002", "relation": "情報の見せ方の悪い例" },
+      { "id": "C-A1-22-006", "relation": "使いやすさの別の物差し" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "文部科学省「高等学校情報科『情報Ⅰ』教員研修用教材」第2章 コミュニケーションと情報デザイン", "url": "https://www.mext.go.jp/content/20200928-mxt_jogai01-100013300_001.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-002",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "情報デザイン"],
+    "title": "ダークパターン（ディセプティブパターン）",
+    "oneLine": "利用者をだましたり誘導したりして、本人が望まない購入・契約・情報の提供をさせる画面のデザイン。だます（deceptive）デザインという意味で、ディセプティブパターンとも呼ぶ。",
+    "why": "困りごと：画面の作り方しだいで、利用者は気づかないうちに有料の契約を結んだり、個人情報を出したりしてしまう。中身：米国の連邦取引委員会（FTC）は2022年9月の職員報告書で、ダークパターンを、広告を記事などに見せかける、解約を難しくする、重要な条件や料金を見えにくい所に埋める、利用者をだましてデータを出させる、などの型に分けて示した。例：無料体験の申込みは1画面で済むのに、解約は電話でしか受け付けない。『同意する』を大きく目立たせ、『同意しない』を薄い灰色の小さな文字にする。カートに頼んでいない保険を最初から入れておく。押さえどころ：情報デザインは本来、利用者が分かりやすく正しく選べるようにするためのもの。ダークパターンはその逆で、事業者の都合に利用者を誘導する。混同しやすい点：ナッジは、本人や社会のためになる方向へ、選ぶ自由を残したままそっと後押しすること。ダークパターンは、本人の利益に反する方向へ誘導する。",
+    "links": [
+      { "id": "C-A1-22-001", "relation": "正しく整理して見せる考え方" },
+      { "id": "C-A1-26-008", "relation": "注意を奪い合う仕組みとの関係" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "U.S. Federal Trade Commission「FTC Report Shows Rise in Sophisticated Dark Patterns Designed to Trick and Trap Consumers」（2022年9月15日）", "url": "https://www.ftc.gov/news-events/news/press-releases/2022/09/ftc-report-shows-rise-sophisticated-dark-patterns-designed-trick-trap-consumers" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-003",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "情報デザイン"],
+    "title": "ノンバーバルインタフェース",
+    "oneLine": "言葉（文字や音声の文）を使わずに、身ぶり・視線・表情・体の動きのような非言語の情報で機械を操作したり、機械に伝えたりする仕組み。",
+    "why": "名前：ノンバーバル（non-verbal）は『言葉によらない』。困りごと：キーボードや音声の命令は、手がふさがっている、声を出せない、言葉で言いにくい場面では使いにくい。中身：カメラや慣性センサー（体の傾きや加速度を測る部品）などで、手の形、指の動き、視線の向き、うなずきなどを読み取り、操作の合図にする。例：ゴーグル型の機器で、見ている所を選び、指先をつまむ動きで決定する。工場で、両手がふさがった作業者の手の振りで次の画面に進める。押さえどころ：立命館大学の講義資料は、ノンバーバルインターフェイスを、言葉によらないメッセージを仲立ちするヒューマンインターフェイスとし、身振り入力・視線入力・表情表出を例に挙げている。令和5年度秋期の午前Ⅰの問題は、ウェアラブルカメラや慣性センサーなどで非言語情報を認識する処理を、バーチャルリアリティの処理の1つとして選択肢に挙げている。混同しやすい点：ノンバーバルは『言葉以外を使う』こと、マルチモーダルは『複数の手段を組み合わせる』こと。身ぶりと音声を両方使えばマルチモーダルでもある。",
+    "links": [
+      { "id": "C-A1-22-004", "relation": "複数の手段を組み合わせる形" },
+      { "id": "C-A1-22-005", "relation": "身ぶりで操作する空間の画面" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-004", "point": "ノンバーバルは言葉以外の手段を使うこと。マルチモーダルは複数の手段を組み合わせること。" }
+    ],
+    "sources": [
+      { "title": "IPA 令和5年度 秋期 高度試験 午前Ⅰ 問題冊子（問8）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf" },
+      { "title": "立命館大学 OpenCourseWare 講義資料「ノンバーバルインターフェイス」", "url": "https://www.ritsumei.ac.jp/ocw/se/2006-53924/lecture_doc/2006-53924-12.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-004",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "情報デザイン"],
+    "title": "マルチモーダルインタフェース",
+    "oneLine": "音声・手書き・タッチ・身ぶり・視線など、種類（モダリティ）の違う複数の手段を組み合わせて、人が機械を操作できるようにした画面や装置。",
+    "why": "困りごと：1つの手段だけでは、場面によって使いにくい（運転中は画面に触れない、騒がしい所では声が通らない）。中身：W3C（Web の技術の標準を決める団体）は2012年10月に『Multimodal Architecture and Interfaces』を勧告し、音声認識や手書き認識など、別々の会社の部品を組み合わせて使えるようにする枠組みを示した。例：地図アプリで『ここに行きたい』と言いながら画面の地点を指で押す。カーナビを声で操作し、結果は画面と音声の両方で返す。押さえどころ：入力の手段が増えると、障害のある人や手がふさがった人も使いやすくなる。混同しやすい点：マルチモーダルインタフェースは人が操作する手段の話。マルチモーダル AI は、AI のモデルが扱うデータの種類（文章・画像・音声）の話。",
+    "links": [
+      { "id": "C-A1-22-003", "relation": "言葉以外の手段" },
+      { "id": "C-A1-22-005", "relation": "空間で操作する形" },
+      { "id": "C-A1-13-010", "relation": "対比（AI が扱うデータが複数）" }
+    ],
+    "confusions": [
+      { "id": "C-A1-13-010", "point": "マルチモーダルインタフェースは人の操作の手段が複数。マルチモーダル AI は AI が扱うデータの種類が複数。" }
+    ],
+    "sources": [
+      { "title": "W3C「Multimodal Architecture and Interfaces」W3C Recommendation（2012年10月25日）", "url": "https://www.w3.org/TR/mmi-arch/" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-005",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "情報デザイン"],
+    "title": "空間型インタフェース",
+    "oneLine": "平らな画面の中ではなく、利用者のまわりの空間にデジタルの表示を置き、視線や手の動きで操作する画面の作り方。空間コンピューティング（spatial computing）とも呼ばれる。",
+    "why": "困りごと：パソコンやスマートフォンの画面は大きさが限られ、現実の物と見比べながら作業するには不便。中身：ゴーグル型の機器で、部屋の壁や机の上にアプリの窓や3次元の物体を浮かべ、見ている所を選び、指の動きで操作する。Apple は、visionOS（Apple Vision Pro の基本ソフト）の開発者向けページで、デジタルの内容を現実の世界と混ぜる空間コンピューティングの体験を作れる、と説明している。例：設計中の機械の3次元モデルを机の上に置き、手で回して確かめる。押さえどころ：現実の空間の位置とデジタルの表示の位置を合わせる処理（位置合わせ）と、体の動きを読み取る処理（ノンバーバルインタフェース）が土台になる。混同しやすい点：VR（仮想現実）は視界の全部を仮想の世界にする。空間型インタフェースは現実の空間にデジタルの表示を重ねる使い方を含む。",
+    "links": [
+      { "id": "C-A1-22-003", "relation": "身ぶりの読み取り" },
+      { "id": "C-A1-22-029", "relation": "表示する画像を作る処理" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "Apple Developer「visionOS」", "url": "https://developer.apple.com/visionos/" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-006",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "情報デザイン"],
+    "title": "ユニバーサルデザインの7 原則",
+    "oneLine": "年齢・能力・体格などにかかわらず、できるだけ多くの人が、作り替えや特別な設計なしに使えるように作るための7つの原則。1997年に米国ノースカロライナ州立大学のグループがまとめた。",
+    "why": "困りごと：障害のある人のための特別な道具を後から足すと、使う人を分けてしまい、費用もかかる。最初から多くの人が使える形に作るほうがよい。中身：『The Principles of Universal Design』Version 2.0（1997年4月1日）は、①公平な利用（能力の違う人にも役立つ）②利用の柔軟性（好みや能力の幅に合わせられる）③単純で直感的な利用（経験・知識・言語・集中の度合いにかかわらず分かる）④知覚できる情報（周りの状況や感覚の能力にかかわらず必要な情報が伝わる）⑤誤りへの寛容（うっかりした操作の危険や悪い結果を最小にする）⑥少ない身体的努力（疲れが少なく、楽に使える）⑦接近と利用のための大きさと空間（体格・姿勢・移動能力にかかわらず、近づき、手が届き、操作できる）、の7つ。例：段差の無い入口（公平な利用）、右手でも左手でも使えるはさみ（柔軟性）、文字と音声と光で知らせる案内（知覚できる情報）。押さえどころ：①は『すべての人に同じ使い方を。できなければ同等の使い方を』とし、特定の人を分けたり目立たせたりしないよう求める。混同しやすい点：バリアフリーは、すでにある障壁を取り除く考え方。ユニバーサルデザインは、はじめから多くの人が使えるように作る考え方。",
+    "links": [
+      { "id": "C-A1-22-007", "relation": "Web の分野での日本の規格" },
+      { "id": "C-A1-22-008", "relation": "人に合わせて作る学問" },
+      { "id": "C-A1-22-010", "relation": "Web の分野の指針" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "NC State University, The Center for Universal Design「The Principles of Universal Design」Version 2.0（1997年4月1日）", "url": "https://design.ncsu.edu/wp-content/uploads/2022/11/principles-of-universal-design.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-007",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "情報デザイン"],
+    "title": "JIS X 8341",
+    "oneLine": "高齢者や障害のある人などに配慮して、情報通信の機器・ソフトウェア・サービスを設計するための日本産業規格（JIS）のシリーズ。第3部（JIS X 8341-3）がウェブコンテンツのアクセシビリティを定める。",
+    "why": "困りごと：画面が見えにくい、マウスが使えない、音が聞こえないといった人も、ウェブサイトや機器を使えるようにしたい。何をどこまで満たせばよいかの物差しが要る。中身：規格の名前は『高齢者・障害者等配慮設計指針－情報通信における機器，ソフトウェア及びサービス』。ウェブアクセシビリティ基盤委員会（WAIC）の説明では、第3部の JIS X 8341-3:2016 は、国際規格 ISO/IEC 40500:2012 と一致した規格で、その中身は W3C の WCAG 2.0 と同じ。適合のレベルは A・AA・AAA の3つ。例：自治体のサイトが『JIS X 8341-3:2016 のレベル AA に準拠』と示し、画像に代わりの文字（代替テキスト）を付け、キーボードだけで操作できるようにする。押さえどころ：日本の規格（JIS）、国際規格（ISO/IEC 40500）、W3C の指針（WCAG 2.0）が同じ中身でつながっている。混同しやすい点：WCAG は W3C の指針でその後 2.1・2.2 と版が進んでいる。JIS X 8341-3:2016 が一致しているのは WCAG 2.0。",
+    "links": [
+      { "id": "C-A1-22-010", "relation": "中身が同じ W3C の指針" },
+      { "id": "C-A1-22-009", "relation": "WCAG を作る W3C の活動" },
+      { "id": "C-A1-22-006", "relation": "多くの人が使える設計の考え方" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-010", "point": "JIS X 8341-3:2016 は日本の規格で、中身は WCAG 2.0 と同じ。WCAG は W3C の指針で、2.1・2.2 と新しい版がある。" }
+    ],
+    "sources": [
+      { "title": "ウェブアクセシビリティ基盤委員会（WAIC）「JIS X 8341-3:2016 とは」", "url": "https://waic.jp/knowledge/accessibility/jis-x-8341-3/" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-008",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "情報デザイン"],
+    "title": "エルゴノミクス（人間工学）",
+    "oneLine": "人と、道具・機械・環境などとの関わりを調べ、人の体や心の特徴に合わせて設計することで、人の安全・快適さと仕組み全体の働きの両方をよくする学問と実務。",
+    "why": "名前：エルゴノミクス（ergonomics）は、ギリシャ語の ergon（仕事）と nomos（法則）からできた語で、『仕事の科学』の意味。困りごと：人が道具に合わせて無理をすると、疲れ・けが・操作の誤りが増える。中身：国際人間工学会（IEA）は、人間工学を、人とシステムのほかの要素との相互作用を理解する科学の分野であり、理論・原則・データ・方法を設計に生かして人の幸福とシステム全体の性能を最適化する専門職である、と定義する。例：長時間の入力で手首を痛めにくいキーボードの角度、画面の高さを目線より少し下にする、押し間違えにくいボタンの大きさと間隔。押さえどころ：体の負担（物理的）だけでなく、判断の負担（認知的）や、組織の仕事の割り振り（組織的）も対象になる。混同しやすい点：ユニバーサルデザインは『多くの人が使える』ことを目指す原則。人間工学は、人の特性を調べて設計に生かす学問で、その原則を支える知識にもなる。",
+    "links": [
+      { "id": "C-A1-22-006", "relation": "多くの人が使える設計の原則" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "International Ergonomics Association「What Is Ergonomics (HFE)?」", "url": "https://iea.cc/about/what-is-ergonomics/" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-009",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "情報デザイン"],
+    "title": "WAI（Web Accessibility Initiative）",
+    "oneLine": "W3C の中で、障害のある人も Web を使えるようにするための指針や資料を作っている活動。WCAG などの指針を作っている。",
+    "why": "名前：WAI は Web Accessibility Initiative の略で、『Web のアクセシビリティ（使いやすさ・利用できること）のための取組』の意味。W3C は World Wide Web Consortium の略で、HTML や CSS など Web の技術の標準を作る団体。困りごと：Web の技術は世界共通なので、障害のある人への配慮も国や会社ごとにばらばらだと困る。中身：WAI は、ウェブコンテンツの指針（WCAG）のほか、Web を作る道具（オーサリングツール）の指針、ブラウザなどの利用者側の道具の指針、アクセシビリティの説明資料などを作っている。例：Web サイトの担当者が、WAI のサイトで WCAG の達成方法や、点検のしかたの資料を読む。押さえどころ：WAI は活動（組織の中の取組）の名前、WCAG はそこで作られた指針の名前。混同しやすい点：WAI-ARIA は、WAI が作った、HTML に役割や状態の情報を足して支援技術（画面読み上げソフトなど）に伝えるための仕様で、WAI の中の1つの成果物。",
+    "links": [
+      { "id": "C-A1-22-010", "relation": "WAI が作った指針" },
+      { "id": "C-A1-22-007", "relation": "WCAG と同じ中身の日本の規格" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-010", "point": "WAI は W3C の中の活動の名前。WCAG は WAI が作ったウェブコンテンツの指針。" }
+    ],
+    "sources": [
+      { "title": "W3C Web Accessibility Initiative「About W3C WAI」", "url": "https://www.w3.org/WAI/about/" },
+      { "title": "W3C Web Accessibility Initiative「W3C Accessibility Standards Overview」", "url": "https://www.w3.org/WAI/standards-guidelines/" },
+      { "title": "W3C Web Accessibility Initiative「WAI-ARIA Overview」", "url": "https://www.w3.org/WAI/standards-guidelines/aria/" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-010",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "情報デザイン"],
+    "title": "WCAG（Web Content Accessibility Guidelines）",
+    "oneLine": "W3C が作った、Web のコンテンツを障害のある人も使えるようにするための指針。知覚可能・操作可能・理解可能・堅牢の4つの原則の下に、点検できる達成基準を並べている。",
+    "why": "名前：Web Content Accessibility Guidelines の略で、『Web コンテンツのアクセシビリティの指針』の意味。困りごと：『使いやすく』だけでは、何をすれば足りるのかが分からない。点検できる基準が要る。中身：最新の WCAG 2.2 は2024年12月12日に W3C 勧告になった。4つの原則は、①知覚可能（Perceivable）：情報や画面の部品を、利用者が知覚できる形で示す ②操作可能（Operable）：画面の部品や移動が操作できる ③理解可能（Understandable）：情報や操作のしかたが理解できる ④堅牢（Robust）：支援技術を含むさまざまな利用者側の道具で確実に解釈できる。達成基準ごとに適合のレベル A・AA・AAA がある。例：画像に代替テキストを付ける（知覚可能）、マウスを使わずキーボードだけで操作できるようにする（操作可能）、ページの言語を指定する（理解可能）、部品の名前や役割をプログラムで読み取れるようにする（堅牢）。押さえどころ：日本の JIS X 8341-3:2016 は WCAG 2.0 と同じ中身の国際規格に一致している。混同しやすい点：WCAG は指針の名前、WAI はそれを作る W3C の活動の名前。",
+    "links": [
+      { "id": "C-A1-22-009", "relation": "この指針を作る活動" },
+      { "id": "C-A1-22-007", "relation": "WCAG 2.0 と一致する日本の規格" },
+      { "id": "C-A1-22-006", "relation": "多くの人が使える設計の考え方" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-009", "point": "WCAG は指針、WAI はそれを作る W3C の活動。" }
+    ],
+    "sources": [
+      { "title": "W3C「Web Content Accessibility Guidelines (WCAG) 2.2」W3C Recommendation（2024年12月12日）", "url": "https://www.w3.org/TR/WCAG22/" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-011",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "インタラクティブコンテンツ",
+    "oneLine": "見る人が押す・選ぶ・答えるなどの働きかけをすると、それに応じて見せる中身が変わるコンテンツ（双方向のコンテンツ）。",
+    "why": "名前：インタラクティブ（interactive）は『双方向の』。困りごと：一方的に流すだけの動画や文章は、見る人の関心や理解の度合いに合わせられない。中身：文部科学省の『情報Ⅰ』教員研修用教材は、利用者の働きかけによって提示される内容が変わるメディアをインタラクティブ（双方向）なメディアとして説明している。例：答えを選ぶと解説が出る学習アプリ、気になる部分を押すと詳しい説明が開く商品の紹介ページ、条件を動かすとグラフが変わるシミュレーション、選んだ答えで話の筋が変わる動画。押さえどころ：働きかけの結果を記録すれば、見る人ごとに中身を変える（パーソナライズする）こともできる。混同しやすい点：インタラクティブは利用者の操作で中身が変わること。アダプティブストリーミングは、回線の状況に合わせて動画の画質（ビットレート）が自動で変わることで、利用者の働きかけではない。",
+    "links": [
+      { "id": "C-A1-22-013", "relation": "対比（回線に合わせて自動で変わる）" },
+      { "id": "C-A1-13-009", "relation": "人ごとに中身を変える使い方" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-013", "point": "インタラクティブは利用者の働きかけで中身が変わる。アダプティブストリーミングは回線の状況で画質が自動で変わる。" }
+    ],
+    "sources": [
+      { "title": "文部科学省「高等学校情報科『情報Ⅰ』教員研修用教材」第2章 コミュニケーションと情報デザイン", "url": "https://www.mext.go.jp/content/20200928-mxt_jogai01-100013300_001.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-012",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "コンテナフォーマット",
+    "oneLine": "圧縮した映像・音声・字幕などのデータと、それらを同時に再生するための情報（時刻の対応など）を、1つのファイルにまとめて入れる形式。MP4 や WAV がこれに当たる。",
+    "why": "名前：コンテナ（container）は『入れ物』。困りごと：映画1本には、映像、音声（日本語・英語）、字幕などが別々にあり、それぞれ別の方式で圧縮されている。ばらばらのファイルでは、ずれずに同時に再生できない。中身：映像・音声などのデータを、いっしょに再生するための情報とまとめて1つのファイルに入れる。コンテナは、中に入れるデータの圧縮の方式（コーデック）とは別に決まる。米国議会図書館の形式の説明は、WAVE（WAV）を、音声のデータを包む入れ物（ラッパー）で、多くは圧縮しない PCM の音声を入れる形式、MP4 を ISO/IEC 14496-14 で定められた MPEG-4 のファイル形式、と説明している。例：拡張子が .mp4 のファイルの中に、H.264 という方式で圧縮した映像と、AAC で圧縮した音声が入っている。押さえどころ：同じ MP4 でも中の圧縮の方式が違えば、再生できる機器が違うことがある。混同しやすい点：コンテナは『何に入れるか』、コーデック（エンコードとデコードの方式）は『どう圧縮するか』。",
+    "links": [
+      { "id": "C-A1-22-025", "relation": "中身を圧縮・復元する処理" },
+      { "id": "C-A1-22-015", "relation": "入れる音声の形式" },
+      { "id": "C-A1-22-013", "relation": "まとめた動画を届ける方式" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-025", "point": "コンテナフォーマットはデータを入れる入れ物の形式。エンコードはデータを圧縮した形に変える処理で、その方式をコーデックと呼ぶ。" }
+    ],
+    "sources": [
+      { "title": "Library of Congress「WAVE Audio File Format」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000001.shtml" },
+      { "title": "Library of Congress「MPEG-4 File Format, Version 2」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000155.shtml" },
+      { "title": "MDN Web Docs「Media container formats (file types)」", "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-013",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "アダプティブストリーミング",
+    "oneLine": "同じ動画を画質（ビットレート）の違う何種類かで用意しておき、受け取る側が、そのときの回線の速さに合わせて種類を切り替えながら再生する配信の方式。",
+    "why": "名前：アダプティブ（adaptive）は『合わせる』。困りごと：回線が遅くなったときに高画質のまま送ると、受信が追いつかず再生が止まる。最初から低画質にすると、速い回線の人はきれいに見られない。中身：動画を数秒ずつの小さな部分に分け、ビットレートごとに用意する。受信側は、受け取りにかかった時間などから回線の状況を見て、次に取る部分の種類を選ぶ。RFC 8216（HTTP Live Streaming）は、受信側がそのときのネットワークの状況にメディアのビットレートを合わせ、途切れない再生をできるだけよい品質で保てるようにする、と説明する。例：通勤電車で動画を見ていて、トンネルに入ると画質が粗くなり、出ると元に戻るが、再生は止まらない。押さえどころ：切り替えるのは受信側。サーバは複数の種類を用意しておくだけ。混同しやすい点：インタラクティブコンテンツは、利用者の操作で中身が変わる。アダプティブストリーミングは、回線の状況で画質が自動で変わる。",
+    "links": [
+      { "id": "C-A1-22-026", "relation": "切り替える物差し" },
+      { "id": "C-A1-22-012", "relation": "配る動画の入れ物" },
+      { "id": "C-A1-22-011", "relation": "対比（利用者の操作で変わる）" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-011", "point": "アダプティブストリーミングは回線で画質が自動で変わる。インタラクティブコンテンツは利用者の働きかけで中身が変わる。" }
+    ],
+    "sources": [
+      { "title": "RFC 8216 HTTP Live Streaming（IETF, 2017年8月）", "url": "https://www.rfc-editor.org/rfc/rfc8216" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-014",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "標本化（サンプリング）・量子化・PCM（標本化周波数・量子化ビット数）",
+    "oneLine": "音のような連続した波を数で表す手順。一定の間隔で値を取り出し（標本化、サンプリング）、その値を決まった段階の数に丸め（量子化）、2進数に直す（符号化）。この方式を PCM と呼ぶ。",
+    "why": "名前：PCM は Pulse Code Modulation の略で、『パルス符号変調』。困りごと：音は切れ目のない波（アナログ）なので、そのままではコンピュータで扱えない。中身：文部科学省の『情報Ⅰ』教員研修用教材は、標本化・量子化・符号化の3段で音をデジタルにすると説明する。1秒間に値を取り出す回数を標本化周波数（サンプリング周波数）、1つの値を何ビットで表すかを量子化ビット数という。例：標本化周波数 48kHz（1秒に48,000回）、量子化ビット数16ビット、左右2チャンネルなら、1秒のデータ量は 48,000×16×2＝1,536,000 ビット。8で割ると192,000 バイト（約192KB）。10秒なら約1.92MB。押さえどころ：標本化周波数を上げると高い音まで、量子化ビット数を上げると細かい音の大きさの差まで表せるが、データ量はどちらも比例して増える。混同しやすい点：標本化は『時間方向に区切る』、量子化は『大きさ方向に区切る』。",
+    "links": [
+      { "id": "C-A1-22-015", "relation": "PCM の音を入れる・圧縮する形式" },
+      { "id": "C-A1-22-026", "relation": "1秒あたりのデータ量" },
+      { "id": "C-A1-22-025", "relation": "デジタルに直す処理" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "文部科学省「高等学校情報科『情報Ⅰ』教員研修用教材」第2章 コミュニケーションと情報デザイン", "url": "https://www.mext.go.jp/content/20200928-mxt_jogai01-100013300_001.pdf" },
+      { "title": "Library of Congress「Linear Pulse Code Modulated Audio (LPCM)」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000011.shtml" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-015",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "音声データの形式（WAV・FLAC・MP3・AAC・Opus）",
+    "oneLine": "音声データ（PCM，WAV，FLAC，MP3，AAC，Opus，標本化周波数，量子化ビット数）を保存・配信するときの形式。圧縮しない WAV、元に戻せる圧縮の FLAC、聞こえにくい部分を捨てて小さくする MP3・AAC・Opus に分かれる。",
+    "why": "困りごと：PCM のままの音声は大きい（48kHz・16ビット・ステレオで1分あたり約11.5MB）。保存や配信の目的によって、音質とファイルの大きさのどちらを優先するかが違う。中身：①WAV（WAVE）：多くは圧縮しない PCM を入れる入れ物。編集用に向く。②FLAC（Free Lossless Audio Codec）：可逆圧縮。元の PCM にビット単位で戻せる（RFC 9639）。③MP3（MPEG-1 Audio Layer III）・④AAC（Advanced Audio Coding）：人に聞こえにくい音を削る知覚符号化を使う非可逆圧縮。AAC は、MP3 よりも強く圧縮しながら音質を高く保つことを目指して作られた方式。⑤Opus：対話型の音声や音楽の配信のために IETF が RFC 6716 で定めた非可逆の方式で、6kbit/s から 510kbit/s まで幅広く使え、遅延が小さい。例：楽曲の原盤の保管は WAV や FLAC、スマートフォンの音楽配信は AAC、Web 会議の音声は Opus。押さえどころ：可逆か非可逆かで分ける。混同しやすい点：WAV は圧縮の方式ではなく入れ物の形式（コンテナ）。",
+    "links": [
+      { "id": "C-A1-22-014", "relation": "元になる PCM" },
+      { "id": "C-A1-22-022", "relation": "可逆と非可逆の区別" },
+      { "id": "C-A1-22-012", "relation": "入れ物としての WAV" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-022", "point": "FLAC は可逆で元に戻せる。MP3・AAC・Opus は非可逆で、捨てた部分は戻らない。" }
+    ],
+    "sources": [
+      { "title": "Library of Congress「WAVE Audio File Format」「MP3 (MPEG Layer III Audio Encoding)」「Advanced Audio Coding (MPEG-4)」「FLAC」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000001.shtml" },
+      { "title": "RFC 6716 Definition of the Opus Audio Codec（IETF, 2012年9月）", "url": "https://www.rfc-editor.org/rfc/rfc6716" },
+      { "title": "RFC 9639 Free Lossless Audio Codec (FLAC)（IETF, 2024年12月）", "url": "https://www.rfc-editor.org/rfc/rfc9639" },
+      { "title": "Library of Congress「MP3 (MPEG Layer III Audio Encoding)」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000012.shtml" },
+      { "title": "MDN Web Docs「Web audio codec guide」", "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-016",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "画像データの形式（JPEG・GIF・TIFF・RAW・HEIF・Exif）",
+    "oneLine": "画像データ（JPEG，GIF，TIFF，RAW，HEIF，Exif）を保存する形式。写真向きの非可逆な JPEG、256色までで可逆の GIF、タグで中身を記す TIFF、カメラのセンサーの値そのままの RAW、効率のよい新しい HEIF、撮影情報を書き込む Exif がある。",
+    "why": "困りごと：写真・イラスト・印刷用の原稿では、色の数、細かさ、ファイルの大きさ、後から加工するかどうかの重みが違う。中身：①JPEG：8×8 画素のかたまりごとに離散コサイン変換（DCT）をかけて細かい変化を捨てる非可逆圧縮。典型的な設定で大きさは10分の1から20分の1になる。写真向き。②GIF：使える色は256色までで、LZW という方式の可逆圧縮。簡単なアニメーションや、粗い絵から順に表示するインタレース表示ができる。③TIFF：タグという見出しで画像の性質を記す形式で、印刷や保存に使われる。④RAW（カメラ RAW）：カメラのセンサーが捉えた値をほぼ加工せずに記録したもので、使える画像にするにはパソコンでの現像処理が要る。⑤HEIF（High Efficiency Image File Format）：ISO/IEC 23008-12 で定められた画像の入れ物の形式。H.265（HEVC）のような新しい圧縮の方式で縮めた画像を入れられ、1枚の画像だけでなく、続けて撮った何枚かの画像もまとめて入れられる。⑥Exif：撮影日時・カメラの設定・位置情報などの撮影情報を画像の中に書き込む形式。例：スマートフォンの写真に Exif の位置情報が入ったまま SNS に載せると、撮った場所が分かってしまうことがある。押さえどころ：可逆か非可逆か、色の数、何に使うかで選ぶ。混同しやすい点：Exif は画像の圧縮の方式ではなく、JPEG などのファイルの中に撮影情報を書く決まり。",
+    "links": [
+      { "id": "C-A1-22-024", "relation": "JPEG の圧縮の中心の処理" },
+      { "id": "C-A1-22-022", "relation": "可逆と非可逆の区別" },
+      { "id": "C-A1-22-017", "relation": "画素で表す画像とその対比" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-017", "point": "JPEG・GIF・TIFF・RAW・HEIF は画素の並びで表すラスタ形式。SVG は図形の式で表すベクタ形式。" }
+    ],
+    "sources": [
+      { "title": "Library of Congress「JPEG Image Encoding Family」「GIF 89a」「TIFF 6.0」「Camera Raw Formats」「HEIF」「Exif 2.2」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000017.shtml" },
+      { "title": "文部科学省「高等学校情報科『情報Ⅰ』教員研修用教材」第2章", "url": "https://www.mext.go.jp/content/20200928-mxt_jogai01-100013300_001.pdf" },
+      { "title": "Library of Congress「GIF Graphics Interchange Format, Version 89a」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000133.shtml" },
+      { "title": "Library of Congress「TIFF, Revision 6.0」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000022.shtml" },
+      { "title": "Library of Congress「Camera Raw Formats (Group Description)」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000241.shtml" },
+      { "title": "Library of Congress「High Efficiency Image File (HEIF) Format, MPEG-H Part 12」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000525.shtml" },
+      { "title": "Library of Congress「Exif Exchangeable Image File Format, Version 2.2」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000146.shtml" },
+      { "title": "MDN Web Docs「Image file type and format guide」", "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" },
+      { "title": "Apple サポート「『写真』で位置情報メタデータを管理する」", "url": "https://support.apple.com/ja-jp/guide/personal-safety/ips0d7a5df82/web" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-017",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "ラスタ形式とベクタ形式（SVG）",
+    "oneLine": "画像を、小さな点（画素）の色の並びで表すのがラスタ形式、線や円などの図形を座標と式で表すのがベクタ形式。SVG は W3C が定めたベクタ形式で、図形を XML で書く。",
+    "why": "困りごと：写真のように色が細かく変わる絵と、ロゴや図のように線と面でできた絵では、向く表し方が違う。中身：①ラスタ形式（ビットマップ形式）：画像を格子に分け、各画素の色を記録する。写真に向くが、拡大すると画素が見えてギザギザになる。JPEG・PNG・GIF など。②ベクタ形式：『中心(50,50)、半径30の円、線の色は黒』のように図形を記述し、表示するときにその都度描く。文部科学省の教材は、ベクタ形式は拡大しても画質が劣化しないと説明する。③SVG（Scalable Vector Graphics）：W3C が定めた、2次元の図形を XML で書く言語。矩形・円・直線・文字列などを記述でき、Web ページの図にも使える。例：会社のロゴを SVG で作ると、名刺でも看板でもくっきり表示できる。このアプリの図も SVG で描いている。押さえどころ：拡大に強いのはベクタ。混同しやすい点：PNG は可逆圧縮のラスタ形式で、ベクタではない。",
+    "links": [
+      { "id": "C-A1-22-018", "relation": "文字での同じ対比" },
+      { "id": "C-A1-22-016", "relation": "ラスタ形式の画像の種類" },
+      { "id": "C-A1-22-029", "relation": "図形の記述から画像を作る処理" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-018", "point": "ラスタとベクタは画像の表し方。ビットマップフォントとアウトラインフォントは文字の形の表し方で、同じ考え方の対比。" }
+    ],
+    "sources": [
+      { "title": "W3C「Scalable Vector Graphics (SVG) 1.1 (Second Edition)」1 Introduction", "url": "https://www.w3.org/TR/SVG11/intro.html" },
+      { "title": "文部科学省「高等学校情報科『情報Ⅰ』教員研修用教材」第2章", "url": "https://www.mext.go.jp/content/20200928-mxt_jogai01-100013300_001.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-018",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "アウトラインフォントとビットマップフォント",
+    "oneLine": "文字の形を、点（ドット）の並びで持つのがビットマップフォント、輪郭の線を座標と曲線の式で持つのがアウトラインフォント。アウトラインフォントは拡大・縮小してもなめらかに表示できる。",
+    "why": "困りごと：画面の文字、チラシの大きな見出し、印刷物の小さな注記と、同じ文字をさまざまな大きさで出したい。中身：①ビットマップフォント：『16×16 の升目のどこを黒く塗るか』のように、大きさごとに点の並びを持つ。決まった大きさならそのまま速く描けるが、拡大すると点が大きくなってギザギザになる。きれいに出すには大きさごとに別の形を用意する。②アウトラインフォント：文字の輪郭を点と曲線で記し、表示する大きさに合わせて輪郭から点の並びを計算して塗る。1つの形のデータで、どんな倍率にもなめらかに拡大・縮小できる。例：プレゼンの資料で見出しを大きくしても輪郭がきれいなのは、アウトラインフォントだから。押さえどころ：拡大・縮小に強いのはアウトライン。画像のベクタ形式とラスタ形式の対比と同じ考え方。混同しやすい点：等幅（各文字の幅が一定）か、文字ごとに幅が違う（プロポーショナル）かは、どちらの形式でも作れるので、ビットマップかアウトラインかの区別とは関係ない。",
+    "links": [
+      { "id": "C-A1-22-017", "relation": "画像での同じ対比" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-017", "point": "画像はラスタとベクタ、文字はビットマップフォントとアウトラインフォント。どちらも『点で持つか、形の式で持つか』の対比。" }
+    ],
+    "sources": [
+      { "title": "IPA 令和6年度 春期 高度試験 午前Ⅰ 問題冊子（問8）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf" },
+      { "title": "Microsoft Learn「Raster, Vector, TrueType, and OpenType Fonts」", "url": "https://learn.microsoft.com/en-us/windows/win32/gdi/raster--vector--truetype--and-opentype-fonts" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-019",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "Motion JPEG",
+    "oneLine": "動画の1コマ（フレーム）ずつを、それぞれ独立に JPEG で圧縮して並べる動画の方式。コマどうしの差を使わないので、1コマずつ取り出しやすいが、ファイルは大きくなりやすい。",
+    "why": "困りごと：動画はコマを高速に切り替えたものなので、そのままでは大きすぎる。コマの間の似ている所を使えば大きく減らせるが、その分処理が複雑になり、途中の1コマだけを取り出すのが難しくなる。中身：米国議会図書館の形式の説明は、Motion JPEG（MJPEG）を、各フレームの画像を JPEG で符号化する映像の方式、と説明する。コマごとに独立しているので、どのコマからでも再生・編集を始められ、処理も軽い。代わりに、前後のコマとの差を使って圧縮する MPEG 系の方式（H.264 など）に比べ、同じ画質ならファイルが大きくなりやすい。例：MPEG-4 が広まる前のデジタルカメラの動画の撮影で、広く使われていた。押さえどころ：『コマごとに JPEG』が全て。科目A-1 のシラバス案は、動画データの用語例として Motion JPEG・インターレース方式・プログレッシブ方式・リニア編集・ノンリニア編集を並べている。混同しやすい点：動きのある JPEG（Motion JPEG）は動画の方式。JPEG そのものは静止画の圧縮の方式。",
+    "links": [
+      { "id": "C-A1-22-016", "relation": "コマごとに使う静止画の方式" },
+      { "id": "C-A1-22-021", "relation": "1コマずつ扱う編集" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "Library of Congress「MJPEG (Motion JPEG) Video Codec」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000063.shtml" },
+      { "title": "MDN Web Docs「Web video codec guide」", "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-020",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "インターレース方式とプログレッシブ方式",
+    "oneLine": "1枚の画面を、奇数行と偶数行に分けて半分ずつ交互に送るのがインターレース方式、上から全部の行を順に送るのがプログレッシブ方式。",
+    "why": "名前：インターレース（interlace）は『交互に組む』、プログレッシブ（progressive）は『順に進む』。困りごと：1秒に送れるデータの量（帯域）には限りがある。全部の行を毎回送ると量が多く、送る回数を減らすと動きがなめらかに見えない。中身：インターレースは、1回目に奇数行、2回目に偶数行を送り、半分ずつの絵（フィールド）を2回で1枚（フレーム）にする。1回に送る量は、全部の行を送るときの半分で済む。代わりに、速く動く物では2回の間に位置がずれ、横じまのギザギザが出ることがある。プログレッシブは毎回全部の行を送るので、動きに強い。ITU-R の勧告 BT.709（ハイビジョンの規格）は、絵をプログレッシブで撮るものとインターレースで撮るものの両方を定めている。例：放送の『1080i』の i は interlace、『1080p』の p は progressive。押さえどころ：インターレースは半分ずつ2回、プログレッシブは全部を1回。混同しやすい点：GIF や PNG の『インタレース表示』は、ダウンロード中に粗い絵から順に見せるための並べ方で、テレビの走査の方式とは別の話。",
+    "links": [
+      { "id": "C-A1-22-026", "relation": "送れるデータ量との関係" },
+      { "id": "C-A1-22-028", "relation": "放送で使う色の表し方" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "ITU-R Recommendation BT.709-6 Parameter values for the HDTV standards for production and international programme exchange", "url": "https://www.itu.int/rec/R-REC-BT.709" },
+      { "title": "Library of Congress「GIF Graphics Interchange Format, Version 89a」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000133.shtml" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-021",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "リニア編集とノンリニア編集",
+    "oneLine": "テープの映像を、再生しながら別のテープへ順番に写して並べるのがリニア編集、映像をコンピュータに取り込み、どの場面からでも自由に切り貼り・入れ替えするのがノンリニア編集。",
+    "why": "名前：リニア（linear）は『直線の・順番どおりの』。困りごと：ビデオテープは先頭から順にしか読めない。途中の1場面を差し替えたいだけでも、後ろを全部写し直すことになる。中身：①リニア編集：元のテープを再生し、録画用のテープに必要な場面を頭から順に写していく。順番を変えるには、その位置から先をやり直す。②ノンリニア編集：映像をファイルとしてコンピュータに取り込み、画面の時間軸の上で場面を並べ替え、切り取り、重ねる。元の映像は消えず、何度でもやり直せる。例：動画編集ソフトで、撮った順とは違う順番に場面を並べ、後から BGM を差し替える、はノンリニア編集。押さえどころ：『順にしか触れない』か『どこからでも触れる』か。テープとランダムアクセスの記憶装置の違いがそのまま表れている。混同しやすい点：ノンリニア編集でも、最後に書き出した動画は時間の順に並んだ1本のファイルになる。",
+    "links": [
+      { "id": "C-A1-22-019", "relation": "1コマずつ扱える動画の方式" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "特許第3895848号「ノンリニア映像編集システム」明細書の従来技術の説明（Google Patents が掲載している写し）", "url": "https://patents.google.com/patent/JP3895848B2/ja" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-022",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "可逆圧縮と非可逆圧縮（圧縮率）",
+    "oneLine": "圧縮したデータを元に戻したとき、元とまったく同じに戻るのが可逆圧縮、一部の情報を捨てているので完全には戻らないのが非可逆圧縮。圧縮率は、圧縮後の大きさが元の何割かで表す。",
+    "why": "困りごと：データを小さくすれば保存も送信も楽になるが、文書やプログラムは1ビットでも変わると困る。一方、写真や音楽は、人が気づかない程度に細部を捨てても困らない。中身：文部科学省の『情報Ⅰ』教員研修用教材は、元に戻せる圧縮を可逆圧縮、完全には元に戻らない圧縮を非可逆圧縮とし、非可逆圧縮は可逆圧縮に比べて圧縮率を上げられる場合が多い、と説明する。圧縮率は『圧縮後の大きさ÷元の大きさ』で表すことが多く、例えば 10MB が 2MB になれば圧縮率は 20%（値が小さいほどよく縮んだ）。例：ZIP・PNG・FLAC・ランレングス・ハフマン符号は可逆。JPEG・MP3・AAC は非可逆。押さえどころ：非可逆は、圧縮と展開を繰り返すたびに劣化が積み重なることがある。混同しやすい点：圧縮率は『どれだけ減らしたか（削減率）』の意味で使われることもあるので、どちらの意味かを確かめる。",
+    "links": [
+      { "id": "C-A1-22-023", "relation": "可逆圧縮の方式の例" },
+      { "id": "C-A1-25-017", "relation": "可逆圧縮の方式の例" },
+      { "id": "C-A1-22-024", "relation": "非可逆圧縮の中心の処理" },
+      { "id": "C-A1-20-022", "relation": "圧縮と復元の基本" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "文部科学省「高等学校情報科『情報Ⅰ』教員研修用教材」第2章", "url": "https://www.mext.go.jp/content/20200928-mxt_jogai01-100013300_001.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-023",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "ランレングス",
+    "oneLine": "同じ値が続く所を『値と続いた回数』の組に置き換えて小さくする可逆圧縮の方法。ランレングス（run-length）は『続いた長さ』の意味。",
+    "why": "困りごと：ファクスの白黒の画像のように、同じ色が長く続くデータでは、同じ値を何度も書くのはむだ。中身：『AAAAABBBCCCCCCCC』（16文字）なら、『A5B3C8』（6文字）と書ける。元に戻すときは、A を5回、B を3回、C を8回並べればよいので、元とまったく同じに戻る（可逆）。文部科学省の教材は、ファクスの画像は白や黒が続く部分が多いので相当程度圧縮できる、と説明する。一方で、同じ文字があまり続かないデータでは逆に大きくなる。教材の例では、『intelligence』（12文字）をランレングスで書くと『i1n1t1e1l2i1g1e1n1c1e1』の22文字になり、約2倍になる。押さえどころ：効くのは同じ値が続くデータだけ。混同しやすい点：ハフマン符号は、よく出る値に短い符号を割り当てる可逆圧縮で、値が続いていなくても出る回数に偏りがあれば効く。",
+    "links": [
+      { "id": "C-A1-22-022", "relation": "可逆圧縮の仲間" },
+      { "id": "C-A1-25-017", "relation": "対比（出る回数の偏りを使う）" }
+    ],
+    "confusions": [
+      { "id": "C-A1-25-017", "point": "ランレングスは同じ値の連続を使う。ハフマン符号は値の出る回数の偏りを使う。" }
+    ],
+    "sources": [
+      { "title": "文部科学省「高等学校情報科『情報Ⅰ』教員研修用教材」第2章", "url": "https://www.mext.go.jp/content/20200928-mxt_jogai01-100013300_001.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-024",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "離散コサイン変換（DCT）",
+    "oneLine": "画像の小さなかたまりの明るさの並びを、ゆるやかな変化からこまかい変化までの波の成分の強さに置き換える計算。人の目が気づきにくいこまかい変化の成分を粗くしたり捨てたりして、JPEG などの非可逆圧縮に使う。",
+    "why": "名前：DCT は Discrete Cosine Transform の略。『離散』は飛び飛びの値（画素）を扱うこと、『コサイン』は波の形の関数。困りごと：画素の値をそのまま見ても、どこを捨ててよいかが分からない。中身：JPEG は画像を 8×8 画素のかたまりに分け、それぞれに DCT をかける。結果は64個の成分で、左上ほどゆるやかな変化（全体の明るさ）、右下ほどこまかい変化（細かな模様）を表す。写真では、成分の多くがゆるやかな側に集まり、こまかい側はたいてい小さい。そこで、こまかい側の成分を粗く丸めたり0にしたりすると、見た目をあまり変えずにデータを大きく減らせる。米国議会図書館の形式の説明も、JPEG の非可逆の方式は 8×8 画素のかたまりに DCT をかける、と書いている。例：JPEG の画質の設定を下げるほど、捨てる成分が増えて小さくなるが、かたまりの境目が見える（ブロックノイズ）ようになる。押さえどころ：DCT そのものは元に戻せる変換で、情報を捨てるのはその後の丸め（量子化）。混同しやすい点：ハフマン符号は捨てない可逆の処理で、JPEG でも丸めた後の値を詰めるのに使われる。",
+    "links": [
+      { "id": "C-A1-22-016", "relation": "DCT を使う画像の形式" },
+      { "id": "C-A1-22-022", "relation": "非可逆圧縮の考え方" },
+      { "id": "C-A1-25-017", "relation": "丸めた後に詰める可逆の処理" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "Library of Congress「JPEG Image Encoding Family」（Sustainability of Digital Formats）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000017.shtml" },
+      { "title": "ITU-T（CCITT）Recommendation T.81（JPEG の規格。W3C が掲載している写し）", "url": "https://www.w3.org/Graphics/JPEG/itu-t81.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-025",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "エンコードとデコード",
+    "oneLine": "データを、決まった方式で別の表し方（多くは圧縮した形）に変えるのがエンコード（符号化）、それを元の形に戻すのがデコード（復号）。両方を行う方式や部品をコーデックと呼ぶ。",
+    "why": "困りごと：撮ったままの映像や音声は大きすぎて、そのままでは保存も配信もしにくい。中身：エンコードは、映像を H.264 の形に、音声を AAC の形に変えるように、決まった規則でデータを変換すること。デコードは、受け取った側がその規則を逆にたどって、表示や再生のできる形に戻すこと。コーデック（codec）は coder と decoder を合わせた語。例：動画の配信サービスでは、送る側が元の映像を何種類かのビットレートでエンコードしておき、見る人の機器がデコードして画面に出す。押さえどころ：送る側と受ける側が同じ方式を知っていないと、デコードできず再生できない。混同しやすい点：エンコードは誰でも元に戻せる表し方の変換で、秘密を守るための暗号化とは別。Base64 でエンコードしても中身は誰でも読める。",
+    "links": [
+      { "id": "C-A1-22-012", "relation": "エンコードしたデータを入れる入れ物" },
+      { "id": "C-A1-22-026", "relation": "エンコードで決まるデータ量" },
+      { "id": "C-A1-22-014", "relation": "アナログからの符号化" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-012", "point": "エンコードはデータを変換する処理。コンテナフォーマットは変換したデータを入れる入れ物。" }
+    ],
+    "sources": [
+      { "title": "文部科学省「高等学校情報科『情報Ⅰ』教員研修用教材」第2章", "url": "https://www.mext.go.jp/content/20200928-mxt_jogai01-100013300_001.pdf" },
+      { "title": "MDN Web Docs Glossary「Codec」", "url": "https://developer.mozilla.org/en-US/docs/Glossary/Codec" },
+      { "title": "RFC 4648 The Base16, Base32, and Base64 Data Encodings（IETF, 2006年10月）", "url": "https://www.rfc-editor.org/rfc/rfc4648.txt" },
+      { "title": "MDN Web Docs「Web video codec guide」", "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-026",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "ビットレート",
+    "oneLine": "音声や動画の1秒あたりのデータ量（ビット数）。単位は bit/s（bps）。高いほど画質・音質はよくなりやすいが、保存の容量と通信の帯域を多く使う。",
+    "why": "困りごと：動画を配信するとき、回線が運べる量を超えると再生が止まる。どれだけの量を流すのかを1つの数で表したい。中身：圧縮しない映像なら、ビットレート＝1フレームの画素数×1画素のビット数×1秒のフレーム数。例：800×600 画素、1画素24ビット、1秒30フレームなら、800×600＝480,000 画素、×24＝11,520,000 ビット、×30＝345,600,000 ビット／秒で、約350Mbit/s。これを毎秒送るには、少なくともその帯域が要る。実際の配信はエンコードで圧縮し、数 Mbit/s 程度まで下げて送る。音声なら、標本化周波数×量子化ビット数×チャンネル数（48kHz・16ビット・2チャンネルで 1,536kbit/s）。押さえどころ：ファイルの大きさ＝ビットレート×時間÷8（バイトに直す）。混同しやすい点：ビットレートは1秒あたりの量（速さの単位）、ファイルサイズは全体の量（バイト）。B（バイト）と b（ビット）を取り違えると8倍ずれる。",
+    "links": [
+      { "id": "C-A1-22-013", "relation": "ビットレートを切り替える配信" },
+      { "id": "C-A1-22-014", "relation": "音声のビットレートの元" },
+      { "id": "C-A1-22-025", "relation": "ビットレートを下げる処理" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "IPA 令和6年度 秋期 高度試験 午前Ⅰ 問題冊子（問9）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf" },
+      { "title": "RFC 8216 HTTP Live Streaming（IETF, 2017年8月）", "url": "https://www.rfc-editor.org/rfc/rfc8216" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-027",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "色の3 原色（CMY）と CMYK・キープレート",
+    "oneLine": "印刷では、シアン（C）・マゼンタ（M）・イエロー（Y）のインクを重ねて色を作る（色の3原色）。これに黒（K）を足した4色を CMYK と呼び、輪郭の線を表す黒の版をキープレート（Key Plate）という。",
+    "why": "困りごと：画面は光を出して色を作るが、紙は光を反射するだけなので、色の作り方が逆になる。中身：画面の光の3原色は赤・緑・青（RGB）で、混ぜるほど明るくなり、全部で白になる（加法混色）。印刷の色の3原色はシアン・マゼンタ・イエロー（CMY）で、インクが光を吸い取るので、重ねるほど暗くなる（減法混色）。3色を全部重ねると黒になる。文部科学省の『情報Ⅰ』の教員研修用教材は、プリンタなどでは、この3色に加えて、輪郭線を表す Key Plate（キープレート）として黒を足して使うことが多い、と説明している。K はこのキープレートの K。例：画面を見ながら RGB で作ったチラシも、プリンタではシアン・マゼンタ・イエロー・黒の4色の重なりに置き換えて刷る。押さえどころ：画面は RGB（加法）、印刷は CMY・CMYK（減法）。混同しやすい点：CMY は RGB の補色（シアン＝白から赤を引いた色、など）。",
+    "links": [
+      { "id": "C-A1-22-028", "relation": "映像での色の表し方" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "文部科学省「高等学校情報科『情報Ⅰ』教員研修用教材」第2章", "url": "https://www.mext.go.jp/content/20200928-mxt_jogai01-100013300_001.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-028",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア技術"],
+    "title": "YUV フォーマット（YUV411・YUV422 など）",
+    "oneLine": "色を、明るさ（輝度。Y）と、色の違い（色差。U と V）に分けて表す方式。人の目は明るさより色の細かさに鈍いので、色差の標本を減らしてデータを小さくする。4:2:2 や 4:1:1 は、その減らし方を表す。",
+    "why": "困りごと：映像を RGB のまま全画素で持つと大きすぎる。中身：明るさ（Y）は全画素で持ち、色差（U と V。放送の規格では Cb・Cr と書くことが多い）は横方向に間引く。4:4:4 は間引かない、4:2:2 は色差を横に2画素に1つ、4:1:1 は横に4画素に1つにする。例：ITU-R の勧告 BT.601 の 4:2:2 では、輝度を 13.5MHz、2つの色差をそれぞれ 6.75MHz で標本化する（色差は輝度の半分の回数）。横4画素で数えると、Y が4つ、U が2つ、V が2つで、4:4:4 の12個に対して8個、つまり3分の2のデータ量になる。4:1:1 なら Y4・U1・V1 の6個で半分。押さえどころ：明るさを残して色を間引くので、見た目の劣化が小さいわりにデータを減らせる。混同しやすい点：YUV は色の表し方で、JPEG や MPEG の圧縮の方式そのものではない（圧縮の前の段で使う）。",
+    "links": [
+      { "id": "C-A1-22-027", "relation": "印刷での色の表し方" },
+      { "id": "C-A1-22-020", "relation": "同じ放送の規格で決まる走査の方式" }
+    ],
+    "confusions": [],
+    "figures": ["fig-a1-med-yuv"],
+    "sources": [
+      { "title": "ITU-R Recommendation BT.601-7 Studio encoding parameters of digital television for standard 4:3 and wide-screen 16:9 aspect ratios", "url": "https://www.itu.int/rec/R-REC-BT.601" },
+      { "title": "Library of Congress「MJPEG (Motion JPEG) Video Codec」（4:2:2 と 4:1:1 の色差の標本化に触れる）", "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000063.shtml" },
+      { "title": "RFC 4175 RTP Payload Format for Uncompressed Video（4:4:4・4:2:2・4:1:1・4:2:0 の色差の間引き方。IETF, 2005年9月）", "url": "https://www.rfc-editor.org/rfc/rfc4175.txt" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-029",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア応用"],
+    "title": "レンダリング",
+    "oneLine": "形・材質・光・視点などのデータ（モデル）から、ディスプレイに表示できる画像を計算して作り出す処理。",
+    "why": "名前：レンダリング（rendering）は『描き出すこと』。困りごと：3次元の CG やバーチャルリアリティ（VR）の世界は、物の形や位置を数値で持っているだけで、そのままでは目に見えない。中身：視点から見てどの物がどこに見えるか（隠れる面を消す）、表面にどんな模様を貼るか（テクスチャマッピング）、光でどう明るくなるか（シェーディング）、影や映り込みをどうするか（レイトレーシング・ラジオシティ法）を計算し、画素の色を決める。令和5年度秋期の午前Ⅰの問題は、レンダリングを、仮想世界の情報をディスプレイに描画可能な形式の画像に変換する処理、として問うている。例：ゲームでは1秒に60回など、コマごとにレンダリングする。映画の CG は1コマに長い時間をかけて精密に計算する。押さえどころ：『データ→画像』の変換がレンダリング。混同しやすい点：モデリングは物の形を作ること、シミュレーションは物理法則で物の動きを計算すること。レンダリングはその結果を絵にすること。",
+    "links": [
+      { "id": "C-A1-22-030", "relation": "レンダリングの中の処理" },
+      { "id": "C-A1-22-031", "relation": "レンダリングの中の処理" },
+      { "id": "C-A1-22-032", "relation": "レンダリングの方法" },
+      { "id": "C-A1-22-033", "relation": "レンダリングの方法" }
+    ],
+    "confusions": [],
+    "sources": [
+      { "title": "IPA 令和5年度 秋期 高度試験 午前Ⅰ 問題冊子（問8）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-030",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア応用"],
+    "title": "テクスチャマッピング",
+    "oneLine": "物体の形とは別に用意した模様の画像（テクスチャ）を、物体の表面に貼り付けて、細かな質感を出す方法。",
+    "why": "困りごと：木目やれんがの細かな凹凸を、全部ポリゴン（物の表面を作る小さな多角形）で形として作ると、データも計算も膨大になる。中身：形は単純な面のままにして、表面の各点が模様の画像のどこに当たるかの対応だけを決め、描くときにその点の色を画像から取ってくる。MIT（マサチューセッツ工科大学）のコンピュータグラフィックスの講義資料も、テクスチャマッピングを、表面に画像を対応させて貼る方法として扱っている。例：箱の6つの面に段ボールの写真を貼る、地球の球に世界地図の画像を貼る。押さえどころ：形（モデル）と模様（画像）を分けて持つ。混同しやすい点：シェーディングは光で明るさを付けること、テクスチャマッピングは模様を貼ること。レイトレーシングは視線をたどって見える色を決める方法。",
+    "links": [
+      { "id": "C-A1-22-029", "relation": "全体の処理" },
+      { "id": "C-A1-22-031", "relation": "明るさを付ける処理" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-032", "point": "テクスチャマッピングは表面に模様を貼る。レイトレーシングは視線と物体の交点をたどって見える色を決める。" }
+    ],
+    "sources": [
+      { "title": "MIT 6.837 Computer Graphics（Fall 2001）講義資料（Texture Mapping）", "url": "https://groups.csail.mit.edu/graphics/classes/6.837/F01/Lecture18/lecture18.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-031",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア応用"],
+    "title": "シェーディング（フォンシェーディング・グーローシェーディング）",
+    "oneLine": "物体の面が光でどれだけ明るく見えるかを計算して色を付けること。グーローシェーディングは頂点で明るさを計算して面の中は色を補う。フォンシェーディングは面の向き（法線）を補って、面の中の各点で明るさを計算する。",
+    "why": "困りごと：球のような曲面も、CG では小さな平らな面の集まりで表す。面ごとに1色にすると、継ぎ目がかくかくして見える。中身：①フラットシェーディング：面ごとに1回だけ明るさを計算し、面全体を同じ色にする。速いが角が目立つ。②グーローシェーディング：面の頂点ごとに明るさを計算し、面の中はその色をなめらかに補間する。③フォンシェーディング：頂点の法線（面に垂直な向き）を面の中で補間し、各点でその向きを使って明るさを計算する。MIT の講義資料は、グーローは表面の一部の点で照明の計算をして残りを補間する方法、フォンは法線を補間して各点で照明の計算をする方法、と説明する。例：つやのある球のハイライト（光った点）が面の真ん中に来ると、グーローでは頂点の色から補うので消えたりぼやけたりするが、フォンなら出る。押さえどころ：グーローは色を補う、フォンは向きを補う。フォンのほうが計算は多いがなめらか。混同しやすい点：フォンシェーディング（法線の補間）と、フォンの反射モデル（光の当たり方の式）は別のもの。",
+    "links": [
+      { "id": "C-A1-22-029", "relation": "全体の処理" },
+      { "id": "C-A1-22-030", "relation": "模様を貼る処理" },
+      { "id": "C-A1-22-033", "relation": "面どうしの照り返しまで考える方法" }
+    ],
+    "confusions": [],
+    "figures": ["fig-a1-med-shading"],
+    "sources": [
+      { "title": "MIT 6.837 Computer Graphics（Fall 2001）講義資料（Lecture 15 Illumination and Shading）", "url": "https://groups.csail.mit.edu/graphics/classes/6.837/F01/Lecture15/lecture15.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-032",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア応用"],
+    "title": "レイトレーシング",
+    "oneLine": "視点から画面の各画素へ向けて視線（光線）を飛ばし、最初に当たる物体を求め、そこから反射や透過の方向へさらに線をたどって、その画素の色を決める方法。",
+    "why": "名前：レイ（ray）は『光線』、トレーシング（tracing）は『たどること』。困りごと：鏡のような映り込み、ガラスの透過、はっきりした影を正しく描くには、光の通り道を考える必要がある。中身：MIT の講義資料は、画素ごとに視線と物体との交点を求めるレイキャスティングと、そこから反射・屈折の方向へ再帰的に線を追うレイトレーシングを説明する。全ての画素について視線と全ての物体の交点を計算し、視点に最も近い交点を選べば、手前の物に隠れた面は自然に描かれない（隠面消去）。例：車の CG で、ボディに周りの景色が映り込み、窓の向こうが透けて見える。押さえどころ：視点から逆向きに光をたどる。映り込み・透過・影に強いが、計算量が多い。混同しやすい点：ラジオシティ法は、ざらざらした面どうしの照り返し（拡散反射の相互反射）を計算する方法で、鏡のような映り込みは苦手。テクスチャマッピングは模様を貼る方法。",
+    "links": [
+      { "id": "C-A1-22-029", "relation": "全体の処理" },
+      { "id": "C-A1-22-033", "relation": "対比（拡散反射の相互反射）" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-033", "point": "レイトレーシングは視線をたどり、映り込みや透過に強い。ラジオシティ法は拡散反射面どうしの照り返しを計算する。" },
+      { "id": "C-A1-22-030", "point": "レイトレーシングは視線と物体の交点をたどる。テクスチャマッピングは表面に模様の画像を貼る。" }
+    ],
+    "sources": [
+      { "title": "MIT 6.837 Computer Graphics（Fall 2001）講義資料（Ray Casting・Ray Tracing）", "url": "https://groups.csail.mit.edu/graphics/classes/6.837/F01/Lecture17/lecture17.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "C-A1-22-033",
+    "syllabus": ["デジタル技術", "情報デザイン・情報メディア", "デジタルメディア応用"],
+    "title": "ラジオシティ法",
+    "oneLine": "壁や床のようなざらざらした面（拡散反射面）どうしが、互いに光を照り返し合う効果を計算して、各面の明るさを決める方法。",
+    "why": "名前：ラジオシティ（radiosity）は、面から出ていく光の量を表す熱の伝わり方の分野の言葉から来ている。困りごと：光が直接当たる所だけを明るくすると、部屋の隅や物の陰が真っ黒になり、現実とかけ離れる。現実の部屋では、白い壁や床が光を照り返して、間接的に全体を明るくしている。中身：場面を小さな面に分け、各面が受け取った光をどの面へどれだけ照り返すかを、面どうしの位置関係から計算し、全体が釣り合うまで繰り返す。MIT の講義資料は、ラジオシティを、拡散反射面の間の相互反射を扱う方法として示し、赤い壁の近くの白い床がほんのり赤くなる色のにじみ（カラーブリーディング）が表せる、と説明する。例：建築の内装の CG で、窓から入った光が床や壁に回り込む柔らかい明るさを出す。押さえどころ：拡散反射の相互反射を計算するので、明るさは視点を動かしても変わらない（一度計算すれば使い回せる）。混同しやすい点：鏡のような映り込みや透過はレイトレーシングの得意分野で、ラジオシティ法は苦手。",
+    "links": [
+      { "id": "C-A1-22-032", "relation": "対比（視線をたどる方法）" },
+      { "id": "C-A1-22-031", "relation": "面の明るさを付ける処理" },
+      { "id": "C-A1-22-029", "relation": "全体の処理" }
+    ],
+    "confusions": [
+      { "id": "C-A1-22-032", "point": "ラジオシティ法は拡散反射面どうしの照り返し。レイトレーシングは視線をたどって映り込み・透過・影を描く。" }
+    ],
+    "sources": [
+      { "title": "MIT 6.837 Computer Graphics（Fall 2001）講義資料（Radiosity）", "url": "https://groups.csail.mit.edu/graphics/classes/6.837/F01/Lecture20/lecture20_4up.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類19 情報デザイン・情報メディア）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  }
+]

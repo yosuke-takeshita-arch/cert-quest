@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 330" role="img" aria-labelledby="fig-a1-meas-321-t fig-a1-meas-321-d">
+<title id="fig-a1-meas-321-t">バックアップの 3-2-1 ルール</title>
+<desc id="fig-a1-meas-321-d">3つの数字の意味を、例の置き方で示した図。3は、コピーを3つ持つこと（本番のデータ1つとバックアップ2つ）。2は、2種類の媒体に分けること（例はディスクとテープ）。1は、1つを別の場所に置くこと（例は、テープを別の拠点の金庫に置く）。左の社内の区画に本番のサーバと社内の NAS、右の社外の区画にテープがある。いちばん下に、テープは取り出した後はネットワークにつながっていないので、ランサムウェアが届かないと書いてある。</desc>
+<text x="12" y="20" class="tb">3つ持つ・2種類の媒体・1つは別の場所</text>
+<rect x="12" y="36" width="178" height="170" class="fs sb" stroke-width="1.5" rx="6"/>
+<text x="22" y="56" class="tb">社内</text>
+<rect x="24" y="68" width="154" height="54" class="fs l w1" rx="4"/>
+<text x="34" y="90">①本番のサーバ</text>
+<text x="34" y="110" class="tm">（元のデータ・ディスク）</text>
+<rect x="24" y="136" width="154" height="54" class="fs l w1" rx="4"/>
+<text x="34" y="158">②社内の NAS</text>
+<text x="34" y="178" class="tm">（毎晩のコピー・ディスク）</text>
+<rect x="200" y="36" width="108" height="170" class="fas sa" stroke-width="1.5" rx="6"/>
+<text x="210" y="56" class="tb">別の拠点</text>
+<rect x="210" y="100" width="88" height="68" class="fs l w1" rx="4"/>
+<text x="220" y="124">③テープ</text>
+<text x="220" y="144" class="tm">毎週のコピー</text>
+<text x="220" y="160" class="tm">金庫に保管</text>
+<text x="12" y="230"><tspan class="tb">3</tspan>：①②③の3つ（元1＋バックアップ2）</text>
+<text x="12" y="252"><tspan class="tb">2</tspan>：ディスクとテープの2種類</text>
+<text x="12" y="274"><tspan class="tb">1</tspan>：③を社外の別の場所に</text>
+<text x="12" y="302" class="tm">テープは取り出すとネットワークから外れる。</text>
+<text x="12" y="320" class="tm">ランサムウェアが③まで届かない。</text>
+</svg>

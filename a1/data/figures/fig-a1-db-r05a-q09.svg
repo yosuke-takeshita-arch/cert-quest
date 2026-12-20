@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 606" role="img" aria-labelledby="fig-a1-db-r05a-q09-t fig-a1-db-r05a-q09-d">
+<title id="fig-a1-db-r05a-q09-t">処理内容の表・時間経過の図・選択肢の表</title>
+<desc id="fig-a1-db-r05a-q09-d">いちばん上は処理内容の表。T1とT2は Read 10回・Write 20回。T3とT4は Read 100回だけ。T5とT6は Read 20回・Write 10回。まんなかは時間経過の図で、左から右へ時間が進み、途中にチェックポイント、右端に障害発生がある。線だけはコミットされていないトランザクション、線の先に黒丸はコミットされたトランザクション。T1 はチェックポイントより前に開始してコミット。T2 はチェックポイントより前に開始し、チェックポイントの後、障害より前にコミット。T3 はチェックポイントの後に開始し、障害発生の時点でコミットしていない。T4 はチェックポイントより前に開始し、障害発生の時点でコミットしていない。T5 はチェックポイントの後に開始し、障害より前にコミット。T6 はチェックポイントの後に開始し、障害発生の時点でコミットしていない。いちばん下は選択肢の表で、列はロールフォワードとロールバック。ア：T2，T5／T6。イ：T2，T5／T3，T6。ウ：T1，T2，T5／T6。エ：T1，T2，T5／T3，T6。</desc>
+<rect x="8" y="8" width="304" height="124" class="fs l w1"/>
+<line x1="100" y1="8" x2="100" y2="132" class="l w1"/>
+<line x1="8" y1="52" x2="312" y2="52" class="l w1"/>
+<line x1="8" y1="78" x2="312" y2="78" class="l w1"/>
+<line x1="8" y1="104" x2="312" y2="104" class="l w1"/>
+<text x="54" y="27" text-anchor="middle" class="tb">トランザ</text>
+<text x="54" y="45" text-anchor="middle" class="tb">クション</text>
+<text x="206" y="27" text-anchor="middle" class="tb">データベースに対する</text>
+<text x="206" y="45" text-anchor="middle" class="tb">Read 回数と Write 回数</text>
+<text x="54" y="70" text-anchor="middle">T1，T2</text>
+<text x="206" y="70" text-anchor="middle">Read 10，Write 20</text>
+<text x="54" y="96" text-anchor="middle">T3，T4</text>
+<text x="206" y="96" text-anchor="middle">Read 100</text>
+<text x="54" y="122" text-anchor="middle">T5，T6</text>
+<text x="206" y="122" text-anchor="middle">Read 20，Write 10</text>
+<line x1="10" y1="160" x2="300" y2="160" class="l"/>
+<polygon points="308,160 298,155 298,165" class="ft"/>
+<text x="222" y="152" class="tm">時間</text>
+<line x1="50" y1="190" x2="104" y2="190" class="l"/>
+<circle cx="106" cy="190" r="5" class="ft"/>
+<line x1="70" y1="214" x2="218" y2="214" class="l"/>
+<circle cx="220" cy="214" r="5" class="ft"/>
+<line x1="166" y1="238" x2="270" y2="238" class="l"/>
+<line x1="50" y1="262" x2="270" y2="262" class="l"/>
+<line x1="156" y1="286" x2="243" y2="286" class="l"/>
+<circle cx="245" cy="286" r="5" class="ft"/>
+<line x1="186" y1="310" x2="270" y2="310" class="l"/>
+<rect x="118" y="174" width="30" height="150" class="fs l w1"/>
+<text x="133" y="198" text-anchor="middle">チ</text>
+<text x="133" y="214" text-anchor="middle">ェ</text>
+<text x="133" y="230" text-anchor="middle">ッ</text>
+<text x="133" y="246" text-anchor="middle">ク</text>
+<text x="133" y="262" text-anchor="middle">ポ</text>
+<text x="133" y="278" text-anchor="middle">イ</text>
+<text x="133" y="294" text-anchor="middle">ン</text>
+<text x="133" y="310" text-anchor="middle">ト</text>
+<line x1="270" y1="150" x2="270" y2="330" class="l w2"/>
+<text x="286" y="222" text-anchor="middle">障</text>
+<text x="286" y="238" text-anchor="middle">害</text>
+<text x="286" y="254" text-anchor="middle">発</text>
+<text x="286" y="270" text-anchor="middle">生</text>
+<text x="14" y="195">T1</text>
+<text x="14" y="219">T2</text>
+<text x="14" y="243">T3</text>
+<text x="14" y="267">T4</text>
+<text x="14" y="291">T5</text>
+<text x="14" y="315">T6</text>
+<line x1="12" y1="356" x2="52" y2="356" class="l"/>
+<text x="60" y="361">コミットされていないトランザクション</text>
+<line x1="12" y1="382" x2="46" y2="382" class="l"/>
+<circle cx="48" cy="382" r="5" class="ft"/>
+<text x="60" y="387">コミットされたトランザクション</text>
+<rect x="12" y="410" width="300" height="186" class="fs l w1"/>
+<line x1="48" y1="410" x2="48" y2="596" class="l w1"/>
+<line x1="180" y1="410" x2="180" y2="596" class="l w1"/>
+<text x="114" y="433" text-anchor="middle" class="tb">ロールフォワード</text>
+<text x="246" y="433" text-anchor="middle" class="tb">ロールバック</text>
+<line x1="12" y1="446" x2="312" y2="446" class="l w1"/>
+<text x="30" y="469" text-anchor="middle">ア</text>
+<text x="58" y="469">T2，T5</text>
+<text x="190" y="469">T6</text>
+<line x1="12" y1="483" x2="312" y2="483" class="l w1"/>
+<text x="30" y="506" text-anchor="middle">イ</text>
+<text x="58" y="506">T2，T5</text>
+<text x="190" y="506">T3，T6</text>
+<line x1="12" y1="520" x2="312" y2="520" class="l w1"/>
+<text x="30" y="543" text-anchor="middle">ウ</text>
+<text x="58" y="543">T1，T2，T5</text>
+<text x="190" y="543">T6</text>
+<line x1="12" y1="557" x2="312" y2="557" class="l w1"/>
+<text x="30" y="580" text-anchor="middle">エ</text>
+<text x="58" y="580">T1，T2，T5</text>
+<text x="190" y="580">T3，T6</text>
+</svg>

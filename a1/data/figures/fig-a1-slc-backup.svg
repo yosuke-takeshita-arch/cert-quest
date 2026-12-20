@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 430" role="img" aria-labelledby="fig-a1-slc-backup-t fig-a1-slc-backup-d">
+<title id="fig-a1-slc-backup-t">差分バックアップと増分バックアップ（取る量と戻す手間）</title>
+<desc id="fig-a1-slc-backup-d">日曜にフルバックアップ（全部の写し）を取り、月曜から水曜まで毎日バックアップを取る例を2つ並べた図。上の区画は差分バックアップ。毎日、日曜のフルバックアップから後に変わった分を全部取るので、月曜は月の変更、火曜は月と火の変更、水曜は月と火と水の変更と、日ごとに量が増える。水曜の夜に壊れたら、フルバックアップと水曜の差分の2つで戻せる。下の区画は増分バックアップ。毎日、前の日のバックアップから後に変わった分だけを取るので、毎日の量は小さい。水曜の夜に壊れたら、フルバックアップのあとに月・火・水の増分を順に4つ全部当てて戻す。</desc>
+<text x="12" y="20" class="tb">日曜にフル、月〜水は毎日取る例</text>
+<text x="12" y="40" class="tm">フル＝全部の写し。月・火・水＝その日の変更</text>
+<rect x="8" y="52" width="304" height="170" class="fs sa" stroke-width="1.5" rx="8"/>
+<text x="18" y="74" class="tb">差分バックアップ：フルから後の変更を全部</text>
+<text x="18" y="100">日曜</text>
+<rect x="64" y="86" width="96" height="20" class="fas sb" stroke-width="1"/>
+<text x="112" y="101" text-anchor="middle" class="tb">フル</text>
+<text x="18" y="126">月曜</text>
+<rect x="64" y="112" width="40" height="20" class="fwn sb" stroke-width="1"/>
+<text x="84" y="127" text-anchor="middle">月</text>
+<text x="18" y="152">火曜</text>
+<rect x="64" y="138" width="80" height="20" class="fwn sb" stroke-width="1"/>
+<text x="104" y="153" text-anchor="middle">月＋火</text>
+<text x="18" y="178">水曜</text>
+<rect x="64" y="164" width="120" height="20" class="fwn sb" stroke-width="1"/>
+<text x="124" y="179" text-anchor="middle">月＋火＋水</text>
+<text x="18" y="210" class="ta">水曜の夜に戻す：フル＋水曜の差分＝2つ</text>
+<rect x="8" y="234" width="304" height="186" class="fs sa" stroke-width="1.5" rx="8"/>
+<text x="18" y="256" class="tb">増分バックアップ：前の日から後の変更だけ</text>
+<text x="18" y="282">日曜</text>
+<rect x="64" y="268" width="96" height="20" class="fas sb" stroke-width="1"/>
+<text x="112" y="283" text-anchor="middle" class="tb">フル</text>
+<text x="18" y="308">月曜</text>
+<rect x="64" y="294" width="40" height="20" class="fwn sb" stroke-width="1"/>
+<text x="84" y="309" text-anchor="middle">月</text>
+<text x="18" y="334">火曜</text>
+<rect x="104" y="320" width="40" height="20" class="fwn sb" stroke-width="1"/>
+<text x="124" y="335" text-anchor="middle">火</text>
+<text x="18" y="360">水曜</text>
+<rect x="144" y="346" width="40" height="20" class="fwn sb" stroke-width="1"/>
+<text x="164" y="361" text-anchor="middle">水</text>
+<text x="18" y="392" class="ta">水曜の夜に戻す：フル→月→火→水＝4つ</text>
+<text x="18" y="410" class="tm">毎日取る量は小さいが、戻すときは全部要る</text>
+</svg>

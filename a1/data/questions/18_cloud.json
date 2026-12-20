@@ -1,0 +1,508 @@
+[
+  {
+    "id": "A1-18-001",
+    "syllabus": ["デジタル技術", "クラウド", "基盤技術"],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "IaC（Infrastructure as Code）に関する記述として，最も適切なものはどれか。",
+    "choices": [
+      "インフラストラクチャの自律的なシステム運用を実現するために，インシデントへの対応手順をコードに定義すること",
+      "各種開発支援ツールを利用するために，ツールの連携手順をコードに定義すること",
+      "継続的インテグレーションを実現するために，アプリケーションの生成手順や試験の手順をコードに定義すること",
+      "ソフトウェアによる自動実行を可能にするために，システムの構成や状態をコードに定義すること"
+    ],
+    "answer": 3,
+    "stemPlain": "IaC（サーバなどの基盤をコードとして扱う考え方）の説明として、いちばん合うものを選ぶ。",
+    "explanation": "IaC は Infrastructure as Code の略で、『インフラ（サーバ・ネットワークなどの基盤）をコードとして扱う』という意味。Red Hat の解説は、IaC は IT インフラの管理とプロビジョニング（使える状態に準備すること）を自動化する方法で、設定ファイルでインフラの仕様を定義し、常に同じ環境を用意できるようにする、としている。Microsoft の解説も、目指す環境の状態をコードで表して一貫性を保ち、できれば宣言型（作り方ではなく、あるべき姿を書く形）の定義ファイルを使うべきだとしている。コードに書くのは『システムの構成や状態』で、それをソフトウェアが読んで自動で環境を作る。例：『Web サーバ2台・データベース1台・この通信だけ許可』をファイルに書けば、本番とテストの環境を同じ形で何度でも作れる。",
+    "whyWrong": [
+      "インシデント（障害や攻撃などの出来事）への対応の手順をコードにして自動で動かすのは、運用の手順書（ランブック）の自動化の話。IaC がコードにするのは、対応の手順ではなく、サーバやネットワークの構成そのもの。",
+      "開発を助けるいろいろなツールの連携の手順をコードにするのは、ツールどうしをつなぐ自動化の話。IaC は、ツールのつなぎ方ではなく、システムの基盤の構成を定義する。",
+      "アプリケーションのビルド（生成）とテストの手順をコードにして自動で回すのは、継続的インテグレーション（CI：コードを頻繁にまとめ、自動でビルドとテストをする習慣）のパイプライン。IaC と組み合わせて使うことは多いが、対象はアプリで、基盤の構成ではない。",
+      null
+    ],
+    "memoryTip": "IaC がコードにするのは『手順』ではなく『構成（あるべき姿）』。",
+    "concepts": ["C-A1-18-026", "C-A1-08-036", "C-A1-24-028", "C-A1-24-024"],
+    "pastExam": { "year": "令和5年度", "period": "秋期", "exam": "情報処理安全確保支援士試験", "part": "午前Ⅰ", "no": 5, "modified": false },
+    "sources": [
+      { "title": "IPA 令和5年度 秋期 高度試験 午前Ⅰ 問題冊子（問5）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf" },
+      { "title": "IPA 令和5年度 秋期 高度試験 午前Ⅰ 解答例（問5：エ）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf" },
+      { "title": "Red Hat「IaC (Infrastructure as Code) とは」", "url": "https://www.redhat.com/ja/topics/automation/what-is-infrastructure-as-code-iac" },
+      { "title": "Microsoft Learn「コードとしてのインフラストラクチャ (IaC) とは」", "url": "https://learn.microsoft.com/ja-jp/devops/deliver/what-is-infrastructure-as-code" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-002",
+    "syllabus": ["デジタル技術", "クラウド", "クラウドサービス"],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "スケールインの説明として，適切なものはどれか。",
+    "choices": [
+      "想定されるCPU使用率に対して，サーバの能力が過剰なとき，CPUの能力を減らすこと",
+      "想定されるシステムの処理量に対して，サーバの台数が過剰なとき，サーバの台数を減らすこと",
+      "想定されるシステムの処理量に対して，サーバの台数が不足するとき，サーバの台数を増やすこと",
+      "想定されるメモリ使用率に対して，サーバの能力が不足するとき，メモリの容量を増やすこと"
+    ],
+    "answer": 1,
+    "stemPlain": "『スケールイン』とは何をすることかを選ぶ。",
+    "explanation": "処理の量に合わせて能力を変えるやり方は、『縦』と『横』の2つの向きで4つに分かれる。横（台数）：台数を増やすのがスケールアウト、減らすのがスケールイン。縦（1台の強さ）：CPU やメモリを強くするのがスケールアップ、弱くするのがスケールダウン。スケールインは、処理の量に対してサーバが多すぎるときに台数を減らして、無駄な費用を省くこと。例：セールの日に6台に増やした Web サーバを、終わったあと2台に戻す。クラウドでは、使った分だけ払うので、スケールインがそのまま費用の削減になる。",
+    "whyWrong": [
+      "CPU の能力を減らして1台を弱くするのはスケールダウン。台数ではなく1台の強さを変える縦の向きのやり方。",
+      null,
+      "台数が足りないときに台数を増やすのはスケールアウト。スケールインはその逆で、台数を減らす。",
+      "メモリの容量を増やして1台を強くするのはスケールアップ。台数ではなく1台の強さを変えるやり方。"
+    ],
+    "memoryTip": "アウト・イン＝横（台数）、アップ・ダウン＝縦（1台の強さ）。インは『内へ縮める』。",
+    "concepts": ["C-A1-18-013", "C-A1-18-002"],
+    "figures": ["fig-a1-cld-scale"],
+    "pastExam": { "year": "令和5年度", "period": "春期", "exam": "情報処理安全確保支援士試験", "part": "午前Ⅰ", "no": 5, "modified": false },
+    "sources": [
+      { "title": "IPA 令和5年度 春期 高度試験 午前Ⅰ 問題冊子（問5）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf" },
+      { "title": "IPA 令和5年度 春期 高度試験 午前Ⅰ 解答例（問5：イ）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf" },
+      { "title": "Microsoft Learn「スケールアウトのための設計」（Azure Architecture Center）", "url": "https://learn.microsoft.com/ja-jp/azure/architecture/guide/design-principles/scale-out" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-003",
+    "syllabus": ["デジタル技術", "クラウド", "基盤技術"],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "サーバプロビジョニングツールを使用する目的として，適切なものはどれか。",
+    "choices": [
+      "サーバ上のサービスが動作しているかどうかを，他のシステムからリモートで監視する。",
+      "サーバにインストールされているソフトウェアを一元的に管理する。",
+      "サーバを監視して，システムやアプリケーションのパフォーマンスを管理する。",
+      "システム構成をあらかじめ記述しておくことによって，サーバを自動的に構成する。"
+    ],
+    "answer": 3,
+    "stemPlain": "サーバを使える状態に準備するための道具（サーバプロビジョニングツール）を、何のために使うかを選ぶ。",
+    "explanation": "プロビジョニング（provisioning）は『必要に応じて準備しておくこと』で、サーバなら、OS やミドルウェアを入れ、設定をして、すぐ使える状態にすること。サーバプロビジョニングツールは、その作業を、あらかじめ書いておいた構成の定義から自動で行う道具。Red Hat の解説は、IaC（Infrastructure as Code）は IT インフラの管理とプロビジョニングを自動化する方法で、設定ファイルでインフラの仕様を定義し、常に同じ環境を用意できるようにする、としている。例：『OS はこの版、Web サーバのソフトを入れ、この設定ファイルを置く』と書いておけば、サーバを10台作るときも、手作業の抜けや違いなしに同じ構成がそろう。",
+    "whyWrong": [
+      "サービスが動いているかを外から見張るのは、死活監視（サーバやサービスが生きているかを定期的に確かめること）の道具の目的。サーバを準備して構成するプロビジョニングとは役割が違う。",
+      "サーバに入っているソフトウェアを一覧にしてまとめて管理するのは、ソフトウェアの資産管理（どの機械にどのソフトのどの版が入っているかを把握すること）の目的。今ある状態を把握する仕事で、構成を自動で作る仕事ではない。",
+      "サーバを見張って、システムやアプリの性能（応答の速さ・負荷）を管理するのは、性能監視の道具の目的。動いている間の様子を見る仕事で、使い始める前の準備ではない。",
+      null
+    ],
+    "memoryTip": "プロビジョニング＝準備。書いておいた構成どおりに、自動でサーバを組み立てる。",
+    "concepts": ["C-A1-08-036", "C-A1-18-026"],
+    "pastExam": { "year": "令和5年度", "period": "春期", "exam": "情報処理安全確保支援士試験", "part": "午前Ⅰ", "no": 17, "modified": false },
+    "sources": [
+      { "title": "IPA 令和5年度 春期 高度試験 午前Ⅰ 問題冊子（問17）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf" },
+      { "title": "IPA 令和5年度 春期 高度試験 午前Ⅰ 解答例（問17：エ）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf" },
+      { "title": "Red Hat「IaC (Infrastructure as Code) とは」", "url": "https://www.redhat.com/ja/topics/automation/what-is-infrastructure-as-code-iac" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-004",
+    "syllabus": ["デジタル技術", "クラウド", "基盤技術"],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "コンテナ型仮想化の説明として，適切なものはどれか。",
+    "choices": [
+      "物理サーバと物理サーバの仮想環境とがOSを共有するので，物理サーバか物理サーバの仮想環境のどちらかにOSをもてばよい。",
+      "物理サーバにホストOSをもたず，物理サーバにインストールした仮想化ソフトウェアによって，個別のゲストOSをもった仮想サーバを動作させる。",
+      "物理サーバのホストOSと仮想化ソフトウェアによって，プログラムの実行環境を仮想化するので，仮想サーバに個別のゲストOSをもたない。",
+      "物理サーバのホストOSにインストールした仮想化ソフトウェアによって，個別のゲストOSをもった仮想サーバを動作させる。"
+    ],
+    "answer": 2,
+    "stemPlain": "仮想化のやり方のうち、『コンテナ型』の説明を選ぶ。ホスト OS（物理の機械に入れた OS）とゲスト OS（仮想のサーバごとの OS）の有り無しで見分ける。",
+    "explanation": "米国国立標準技術研究所（NIST）の SP 800-190 は、仮想マシンはハイパーバイザーでハードウェアの水準から隔離し、仮想マシンごとに完全な OS を持つのに対し、コンテナは、複数のアプリが同じ OS のカーネル（中核部分）を共有しながら互いに隔離される、としている。つまりコンテナ型は、物理サーバのホスト OS の上で、コンテナを扱うソフトウェアがアプリの実行環境だけを区切って作り、仮想のサーバごとにゲスト OS を持たない。OS を丸ごと持たないぶん軽く、すぐに起動でき、持ち運びやすい。その反面、カーネルを共有するので、隔離は仮想マシンほどはっきりしない。",
+    "whyWrong": [
+      "コンテナが共有するのはホスト OS の中核で、OS は物理サーバ（ホスト）の側に必ず要る。『どちらかに OS を持てばよい』という、仮想環境の側だけに OS を置く形はコンテナ型ではない。",
+      "物理サーバにホスト OS を持たず、仮想化のソフトウェア（ハイパーバイザー）を機械に直接入れて、ゲスト OS を持つ仮想サーバを動かすのは、ハイパーバイザー型のサーバ仮想化。",
+      null,
+      "ホスト OS の上に仮想化のソフトウェアを入れ、ゲスト OS を持つ仮想サーバを動かすのは、ホスト型のサーバ仮想化。仮想サーバごとにゲスト OS を持つ点で、コンテナ型と違う。"
+    ],
+    "memoryTip": "ゲスト OS を持つ＝仮想マシン（ホスト OS 無し→ハイパーバイザー型、有り→ホスト型）。ゲスト OS を持たない＝コンテナ型。",
+    "concepts": ["C-A1-18-020", "C-A1-18-019", "C-A1-04-017"],
+    "figures": ["fig-a1-cld-container-vm"],
+    "pastExam": { "year": "令和4年度", "period": "秋期", "exam": "情報処理安全確保支援士試験", "part": "午前Ⅰ", "no": 5, "modified": false },
+    "sources": [
+      { "title": "IPA 令和4年度 秋期 高度試験 午前Ⅰ 問題冊子（問5）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf" },
+      { "title": "IPA 令和4年度 秋期 高度試験 午前Ⅰ 解答例（問5：ウ）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf" },
+      { "title": "NIST SP 800-190「Application Container Security Guide」", "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf" },
+      { "title": "Red Hat「ハイパーバイザーとは」", "url": "https://www.redhat.com/ja/topics/virtualization/what-is-a-hypervisor" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-005",
+    "syllabus": ["デジタル技術", "クラウド", "基盤技術"],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "内部ネットワークのPCからインターネット上のWebサイトを参照するときに，DMZに設置したVDI（Virtual Desktop Infrastructure）サーバ上のWebブラウザを利用すると，未知のマルウェアがPCにダウンロードされるのを防ぐというセキュリティ上の効果が期待できる。この効果を生み出すVDIサーバの動作の特徴はどれか。",
+    "choices": [
+      "Webサイトからの受信データを受信処理した後，IPsecでカプセル化し，PCに送信する。",
+      "Webサイトからの受信データを受信処理した後，実行ファイルを削除し，その他のデータをPCに送信する。",
+      "Webサイトからの受信データを受信処理した後，生成したデスクトップ画面の画像データだけをPCに送信する。",
+      "Webサイトからの受信データを受信処理した後，不正なコード列が検知されない場合だけPCに送信する。"
+    ],
+    "answer": 2,
+    "stemPlain": "Web を見るブラウザを、社内の PC ではなく、外との境目に置いた VDI（仮想デスクトップ）のサーバで動かすと、知られていないウイルスも PC に入りにくい。なぜそうなるのかを選ぶ。",
+    "explanation": "VDI は Virtual Desktop Infrastructure（仮想デスクトップ基盤）の略。Microsoft Azure の解説は、VDI を、中央のサーバでホストされた仮想デスクトップに、ほとんどどの端末からでもアクセスできる手段としている。DMZ（インターネットと社内の間に置く緩衝の区画）の VDI サーバでブラウザを動かすと、Web サイトから届いたデータは、VDI サーバの中で受け取られ、処理される。社内の PC に送られるのは、できあがったデスクトップ画面の画像だけで、Web サイトのファイルそのものは PC に届かない。だから、まだ見つかっていない（未知の）マルウェアでも、PC に入り込む道が無い。中身を見て悪いものを探すのではなく、そもそもデータを渡さないので、未知のものにも効く。",
+    "whyWrong": [
+      "IPsec（IP の通信を暗号化して守る仕組み）でカプセル化しても、通り道を守るだけで、届いたデータの中身はそのまま PC に届く。マルウェアも暗号化されて一緒に届いてしまう。",
+      "実行ファイルを消しても、文書ファイルに仕込まれたマクロや、ブラウザの弱点を突くスクリプトなど、実行ファイル以外の形のマルウェアは PC に届く。データそのものを渡している点が問題。",
+      null,
+      "不正なコード列を探して見つからなかったものだけ送るのは、既に知られている特徴（シグネチャ）と照らし合わせるやり方。まだ知られていない未知のマルウェアは見つけられず、そのまま PC に届く。"
+    ],
+    "memoryTip": "VDI で Web を見ると、PC に届くのは『画面の絵』だけ。データを渡さないから未知のマルウェアにも効く。",
+    "concepts": ["C-A1-18-027", "C-A1-03-029"],
+    "figures": ["fig-a1-cld-vdi"],
+    "pastExam": { "year": "令和4年度", "period": "春期", "exam": "情報処理安全確保支援士試験", "part": "午前Ⅰ", "no": 14, "modified": false },
+    "sources": [
+      { "title": "IPA 令和4年度 春期 高度試験 午前Ⅰ 問題冊子（問14）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_qs.pdf" },
+      { "title": "IPA 令和4年度 春期 高度試験 午前Ⅰ 解答例（問14：ウ）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_ans.pdf" },
+      { "title": "Microsoft Azure「仮想デスクトップ インフラストラクチャ (VDI) とは」", "url": "https://azure.microsoft.com/ja-jp/resources/cloud-computing-dictionary/what-is-virtual-desktop-infrastructure-vdi" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-006",
+    "syllabus": ["デジタル技術", "クラウド", "クラウドサービス"],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "システムが使用する物理サーバの処理能力を，負荷状況に応じて調整する方法としてのスケールインの説明はどれか。",
+    "choices": [
+      "システムを構成する物理サーバの台数を増やすことによって，システムとしての処理能力を向上する。",
+      "システムを構成する物理サーバの台数を減らすことによって，システムとしてのリソースを最適化し，無駄なコストを削減する。",
+      "高い処理能力のCPUへの交換やメモリの追加などによって，システムとしての処理能力を向上する。",
+      "低い処理能力のCPUへの交換やメモリの削減などによって，システムとしてのリソースを最適化し，無駄なコストを削減する。"
+    ],
+    "answer": 1,
+    "stemPlain": "負荷に合わせてサーバの能力を変えるやり方のうち、『スケールイン』の説明を選ぶ。",
+    "explanation": "台数を変えるか（横）、1台の強さを変えるか（縦）と、増やすか減らすかの組み合わせで4つに分かれる。スケールアウト＝台数を増やす、スケールイン＝台数を減らす、スケールアップ＝1台を強くする（CPU を速いものに替える・メモリを足す）、スケールダウン＝1台を弱くする。スケールインは、負荷が下がったときに台数を減らし、余っている資源と費用の無駄をなくすこと。Microsoft の設計の指針も、スケールアウトの考え方では、需要に合わせてインスタンス（仮想のサーバ1台分）を足したり引いたりする、としている。",
+    "whyWrong": [
+      "台数を増やして処理能力を上げるのはスケールアウト。スケールインはその逆で、台数を減らす。",
+      null,
+      "速い CPU への交換やメモリの追加で1台を強くするのはスケールアップ。台数ではなく1台の強さを変える。",
+      "遅い CPU への交換やメモリを減らして1台を弱くするのはスケールダウン。コストを減らす目的は同じでも、台数ではなく1台の強さを変える。"
+    ],
+    "memoryTip": "台数を変える＝アウト（増）・イン（減）。1台の強さを変える＝アップ（強）・ダウン（弱）。",
+    "concepts": ["C-A1-18-013", "C-A1-18-012"],
+    "figures": ["fig-a1-cld-scale"],
+    "pastExam": { "year": "令和3年度", "period": "秋期", "exam": "情報処理安全確保支援士試験", "part": "午前Ⅰ", "no": 5, "modified": false },
+    "sources": [
+      { "title": "IPA 令和3年度 秋期 高度試験 午前Ⅰ 問題冊子（問5）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_koudo_am1_qs.pdf" },
+      { "title": "IPA 令和3年度 秋期 高度試験 午前Ⅰ 解答例（問5：イ）", "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_koudo_am1_ans.pdf" },
+      { "title": "Microsoft Learn「スケールアウトのための設計」（Azure Architecture Center）", "url": "https://learn.microsoft.com/ja-jp/azure/architecture/guide/design-principles/scale-out" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-007",
+    "syllabus": ["デジタル技術", "クラウド", "クラウドサービス"],
+    "format": "not",
+    "difficulty": 2,
+    "stem": "NIST SP 800-145が定めるクラウドの特性の説明として，適切でないものはどれか。",
+    "choices": [
+      "オンデマンドセルフサービスとは，事業者の担当者とやりとりせずに，利用者が必要なときに資源を自動で確保できることをいう。",
+      "幅広いネットワークアクセスとは，スマートフォンやPCなどさまざまな端末から，標準のしくみでネットワーク越しに使えることをいう。",
+      "スピーディな拡張性とは，需要に合わせて資源をすばやく増やしたり減らしたりでき，利用者からは無限にあるように見えることをいう。",
+      "サービスが計測可能であることとは，事業者が応答時間などの性能を測り，決めた水準を利用者に保証することをいう。"
+    ],
+    "answer": 3,
+    "stemPlain": "米国の NIST（国立標準技術研究所）が決めた、クラウドの5つの特性の説明のうち、間違っているものを選ぶ。",
+    "explanation": "NIST SP 800-145 は、サービスが計測可能であること（Measured service）を、クラウドのシステムが、ストレージ・処理・通信量・利用中のアカウントなど、サービスの種類に合った単位で計測する仕組みを使って資源の使用を自動で制御・最適化し、資源の使用量を見張り・制御・報告できて、事業者と利用者の両方に見える状態にすること、としている。測るのは『使った量』で、それが使った分だけ払う料金の土台になる。性能を測って一定の水準を約束するのは SLA（Service Level Agreement：サービスの水準を事業者と利用者で取り決めた合意）の話で、クラウドの特性の名前ではない。",
+    "whyWrong": [
+      "正しい説明。NIST は、オンデマンドセルフサービスを、事業者ごとの担当者とのやりとりなしに、利用者が必要に応じて自動でサーバの時間やネットワークストレージなどを確保できること、としている。",
+      "正しい説明。NIST は、幅広いネットワークアクセスを、携帯電話・タブレット・ノート PC・ワークステーションなど、さまざまな端末から使いやすい標準の仕組みで、ネットワーク越しに使えること、としている。",
+      "正しい説明。NIST は、スピーディな拡張性を、需要に合わせてすばやく外へ広げたり内へ縮めたりでき、利用者からは、いつでもいくらでも使えるように見えることが多い、としている。",
+      null
+    ],
+    "memoryTip": "『計測可能』で測るのは使った量（料金の土台）。性能の約束は SLA。",
+    "concepts": ["C-A1-18-002", "C-A1-18-016", "C-A1-18-013"],
+    "sources": [
+      { "title": "NIST SP 800-145「The NIST Definition of Cloud Computing」", "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-008",
+    "syllabus": ["デジタル技術", "クラウド", "クラウドサービス"],
+    "format": "combo",
+    "difficulty": 2,
+    "stem": "クラウドサービスの提供形態のうち，仮想サーバなどの基盤を借り，その上のOSやミドルウェアは利用者が管理するものを（ア），事業者が用意した実行環境に利用者が自分のアプリケーションを配置し，OSやミドルウェアの管理は事業者が行うものを（イ）という。（ア），（イ）に入れる字句の組合せとして，適切なものはどれか。",
+    "choices": [
+      "（ア）IaaS　（イ）PaaS",
+      "（ア）IaaS　（イ）SaaS",
+      "（ア）DaaS　（イ）PaaS",
+      "（ア）DaaS　（イ）SaaS"
+    ],
+    "answer": 0,
+    "stemPlain": "クラウドで借りる範囲の呼び名。『サーバだけ借りて OS から上は自分で管理』と、『アプリを置けば動く環境を借りる』のそれぞれの名前を選ぶ。",
+    "explanation": "NIST SP 800-145 は、IaaS（Infrastructure as a Service）の利用者は、その下のクラウドの基盤は管理しないが、OS・ストレージ・置いたアプリは管理する、とし、PaaS（Platform as a Service）の利用者は、ネットワーク・サーバ・OS・ストレージを管理せず、置いたアプリと、その実行環境の一部の設定を管理する、としている。（ア）基盤を借りて OS から上を自分で管理するのは IaaS。（イ）事業者の実行環境に自分のアプリを置き、OS やミドルウェアの管理を任せるのは PaaS。総務省のガイドラインの概要も、IaaS では利用者が仮想環境で動く OS を含むすべてのソフトウェアを管理する、としている。",
+    "whyWrong": [
+      null,
+      "（イ）が誤り。SaaS（Software as a Service）は、できあがったアプリそのものを借りて使う形で、利用者が自分のアプリを置くことはしない。（ア）の IaaS は合っている。",
+      "（ア）が誤り。DaaS（Desktop as a Service）は、仮想のデスクトップ（パソコンの画面の環境）を借りる形で、OS やミドルウェアを利用者が管理する前提の基盤を借りるものではない。（イ）の PaaS は合っている。",
+      "（ア）（イ）の両方が誤り。（ア）の DaaS は仮想のデスクトップを借りる形、（イ）の SaaS はできあがったアプリを借りる形。基盤を借りて OS から上を管理するのは IaaS、自分のアプリを置く実行環境を借りるのは PaaS。"
+    ],
+    "memoryTip": "I＝Infrastructure（土台だけ）、P＝Platform（アプリを置く台）、S＝Software（アプリそのもの）。",
+    "concepts": ["C-A1-18-001", "C-A1-18-008", "C-A1-02-007"],
+    "figures": ["fig-a1-cld-xaas"],
+    "sources": [
+      { "title": "NIST SP 800-145「The NIST Definition of Cloud Computing」", "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf" },
+      { "title": "総務省「クラウドサービス利用・提供における適切な設定のためのガイドライン」概要", "url": "https://www.soumu.go.jp/main_content/000843319.pdf" },
+      { "title": "Microsoft Azure「仮想デスクトップ インフラストラクチャ (VDI) とは」", "url": "https://azure.microsoft.com/ja-jp/resources/cloud-computing-dictionary/what-is-virtual-desktop-infrastructure-vdi" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-009",
+    "syllabus": ["デジタル技術", "クラウド", "クラウドサービス"],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "同じ法令の規制を受ける複数の病院が，規制の要件を満たすクラウド基盤を共同で用意し，参加する病院だけで使うことにした。この配置モデルはどれか。",
+    "choices": [
+      "プライベートクラウド",
+      "コミュニティクラウド",
+      "パブリッククラウド",
+      "マルチクラウド"
+    ],
+    "answer": 1,
+    "stemPlain": "目的や規制が同じ病院どうしが、共同で1つのクラウドを用意して、その仲間だけで使う。この形の名前を選ぶ。",
+    "explanation": "決め手は、①関心（規制）が共通する ②いくつかの組織が ③その仲間だけで専用に使う、の3つ。NIST SP 800-145 は、コミュニティクラウドを、使命・セキュリティの要件・方針・法令の順守などの関心が共通する組織からなる、特定の利用者の集まりが専用に使うために用意されたクラウドの基盤としている。1つの組織の専用ではなく、誰でも使えるわけでもない、その間の形。費用を仲間で分け合いながら、規制に合わせた基盤を使える。",
+    "whyWrong": [
+      "プライベートクラウドは、1つの組織（その中の複数の部門など）が専用に使うクラウド。複数の病院という別々の組織が共同で使う形には当たらない。",
+      null,
+      "パブリッククラウドは、一般の人々が広く使えるように用意されたクラウド。参加する病院だけに限って使う形ではない。",
+      "マルチクラウドは、1つの組織が複数の事業者のクラウドを使い分ける形。複数の組織が1つのクラウドを共同で使う形とは向きが逆。"
+    ],
+    "memoryTip": "コミュニティ＝同じ関心の仲間だけで共同利用。プライベート＝1組織、パブリック＝誰でも。",
+    "concepts": ["C-A1-18-005", "C-A1-18-004", "C-A1-18-003", "C-A1-18-007"],
+    "figures": ["fig-a1-cld-deploy"],
+    "sources": [
+      { "title": "NIST SP 800-145「The NIST Definition of Cloud Computing」", "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf" },
+      { "title": "Red Hat「マルチクラウドとは」", "url": "https://www.redhat.com/ja/topics/cloud-computing/what-is-multicloud" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-010",
+    "syllabus": ["デジタル技術", "クラウド", "クラウドサービス"],
+    "format": "scenario",
+    "difficulty": 2,
+    "stem": "通信販売のA社は，顧客情報を自社専用のプライベートクラウドで管理している。年末のセールの期間だけアクセスが急増するので，その期間はあふれた処理をパブリッククラウドの仮想サーバに回し，両方の環境を連携させて1つのシステムとして動かすことにした。A社が採用したクラウドの利用形態はどれか。",
+    "choices": [
+      "オンプレミス",
+      "マルチクラウド",
+      "コミュニティクラウド",
+      "ハイブリッドクラウド"
+    ],
+    "answer": 3,
+    "stemPlain": "自社専用のクラウドと、誰でも使えるクラウドをつないで、忙しい時期だけ外にも処理を回す。この使い方の名前を選ぶ。",
+    "explanation": "決め手は、種類の違うクラウド（プライベートとパブリック）を連携させ、1つのシステムとして動かしている点。NIST SP 800-145 は、ハイブリッドクラウドを、2つ以上の別々のクラウドの基盤（プライベート・コミュニティ・パブリック）が、それぞれ独立したまま、データとアプリの持ち運びを可能にする技術で結び付けられたものとし、例として、クラウドの間で負荷を分けるクラウドバースティング（あふれた処理を別のクラウドに回すこと）を挙げている。A社の使い方はまさにこれ。",
+    "whyWrong": [
+      "オンプレミスは、自社で設備を持って運用する形。A社は顧客情報を自社専用のクラウドに置いたうえ、パブリッククラウドともつないでいるので、設備を持って運用するだけの形には当たらない。",
+      "マルチクラウドは、複数の事業者のクラウドを用途ごとに使い分ける形。Red Hat の解説は、種類の違う環境の間に統合や連携があるものをハイブリッドと呼び、マルチクラウドと区別している。A社はプライベートとパブリックを連携させて1つのシステムにしている。",
+      "コミュニティクラウドは、関心が共通する複数の組織が、その仲間だけで共同で使うクラウド。A社1社が、自社専用のクラウドとパブリッククラウドを組み合わせる形ではない。",
+      null
+    ],
+    "memoryTip": "ハイブリッド＝種類の違うクラウドを『つないで1つに』。マルチ＝複数の事業者を『使い分け』。",
+    "concepts": ["C-A1-18-006", "C-A1-18-007", "C-A1-18-010", "C-A1-18-005"],
+    "figures": ["fig-a1-cld-deploy"],
+    "sources": [
+      { "title": "NIST SP 800-145「The NIST Definition of Cloud Computing」", "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf" },
+      { "title": "Red Hat「マルチクラウドとは」", "url": "https://www.redhat.com/ja/topics/cloud-computing/what-is-multicloud" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-011",
+    "syllabus": ["デジタル技術", "クラウド", "クラウドサービス"],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "IaaSを利用してWebシステムを構築する。共有責任モデルの考え方に基づくとき，一般に利用者が責任を負う作業はどれか。",
+    "choices": [
+      "データセンターの建物への入退室を管理し，記録を残す。",
+      "仮想サーバ上のOSに，セキュリティ更新プログラムを適用する。",
+      "仮想サーバを動かすハイパーバイザーの脆弱性に対処する。",
+      "故障した物理ディスクを廃棄する前に，データを消去する。"
+    ],
+    "answer": 1,
+    "stemPlain": "仮想サーバを借りる形（IaaS）でシステムを作るとき、事業者と利用者で守る仕事を分ける考え方に照らして、利用者がやる仕事を選ぶ。",
+    "explanation": "総務省の『クラウドサービス利用・提供における適切な設定のためのガイドライン』の概要は、事業者と利用者が協力してクラウドサービスに対する責任を共有することが必要（責任共有モデル）とし、IaaS では、利用者の責任は仮想環境上で動いている OS を含むすべてのソフトウェアの管理、IaaS 事業者の責任は、ゲスト OS などが動くための仮想環境の構築と管理など、提供する仮想環境から下の設定、としている。仮想サーバの OS は利用者の受け持ちなので、セキュリティ更新プログラムを当てるのは利用者の仕事。当てないまま放っておくと、事業者は代わりに当ててくれない。",
+    "whyWrong": [
+      "データセンターの建物への入退室の管理は、物理の設備を持つ事業者の受け持ち。IaaS の利用者は建物に入ることもなく、管理できない。",
+      null,
+      "ハイパーバイザー（物理サーバの上で仮想サーバを動かすソフトウェア）は、事業者が提供する仮想環境の一部で、事業者の受け持ち。利用者が管理するのは、その上で動く OS から上。",
+      "物理ディスクの故障の対応や廃棄の前のデータ消去は、物理の機器を持つ事業者の受け持ち。利用者は、契約の前に事業者がどう消すかを確かめる立場になる。"
+    ],
+    "memoryTip": "IaaS の境目は仮想サーバの OS。OS から上は利用者、仮想環境から下は事業者。",
+    "concepts": ["C-A1-18-008", "C-A1-18-001", "C-A1-02-007", "C-A1-04-015"],
+    "figures": ["fig-a1-cld-xaas"],
+    "sources": [
+      { "title": "総務省「クラウドサービス利用・提供における適切な設定のためのガイドライン」概要", "url": "https://www.soumu.go.jp/main_content/000843319.pdf" },
+      { "title": "NIST SP 800-145「The NIST Definition of Cloud Computing」", "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-012",
+    "syllabus": ["デジタル技術", "クラウド", "クラウドサービス"],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "データを置く場所に加えて，運用を行う要員，設定などのメタデータ，運用の仕組みまでを特定の国・地域の中にとどめ，その地域の法と管理の下で使えるようにしたクラウドはどれか。",
+    "choices": [
+      "コミュニティクラウド",
+      "プライベートクラウド",
+      "ソブリンクラウド",
+      "ハイブリッドクラウド"
+    ],
+    "answer": 2,
+    "stemPlain": "データだけでなく、運用する人や設定の情報まで1つの国・地域の中に閉じて、その地域の法律で守れるようにしたクラウドの名前を選ぶ。",
+    "explanation": "ソブリン（sovereign）は『主権を持つ』という意味で、データ主権（データをその国・地域の法と管理の下に置くこと）を守るためのクラウド。AWS は、欧州向けの『AWS European Sovereign Cloud』について、設備を EU の中だけに置き、日々の運用は EU に住む人だけが行い、顧客が作る役割・権限・設定などのメタデータもすべて EU の中に置けるとしている。決め手は、データの場所だけでなく、運用する人・メタデータ・運用の仕組みまでを、その地域にとどめる点。",
+    "whyWrong": [
+      "コミュニティクラウドは、関心が共通する複数の組織が、その仲間だけで共同で使うクラウド。誰が使うかで分けた呼び名で、データや運用を特定の国・地域にとどめることを決め手にした呼び名ではない。",
+      "プライベートクラウドは、1つの組織が専用に使うクラウド。専用であっても、運用する人や設定の情報がどの国にあるかは決まっておらず、地域の法と管理の下に置くことを決め手にした呼び名ではない。",
+      null,
+      "ハイブリッドクラウドは、種類の違うクラウド（プライベートとパブリックなど）をつないで1つのように使う形。組み合わせ方の呼び名で、データや運用を特定の地域にとどめる仕組みではない。"
+    ],
+    "memoryTip": "ソブリン＝主権。データの場所だけでなく、人・メタデータ・運用までその国の中に。",
+    "concepts": ["C-A1-18-009", "C-A1-18-011", "C-A1-18-015", "C-A1-18-005", "C-A1-18-004", "C-A1-18-006"],
+    "sources": [
+      { "title": "Amazon（aboutamazon.eu）「Built, operated, controlled, and secured in Europe: AWS unveils new sovereign controls and governance structure for the AWS European Sovereign Cloud」", "url": "https://www.aboutamazon.eu/news/aws/built-operated-controlled-and-secured-in-europe-aws-unveils-new-sovereign-controls-and-governance-structure-for-the-aws-european-sovereign-cloud" },
+      { "title": "NIST SP 800-145「The NIST Definition of Cloud Computing」", "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-013",
+    "syllabus": ["デジタル技術", "クラウド", "クラウドサービス"],
+    "format": "single",
+    "difficulty": 1,
+    "stem": "SaaSの事業者が，1つのアプリケーションの実行環境を多数の顧客企業に共用させ，各企業のデータは互いに参照できないように分離して提供する方式はどれか。",
+    "choices": [
+      "マルチクラウド",
+      "ベアメタルクラウド",
+      "スケールアウト",
+      "マルチテナンシー"
+    ],
+    "answer": 3,
+    "stemPlain": "1つの仕組みを多くの会社で分け合い、それぞれの会社のデータは見えないように分ける方式の名前を選ぶ。",
+    "explanation": "テナント（tenant）は『借り主』。Red Hat の解説は、SaaS の事業者は1つのアプリのインスタンス（動いている実体）で各顧客にサービスを提供し、すべての利用者が同じソフトウェアを使うが、各利用者のデータは分離された状態に保たれる、としている。これがマルチテナンシー。アパートの建物は1つでも、部屋ごとに鍵が違うのと同じ。共用するので、顧客ごとに仕組みを作るより安くなるが、分離の仕組みに誤りがあると別の会社のデータが見えてしまう。",
+    "whyWrong": [
+      "マルチクラウドは、1つの組織が複数の事業者のクラウドを使い分ける形。1つの仕組みを多くの顧客で共用する方式ではない。",
+      "ベアメタルクラウドは、物理サーバ1台を1つの利用者が専用に使うサービス。多くの顧客で共用するのとは逆の、専用の形。",
+      "スケールアウトは、処理の量に合わせてサーバの台数を増やすこと。台数の増やし方の話で、顧客どうしでの共用やデータの分け方の話ではない。",
+      null
+    ],
+    "memoryTip": "テナント＝借り主。1つの建物（仕組み）に多くの借り主、部屋（データ）は別々。",
+    "concepts": ["C-A1-18-017", "C-A1-18-025", "C-A1-18-007", "C-A1-18-013"],
+    "sources": [
+      { "title": "Red Hat「マルチテナンシーとは」", "url": "https://www.redhat.com/ja/topics/cloud-computing/what-is-multitenancy" },
+      { "title": "IBM「IBM Cloud Bare Metal Servers」", "url": "https://www.ibm.com/products/bare-metal-servers" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-014",
+    "syllabus": ["デジタル技術", "クラウド", "クラウドサービス"],
+    "format": "scenario",
+    "difficulty": 2,
+    "stem": "B社は，東京リージョンのクラウドで受注システムを動かしている。大規模な地震で東京リージョン全体が使えなくなっても，業務を再開できるようにしたい。災害対策として最も適切なものはどれか。",
+    "choices": [
+      "東京リージョンの中の二つのアベイラビリティゾーンに，サーバを分けて配置する。",
+      "東京リージョンの同じアベイラビリティゾーンの中で，サーバの台数を増やしておく。",
+      "東京リージョンから離れた別のリージョンに，データのバックアップを取っておく。",
+      "東京リージョンで動かすサーバのディスクを二重化し，同じデータを書き込む。"
+    ],
+    "answer": 2,
+    "stemPlain": "東京の地域のクラウド全体が地震で止まっても、仕事を続けられるようにする備えを選ぶ。",
+    "explanation": "決め手は『東京リージョン全体が使えなくなる』という想定。AWS の資料は、各リージョンは、地理的エリアの中の、互いに分離された複数のアベイラビリティゾーン（電源や建物を別にしたデータセンターのまとまり）からなり、リージョンどうしも分離・独立していて、障害の影響は1つのリージョンに限られる、としている。AWS の災害対策の資料も、リージョンごと止まる災害を想定するなら、別のリージョンを使う方式を考える必要がある、としている。リージョン全体が止まるなら、その中の工夫はすべて一緒に止まるので、離れた別のリージョンにバックアップを置くのが災害対策になる。",
+    "whyWrong": [
+      "同じリージョンの中の別のアベイラビリティゾーンに分けて置くのは、建物1つの停電などへの障害対策。リージョン全体が使えなくなれば、両方のアベイラビリティゾーンとも止まる。",
+      "同じアベイラビリティゾーンで台数を増やすのは、処理の量への備え（スケールアウト）。建物ごと止まれば、増やしたサーバもすべて止まる。",
+      null,
+      "ディスクの二重化は、ディスク1台の故障への備え。同じ東京リージョンの中にあるので、リージョン全体が止まれば両方とも使えない。"
+    ],
+    "memoryTip": "どこまで止まるかで置き場所が決まる。ディスク→二重化、建物→別の AZ、地域全体→別のリージョン。",
+    "concepts": ["C-A1-18-014", "C-A1-18-015", "C-A1-18-013", "C-A1-14-033"],
+    "figures": ["fig-a1-cld-region"],
+    "sources": [
+      { "title": "AWS ホワイトペーパー「AWS 障害分離境界」リージョン", "url": "https://docs.aws.amazon.com/ja_jp/whitepapers/latest/aws-fault-isolation-boundaries/regions.html" },
+      { "title": "AWS ホワイトペーパー「クラウド内での災害対策オプション」", "url": "https://docs.aws.amazon.com/ja_jp/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-015",
+    "syllabus": ["デジタル技術", "クラウド", "基盤技術"],
+    "format": "single",
+    "difficulty": 2,
+    "stem": "汎用のサーバに，ハイパーバイザーによる計算資源，ソフトウェアで実現するストレージとネットワークを統合し，同じ型のサーバを追加するだけで拡張でき，単一の管理画面で運用できるようにした基盤はどれか。",
+    "choices": [
+      "SAN",
+      "HCI",
+      "NFV",
+      "VDI"
+    ],
+    "answer": 1,
+    "stemPlain": "計算・記憶・ネットワークの働きをソフトで1つにまとめ、同じサーバを足すだけで広げられる基盤の名前を選ぶ。",
+    "explanation": "HCI は Hyper-Converged Infrastructure（ハイパーコンバージドインフラストラクチャ）の略。Red Hat の解説は、HCI は、ハイパーバイザーで管理される計算資源（仮想マシン）、ソフトウェア・デファインド・ストレージ、ソフトウェア・デファインド・ネットワークからなり、資源を単一の統合インタフェースから管理できる、としている。IBM の解説も、従来のデータセンターは機能ごとに別のハードウェアを使うが、HCI は市販のふつうのハードウェアの中に各部品を収める、としている。足りなくなれば同じ型のサーバを1台足すだけで、計算と記憶の両方が広がる。",
+    "whyWrong": [
+      "SAN（Storage Area Network）は、サーバと記憶装置を専用のネットワークでつなぎ、記憶装置をまとめて使えるようにする仕組み。記憶装置の側の仕組みで、計算とネットワークまでサーバの中に統合する基盤ではない。",
+      null,
+      "NFV（Network Functions Virtualization）は、ファイアウォールやルータなどのネットワーク機器の働きを、ソフトウェアにして汎用のサーバで動かすこと。ネットワークの機能だけの話で、計算とストレージまで統合する基盤ではない。",
+      "VDI（Virtual Desktop Infrastructure）は、パソコンのデスクトップの環境をサーバの中で動かし、端末には画面の映像を送る仕組み。利用者の画面を届ける仕組みで、計算・記憶・ネットワークをまとめた基盤そのものではない。"
+    ],
+    "memoryTip": "HCI の Converged＝1つに集まる。計算＋ストレージ＋ネットワークを1台の型にまとめて、足して広げる。",
+    "concepts": ["C-A1-18-023", "C-A1-17-063", "C-A1-19-070", "C-A1-18-027"],
+    "sources": [
+      { "title": "Red Hat「ハイパーコンバージド・インフラストラクチャとは」", "url": "https://www.redhat.com/ja/topics/hyperconverged-infrastructure/what-is-hyperconverged-infrastructure" },
+      { "title": "IBM「What is Hyperconverged Infrastructure?」", "url": "https://www.ibm.com/think/topics/hyperconverged-infrastructure" },
+      { "title": "Microsoft Azure「仮想デスクトップ インフラストラクチャ (VDI) とは」", "url": "https://azure.microsoft.com/ja-jp/resources/cloud-computing-dictionary/what-is-virtual-desktop-infrastructure-vdi" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  },
+  {
+    "id": "A1-18-016",
+    "syllabus": ["デジタル技術", "クラウド", "基盤技術"],
+    "format": "not",
+    "difficulty": 2,
+    "stem": "クラウドを支える基盤技術の説明として，適切でないものはどれか。",
+    "choices": [
+      "コンテナオーケストレーションは，多数のコンテナの配置・監視・増減・再起動を自動で行う。",
+      "ベアメタルクラウドは，物理サーバを仮想マシンに分けて，複数の利用者に共用させて提供する。",
+      "ネットワーク仮想化は，物理の配線を変えずに，仮想のネットワークを作ったり分けたりする。",
+      "ストレージ仮想化は，複数の記憶装置をまとめて，1つの大きな記憶領域のように見せる。"
+    ],
+    "answer": 1,
+    "stemPlain": "クラウドの裏側で使う技術（コンテナの自動管理・物理サーバの貸し出し・ネットワークや記憶装置の仮想化）の説明のうち、間違っているものを選ぶ。",
+    "explanation": "適切でないのは、ベアメタルクラウドを『物理サーバを仮想マシンに分けて複数の利用者に共用させる』とした文。ベアメタル（bare metal）は『むき出しの金属』で、仮想化を挟まない物理の機械そのものを指す。IBM のベアメタルサーバの説明は、専用でシングルテナンシー（1つの利用者だけが使う）の性能・セキュリティ・制御を提供する、としている。物理サーバを仮想マシンに分けて複数の利用者で共用するのは、ふつうの仮想サーバのサービス（マルチテナントの IaaS）の形。",
+    "whyWrong": [
+      "正しい説明。Red Hat の解説は、コンテナオーケストレーションを、コンテナのデプロイ・管理・スケーリング・ネットワーキングを自動化するプロセスとしている。代表は Kubernetes。",
+      null,
+      "正しい説明。Red Hat の解説は、ネットワーク仮想化はソフトウェアで物理のネットワークをまねて働き、作業・コンテナ・仮想マシンごとにソフトで分離を当てはめられる、としている。",
+      "正しい説明。Red Hat の解説は、ストレージ仮想化で、ネットワーク上のすべてのストレージ機器を1つの場所にプールできる、としている。"
+    ],
+    "memoryTip": "ベアメタル＝仮想化を挟まない物理の機械を、1つの利用者が専用に使う。",
+    "concepts": ["C-A1-18-025", "C-A1-18-024", "C-A1-18-021", "C-A1-18-022", "C-A1-18-017"],
+    "sources": [
+      { "title": "IBM「IBM Cloud Bare Metal Servers」", "url": "https://www.ibm.com/products/bare-metal-servers" },
+      { "title": "Red Hat「コンテナ・オーケストレーションとは」", "url": "https://www.redhat.com/ja/topics/containers/what-is-container-orchestration" },
+      { "title": "Red Hat「ネットワーク仮想化とは」", "url": "https://www.redhat.com/ja/topics/virtualization/what-is-network-virtualization" },
+      { "title": "Red Hat「仮想化とは」", "url": "https://www.redhat.com/ja/topics/virtualization/what-is-virtualization" },
+      { "title": "IPA 科目A-1（共通知識）シラバス（案）Ver.0.1（中分類15 クラウド）", "url": "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rqr7mi00000068t6-att/syllabus_pdsc_a-1_ver0_1.pdf" }
+    ],
+    "status": "verified"
+  }
+]

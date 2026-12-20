@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-labelledby="fig-a1-cld-region-t fig-a1-cld-region-d">
+<title id="fig-a1-cld-region-t">リージョンとアベイラビリティゾーン：障害対策と災害対策</title>
+<desc id="fig-a1-cld-region-d">2つのリージョン（例：東京と大阪）を大きな枠で描く。東京のリージョンの中は、電源や建物を別にした3つのアベイラビリティゾーン（AZ1・AZ2・AZ3）に分かれ、AZ1 と AZ2 にサーバが1台ずつある。AZ1 に×印があり、AZ1 が停電しても AZ2 のサーバで動き続ける、これが障害対策。大阪のリージョンにはバックアップがあり、東京のリージョン全体が地震で使えなくなっても、大阪で立て直せる、これが災害対策。</desc>
+<rect x="10" y="12" width="300" height="190" class="fs l w2"/>
+<text x="20" y="32" class="tb">リージョン（例：東京）＝地理的な地域</text>
+<rect x="20" y="44" width="88" height="110" class="l w1 dsh"/>
+<text x="64" y="62" text-anchor="middle">AZ1</text>
+<rect x="34" y="74" width="60" height="30" class="fng l w1"/>
+<text x="64" y="94" text-anchor="middle">サーバ</text>
+<text x="64" y="132" text-anchor="middle" class="tng tb">× 停電</text>
+<rect x="116" y="44" width="88" height="110" class="l w1 dsh"/>
+<text x="160" y="62" text-anchor="middle">AZ2</text>
+<rect x="130" y="74" width="60" height="30" class="fok l w1"/>
+<text x="160" y="94" text-anchor="middle">サーバ</text>
+<text x="160" y="132" text-anchor="middle" class="tok tb">動き続ける</text>
+<rect x="212" y="44" width="88" height="110" class="l w1 dsh"/>
+<text x="256" y="62" text-anchor="middle">AZ3</text>
+<text x="20" y="176" class="tm">AZ＝アベイラビリティゾーン（電源や建物を</text>
+<text x="20" y="192" class="tm">別にしたデータセンターのまとまり）</text>
+<text x="10" y="226" class="tb">障害対策：同じリージョンの別の AZ に置く</text>
+<line x1="160" y1="236" x2="160" y2="268" class="l w1 dsh"/>
+<text x="168" y="256" class="tm">バックアップを送る</text>
+<rect x="10" y="268" width="300" height="70" class="fs l w2"/>
+<text x="20" y="288" class="tb">別のリージョン（例：大阪）</text>
+<rect x="110" y="298" width="100" height="30" class="fok l w1"/>
+<text x="160" y="318" text-anchor="middle">バックアップ</text>
+<text x="10" y="364" class="tb">災害対策：離れた別のリージョンに置く</text>
+<text x="10" y="386" class="tm">東京のリージョンごと止まっても、大阪で立て直す</text>
+</svg>

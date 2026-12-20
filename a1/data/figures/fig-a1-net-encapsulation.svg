@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 392" role="img" aria-labelledby="fig-a1-net-encapsulation-t fig-a1-net-encapsulation-d">
+<title id="fig-a1-net-encapsulation-t">層ごとに包む：イーサネットのフレームの中身の並び</title>
+<desc id="fig-a1-net-encapsulation-d">Web のデータを送る例。アプリのデータに、まず第4層（トランスポート層）の TCP ヘッダーが前に付く。TCP ヘッダーには宛先ポート番号（例 443）が入る。次に第3層（ネットワーク層）の IP ヘッダーが前に付き、宛先 IP アドレス（例 203.0.113.7）が入る。最後に第2層（データリンク層）のイーサネットヘッダーが前に付き、宛先 MAC アドレスが入り、末尾に誤りを見つける FCS が付く。線に送り出すときは先頭から順に出るので、宛先 MAC アドレス、宛先 IP アドレス、宛先ポート番号の順になる。受け取った側は、外側から順に1枚ずつ外す。</desc>
+<text x="12" y="20" class="tb">送る側は、上の層から順に「前に」付け足す</text>
+<rect x="196" y="36" width="112" height="34" class="fs l sb w1"/>
+<text x="252" y="58" text-anchor="middle">アプリのデータ</text>
+<text x="12" y="58" class="tm">第7〜5層</text>
+<rect x="104" y="86" width="92" height="34" class="fas l sa w1"/>
+<text x="150" y="101" text-anchor="middle" class="tb">TCPヘッダー</text>
+<text x="150" y="116" text-anchor="middle">宛先ポート</text>
+<rect x="196" y="86" width="112" height="34" class="fs l sb w1"/>
+<text x="252" y="108" text-anchor="middle" class="tm">データ</text>
+<text x="12" y="101" class="tm">第4層</text>
+<text x="12" y="116" class="tm">トランスポート</text>
+<rect x="104" y="136" width="92" height="34" class="fok l sok w1"/>
+<text x="150" y="151" text-anchor="middle" class="tb">IPヘッダー</text>
+<text x="150" y="166" text-anchor="middle">宛先IP</text>
+<rect x="196" y="136" width="112" height="34" class="fs l sb w1"/>
+<text x="252" y="151" text-anchor="middle" class="tm">TCPヘッダー</text>
+<text x="252" y="166" text-anchor="middle" class="tm">＋データ</text>
+<text x="12" y="151" class="tm">第3層</text>
+<text x="12" y="166" class="tm">ネットワーク</text>
+<rect x="12" y="214" width="78" height="44" class="fwn l swn w1"/>
+<text x="51" y="232" text-anchor="middle" class="tb">イーサネット</text>
+<text x="51" y="250" text-anchor="middle">宛先MAC</text>
+<rect x="90" y="214" width="66" height="44" class="fok l sok w1"/>
+<text x="123" y="232" text-anchor="middle" class="tb">IP</text>
+<text x="123" y="250" text-anchor="middle">宛先IP</text>
+<rect x="156" y="214" width="66" height="44" class="fas l sa w1"/>
+<text x="189" y="232" text-anchor="middle" class="tb">TCP</text>
+<text x="189" y="250" text-anchor="middle">宛先ポート</text>
+<rect x="222" y="214" width="54" height="44" class="fs l sb w1"/>
+<text x="249" y="241" text-anchor="middle" class="tm">データ</text>
+<rect x="276" y="214" width="34" height="44" class="fwn l swn w1"/>
+<text x="293" y="241" text-anchor="middle">FCS</text>
+<text x="12" y="202" class="tb">第2層（データリンク）：フレームの完成形</text>
+<line x1="20" y1="276" x2="296" y2="276" class="l sa w2"/>
+<polygon points="296,270 308,276 296,282" class="fa"/>
+<text x="12" y="300" class="ta tb">線には左（先頭）から順に送り出す</text>
+<text x="12" y="324">① 宛先 MAC アドレス（同じ LAN の次の機器）</text>
+<text x="12" y="344">② 宛先 IP アドレス（最終の宛先の機器）</text>
+<text x="12" y="364">③ 宛先ポート番号（機器の中のどのアプリか）</text>
+<text x="12" y="384" class="tm">受け取る側は、外側から1枚ずつ外して読む</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 470" role="img" aria-labelledby="fig-a1-ai-cot-tot-t fig-a1-ai-cot-tot-d">
+<title id="fig-a1-ai-cot-tot-t">思考フレーム：CoT は1本道、ToT は枝分かれして選ぶ</title>
+<desc id="fig-a1-ai-cot-tot-d">上の区画は CoT（Chain of Thought）。問題から、考えの段階1、段階2、段階3と1本の筋で順に進み、答えを出す。途中の段階を誤ると、そのまま答えまで進む。下の区画は ToT（Tree of Thought）。問題から考えの候補をA・B・Cの3つ出し、それぞれを自分で評価する。Aは見込みなしと評価して捨てる。Bを伸ばしてB1とB2を出し、B1は行き詰まったので戻り、B2を進めて答えにたどり着く。Cは評価が低いので後回しにする。</desc>
+<text x="12" y="20" class="tb">CoT と ToT：考えの進め方の違い</text>
+<rect x="8" y="32" width="304" height="150" class="fs sb" stroke-width="1" rx="6"/>
+<text x="18" y="52" class="tb">CoT（Chain of Thought）＝1本道</text>
+<rect x="18" y="64" width="56" height="30" class="fs sb" stroke-width="1.5" rx="6"/>
+<text x="46" y="84" class="tm" text-anchor="middle">問題</text>
+<line x1="74" y1="79" x2="82.4" y2="79" class="l sm w1"/>
+<polygon points="88,79 82.4,75.5 82.4,82.5" class="fm"/>
+<rect x="88" y="64" width="52" height="30" class="fs sb" stroke-width="1.5" rx="6"/>
+<text x="114" y="84" class="tm" text-anchor="middle">段階1</text>
+<line x1="140" y1="79" x2="148.4" y2="79" class="l sm w1"/>
+<polygon points="154,79 148.4,75.5 148.4,82.5" class="fm"/>
+<rect x="154" y="64" width="52" height="30" class="fs sb" stroke-width="1.5" rx="6"/>
+<text x="180" y="84" class="tm" text-anchor="middle">段階2</text>
+<line x1="206" y1="79" x2="214.4" y2="79" class="l sm w1"/>
+<polygon points="220,79 214.4,75.5 214.4,82.5" class="fm"/>
+<rect x="220" y="64" width="52" height="30" class="fs sb" stroke-width="1.5" rx="6"/>
+<text x="246" y="84" class="tm" text-anchor="middle">段階3</text>
+<line x1="246" y1="94" x2="246" y2="104.4" class="l sm w1"/>
+<polygon points="246,110 242.5,104.4 249.5,104.4" class="fm"/>
+<rect x="206" y="110" width="80" height="28" class="fok sok" stroke-width="1.5" rx="6"/>
+<text x="246" y="129" class="tb tok" text-anchor="middle">答え</text>
+<text x="18" y="124" class="tm">途中の考えを</text>
+<text x="18" y="142" class="tm">順に書き出す</text>
+<text x="18" y="166" class="tm">段階1を誤ると、そのまま答えまで進む</text>
+<rect x="8" y="196" width="304" height="266" class="fs sb" stroke-width="1" rx="6"/>
+<text x="18" y="216" class="tb">ToT（Tree of Thought）＝枝分かれ</text>
+<rect x="124" y="228" width="72" height="30" class="fs sb" stroke-width="1.5" rx="6"/>
+<text x="160" y="248" class="tm" text-anchor="middle">問題</text>
+<line x1="160" y1="258" x2="160" y2="266" class="l sm w1"/>
+<line x1="58" y1="266" x2="262" y2="266" class="l sm w1"/>
+<line x1="58" y1="266" x2="58" y2="272.4" class="l sm w1"/>
+<polygon points="58,278 54.5,272.4 61.5,272.4" class="fm"/>
+<line x1="160" y1="266" x2="160" y2="272.4" class="l sm w1"/>
+<polygon points="160,278 156.5,272.4 163.5,272.4" class="fm"/>
+<line x1="262" y1="266" x2="262" y2="272.4" class="l sm w1"/>
+<polygon points="262,278 258.5,272.4 265.5,272.4" class="fm"/>
+<rect x="18" y="278" width="80" height="44" class="fng sng" stroke-width="1.5" rx="6"/>
+<text x="58" y="296" class="tb tng" text-anchor="middle">候補A</text>
+<text x="58" y="314" class="tm tng" text-anchor="middle">見込みなし</text>
+<rect x="120" y="278" width="80" height="44" class="fs sb" stroke-width="1.5" rx="6"/>
+<text x="160" y="296" class="tb" text-anchor="middle">候補B</text>
+<text x="160" y="314" class="tm" text-anchor="middle">有望</text>
+<rect x="222" y="278" width="80" height="44" class="fs sb" stroke-width="1.5" rx="6" stroke-dasharray="4 3"/>
+<text x="262" y="296" class="tb" text-anchor="middle">候補C</text>
+<text x="262" y="314" class="tm" text-anchor="middle">後回し</text>
+<line x1="160" y1="322" x2="160" y2="330" class="l sm w1"/>
+<line x1="110" y1="330" x2="210" y2="330" class="l sm w1"/>
+<line x1="110" y1="330" x2="110" y2="336.4" class="l sm w1"/>
+<polygon points="110,342 106.5,336.4 113.5,336.4" class="fm"/>
+<line x1="210" y1="330" x2="210" y2="336.4" class="l sm w1"/>
+<polygon points="210,342 206.5,336.4 213.5,336.4" class="fm"/>
+<rect x="70" y="342" width="80" height="44" class="fng sng" stroke-width="1.5" rx="6"/>
+<text x="110" y="360" class="tb tng" text-anchor="middle">B1</text>
+<text x="110" y="378" class="tm tng" text-anchor="middle">行き詰まり</text>
+<rect x="170" y="342" width="80" height="30" class="fs sb" stroke-width="1.5" rx="6"/>
+<text x="210" y="362" class="tb" text-anchor="middle">B2</text>
+<text x="110" y="404" class="tm" text-anchor="middle">戻って B2 へ</text>
+<line x1="210" y1="372" x2="210" y2="380.4" class="l sm w1"/>
+<polygon points="210,386 206.5,380.4 213.5,380.4" class="fm"/>
+<rect x="170" y="386" width="80" height="28" class="fok sok" stroke-width="1.5" rx="6"/>
+<text x="210" y="405" class="tb tok" text-anchor="middle">答え</text>
+<text x="18" y="434" class="tm">候補を自分で評価し、有望な枝だけ伸ばす</text>
+<text x="18" y="452" class="tm">行き詰まったら戻る（木を探す）</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 348" role="img" aria-labelledby="fig-a1-pm-critical-path-t fig-a1-pm-critical-path-d">
+<title id="fig-a1-pm-critical-path-t">クリティカルパスと余裕（例）</title>
+<desc id="fig-a1-pm-critical-path-d">横棒の日程表。例として、A（5日）の後に B（11日）と C（6日）を同時に進め、両方が終わってから D（7日）を行う。A・B・D の箱に色を付けている。C の後ろには点線の箱で余裕5日。A→B→D は 5＋11＋7＝23日でいちばん長く、A→C→D は 5＋6＋7＝18日。全体の期間は23日で、色を付けた A→B→D の流れがクリティカルパス。C は 23－18＝5日遅れても全体の23日は変わらない。</desc>
+<text x="10" y="20" class="tb">クリティカルパス＝いちばん長い作業の流れ</text>
+<text x="10" y="38" class="tm">ここが1日遅れると、全体も1日遅れる</text>
+<text x="10" y="58">例：A の後に B と C を同時に進め、両方の後に D</text>
+<rect x="22" y="72" width="60" height="22" class="fng l w1"/>
+<text x="52" y="88" text-anchor="middle">A 5日</text>
+<rect x="82" y="102" width="132" height="22" class="fng l w1"/>
+<text x="148" y="118" text-anchor="middle">B 11日</text>
+<rect x="82" y="132" width="72" height="22" class="fs l w1"/>
+<text x="118" y="148" text-anchor="middle">C 6日</text>
+<rect x="154" y="132" width="60" height="22" class="l w1 dsh"/>
+<text x="184" y="148" text-anchor="middle" class="tm">余裕5日</text>
+<rect x="214" y="162" width="84" height="22" class="fng l w1"/>
+<text x="256" y="178" text-anchor="middle">D 7日</text>
+<text x="22" y="204" text-anchor="middle" class="tm">0</text>
+<text x="82" y="204" text-anchor="middle" class="tm">5</text>
+<text x="142" y="204" text-anchor="middle" class="tm">10</text>
+<text x="202" y="204" text-anchor="middle" class="tm">15</text>
+<text x="298" y="204" text-anchor="middle" class="tm">23</text>
+<line x1="22" y1="188" x2="298" y2="188" class="sm w1"/>
+<text x="302" y="220" text-anchor="end" class="tm">日目</text>
+<line x1="6" y1="232" x2="314" y2="232" class="sb w1"/>
+<text x="10" y="254" class="tb">A→B→D：5＋11＋7＝23日（いちばん長い）</text>
+<text x="10" y="274">A→C→D：5＋6＋7＝18日</text>
+<text x="10" y="300">全体の期間は23日。色を付けた箱の流れが</text>
+<text x="10" y="318">クリティカルパス。C は 23－18＝5日</text>
+<text x="10" y="336">遅れても、全体の23日は変わらない。</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 446" role="img" aria-labelledby="fig-a1-pm-pdm-relations-t fig-a1-pm-pdm-relations-d">
+<title id="fig-a1-pm-pdm-relations-t">プレシデンスダイアグラムの4つのつながりとリード・ラグ</title>
+<desc id="fig-a1-pm-pdm-relations-d">前の作業 P と後の作業 S を横棒で描き、色付きの点線で、つながりがそろえる位置を示す。FS（終了－開始）：P が終わったら S を始める。SS（開始－開始）：P が始まったら S も始めてよい。FF（終了－終了）：P が終わったら S も終えてよい。SF（開始－終了）：P が始まったら S を終えてよい。下に、リードは後の作業を前に重ねる日数（例：FS でリード1日なら、P の終わる1日前に S を始める）、ラグは後の作業を待たせる日数（例：SS でラグ4日なら、P が始まって4日後に S を始める）と書いてある。</desc>
+<text x="10" y="20" class="tb">プレシデンスダイアグラムの4つのつながり</text>
+<text x="10" y="38" class="tm">（前の作業＝P、後の作業＝S）</text>
+<text x="10" y="64" class="tb">FS 終了－開始</text>
+<text x="130" y="64" class="tm">P が終わったら S を始める</text>
+<rect x="140" y="70" width="80" height="16" class="fas l w1"/>
+<text x="136" y="83" text-anchor="end" class="tb">P</text>
+<rect x="220" y="90" width="70" height="16" class="fok l w1"/>
+<text x="216" y="103" text-anchor="end" class="tb">S</text>
+<line x1="220" y1="68" x2="220" y2="108" class="sa w2 dsh"/>
+<text x="10" y="130" class="tb">SS 開始－開始</text>
+<text x="130" y="130" class="tm">P が始まったら S も始めてよい</text>
+<rect x="140" y="136" width="80" height="16" class="fas l w1"/>
+<text x="136" y="149" text-anchor="end" class="tb">P</text>
+<rect x="140" y="156" width="70" height="16" class="fok l w1"/>
+<text x="136" y="169" text-anchor="end" class="tb">S</text>
+<line x1="140" y1="134" x2="140" y2="174" class="sa w2 dsh"/>
+<text x="10" y="196" class="tb">FF 終了－終了</text>
+<text x="130" y="196" class="tm">P が終わったら S も終えてよい</text>
+<rect x="140" y="202" width="80" height="16" class="fas l w1"/>
+<text x="136" y="215" text-anchor="end" class="tb">P</text>
+<rect x="160" y="222" width="60" height="16" class="fok l w1"/>
+<text x="156" y="235" text-anchor="end" class="tb">S</text>
+<line x1="220" y1="200" x2="220" y2="240" class="sa w2 dsh"/>
+<text x="10" y="262" class="tb">SF 開始－終了</text>
+<text x="130" y="262" class="tm">P が始まったら S を終えてよい</text>
+<rect x="220" y="268" width="80" height="16" class="fas l w1"/>
+<text x="216" y="281" text-anchor="end" class="tb">P</text>
+<rect x="150" y="288" width="70" height="16" class="fok l w1"/>
+<text x="146" y="301" text-anchor="end" class="tb">S</text>
+<line x1="220" y1="266" x2="220" y2="306" class="sa w2 dsh"/>
+<line x1="6" y1="318" x2="314" y2="318" class="sb w1"/>
+<text x="10" y="338" class="tb">リード＝後の作業を前に重ねる日数</text>
+<text x="22" y="356">例：FS でリード1日</text>
+<text x="22" y="374">→ P の終わる1日前に S を始める</text>
+<text x="10" y="398" class="tb">ラグ＝後の作業を待たせる日数</text>
+<text x="22" y="416">例：SS でラグ4日</text>
+<text x="22" y="434">→ P が始まって4日後に S を始める</text>
+</svg>

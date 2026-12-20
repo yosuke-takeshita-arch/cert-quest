@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" role="img" aria-labelledby="fig-a1-meas-eer-t fig-a1-meas-eer-d">
+<title id="fig-a1-meas-eer-t">本人拒否率・他人受入率と等価誤り率（EER）</title>
+<desc id="fig-a1-meas-eer-d">折れ線グラフ。横軸は照合のしきい値で、左がゆるい、右が厳しい。縦軸は誤りの率。他人受入率（FAR、実線）は、しきい値を厳しくするほど下がる。本人拒否率（FRR、破線）は、しきい値を厳しくするほど上がる。2本の線が交わる点の高さが等価誤り率（EER）で、例ではどちらも 4％。下の注記は、EER が小さい装置ほど、2つの誤りを両方とも小さくできる、つまり精度が高いということ。</desc>
+<text x="12" y="20" class="tb">しきい値を動かすと、2つの誤りは逆に動く</text>
+<text x="12" y="40" class="tm">折れ線グラフ（数は例）</text>
+<line x1="50" y1="60" x2="50" y2="240" class="l w1"/>
+<line x1="50" y1="240" x2="300" y2="240" class="l w1"/>
+<text x="12" y="64" class="tm">率</text>
+<text x="30" y="84" text-anchor="end" class="tm">10%</text>
+<text x="30" y="244" text-anchor="end" class="tm">0%</text>
+<polyline points="60,80 110,110 175,176 240,215 290,232" class="l sa w2"/>
+<polyline points="60,232 110,215 175,176 240,110 290,80" class="l sng w2 dsh"/>
+<circle cx="175" cy="176" r="5" class="fa"/>
+<line x1="50" y1="176" x2="170" y2="176" class="l sm w1 dot"/>
+<text x="30" y="180" text-anchor="end" class="ta">4%</text>
+<text x="185" y="170" class="ta tb">EER</text>
+<text x="60" y="260" class="tm">ゆるい</text>
+<text x="300" y="260" text-anchor="end" class="tm">厳しい</text>
+<text x="175" y="278" text-anchor="middle">横軸：照合のしきい値</text>
+<line x1="20" y1="298" x2="44" y2="298" class="l sa w2"/>
+<text x="50" y="302">他人受入率（FAR）：他人を通す誤り</text>
+<line x1="20" y1="318" x2="44" y2="318" class="l sng w2 dsh"/>
+<text x="50" y="322">本人拒否率（FRR）：本人を拒む誤り</text>
+<text x="12" y="348">交わる点が低い装置ほど、精度が高い</text>
+</svg>

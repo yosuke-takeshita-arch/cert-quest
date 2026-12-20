@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" role="img" aria-labelledby="fig-a1-org-npv-t fig-a1-org-npv-d">
+<title id="fig-a1-org-npv-t">正味現在価値（NPV）の求め方（例）</title>
+<desc id="fig-a1-org-npv-d">例は、今100万円を投資し、1年後と2年後に60万円ずつ戻る案。割引率は10%。1年後の60万円は1.1で割って54.55万円、2年後の60万円は1.1を2回掛けた1.21で割って49.59万円の今の価値になる。今の価値の合計104.13万円から投資額100万円を引くと、正味現在価値はプラス4.13万円で、投資する価値がある。</desc>
+<text x="8" y="16" class="tb">NPV＝将来のお金を「今の価値」に直して足し、</text>
+<text x="8" y="33" class="tb">投資額を引いた額</text>
+<text x="8" y="52" class="tm">例：今100万円を投資、割引率10%</text>
+<rect x="8" y="64" width="92" height="44" class="fs l w1"/>
+<text x="54" y="82" text-anchor="middle">今</text>
+<text x="54" y="100" text-anchor="middle" class="tng">投資 －100</text>
+<rect x="114" y="64" width="92" height="44" class="fs l w1"/>
+<text x="160" y="82" text-anchor="middle">1年後</text>
+<text x="160" y="100" text-anchor="middle" class="tok">戻る ＋60</text>
+<rect x="220" y="64" width="92" height="44" class="fs l w1"/>
+<text x="266" y="82" text-anchor="middle">2年後</text>
+<text x="266" y="100" text-anchor="middle" class="tok">戻る ＋60</text>
+<line x1="160" y1="108" x2="160" y2="140" class="l w1"/><polygon points="156,138 164,138 160,146" class="ft"/>
+<text x="154" y="130" text-anchor="end">÷1.1</text>
+<line x1="266" y1="108" x2="266" y2="140" class="l w1"/><polygon points="262,138 270,138 266,146" class="ft"/>
+<text x="260" y="130" text-anchor="end">÷1.21</text>
+<text x="8" y="130" class="tm">1.21＝1.1×1.1</text>
+<rect x="114" y="146" width="92" height="30" class="fas l w1"/>
+<text x="160" y="166" text-anchor="middle">今の価値 54.55</text>
+<rect x="220" y="146" width="92" height="30" class="fas l w1"/>
+<text x="266" y="166" text-anchor="middle">今の価値 49.59</text>
+<text x="8" y="204">今の価値の合計：54.55＋49.59＝104.13</text>
+<text x="8" y="226">NPV＝104.13－100＝</text>
+<text x="152" y="226" class="tok tb">＋4.13 → 投資する価値あり</text>
+<text x="8" y="256" class="tm">来年の60万円は今の60万円より価値が低い</text>
+<text x="8" y="274" class="tm">（今の54.55万円を10%で運用すると1年後に60万円）</text>
+<text x="8" y="292" class="tm">ので、割引率で割って比べる</text>
+</svg>

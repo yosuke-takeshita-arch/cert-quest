@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 404" role="img" aria-labelledby="fig-a1-svc-rto-rpo-rlo-t fig-a1-svc-rto-rpo-rlo-d">
+<title id="fig-a1-svc-rto-rpo-rlo-t">RTO・RPO・RLO（止まったサービスを戻す3つの目標）</title>
+<desc id="fig-a1-svc-rto-rpo-rlo-d">例は受注サービスが10時に止まった場合。横の線は時刻の流れ。RPOはデータをどの時点の状態まで戻すかで、例では2時間前の8時の状態。8時から10時の入力は失われるので、入力し直す。RTOは何時間で再開するかで、例では10時から6時間以内、16時までに再開する。RLOはどの水準まで戻すかで、例では再開した直後は平常の60パーセントの受注を受けられればよい。RPOは時刻をさかのぼる向き、RTOは先へ進む向き、RLOは量の高さで表す。</desc>
+<text x="12" y="20" class="tb">例：受注サービスが10時に止まった</text>
+<text x="12" y="40" class="tm">横の線＝時刻の流れ（左→右）</text>
+<line x1="16" y1="96" x2="304" y2="96" class="l w1"/>
+<line x1="64" y1="88" x2="64" y2="104" class="l w1"/>
+<line x1="128" y1="80" x2="128" y2="112" class="l sng w2"/>
+<line x1="272" y1="88" x2="272" y2="104" class="l w1"/>
+<text x="64" y="124" text-anchor="middle">8時</text>
+<text x="128" y="124" text-anchor="middle" class="tng">10時 停止</text>
+<text x="272" y="124" text-anchor="middle">16時</text>
+<line x1="124" y1="70" x2="72" y2="70" class="l sa w2"/>
+<polygon points="66,70 73,66 73,74" class="fa"/>
+<text x="60" y="60" class="ta">RPO：8時の状態へ</text>
+<line x1="132" y1="148" x2="264" y2="148" class="l sok w2"/>
+<polygon points="270,148 263,144 263,152" class="fm"/>
+<text x="140" y="170" class="tok">RTO：6時間以内に再開</text>
+<rect x="12" y="186" width="296" height="62" class="fs sb" stroke-width="1.5" rx="6"/>
+<text x="24" y="206" class="tb ta">RPO＝データをどの時点まで戻すか</text>
+<text x="24" y="226" class="tm">8時〜10時の入力は失われる</text>
+<text x="24" y="242" class="tm">→その分は入力し直す</text>
+<rect x="12" y="256" width="296" height="40" class="fs sb" stroke-width="1.5" rx="6"/>
+<text x="24" y="281" class="tb tok">RTO＝止まってから何時間で再開か</text>
+<text x="12" y="320" class="tb">RLO＝どの水準まで戻すか</text>
+<rect x="24" y="332" width="200" height="22" class="fok sok w1"/>
+<text x="232" y="348">平常 100％</text>
+<rect x="24" y="362" width="120" height="22" class="fwn l w1"/>
+<text x="152" y="378">再開直後 60％</text>
+<text x="12" y="400" class="tm">RPOは過去へ、RTOは先へ、RLOは量</text>
+</svg>

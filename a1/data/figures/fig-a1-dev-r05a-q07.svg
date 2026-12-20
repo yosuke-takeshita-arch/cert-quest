@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 604" role="img" aria-labelledby="fig-a1-dev-r05a-q07-t fig-a1-dev-r05a-q07-d">
+<title id="fig-a1-dev-r05a-q07-t">真理値表と選択肢の回路（ア〜エ）</title>
+<desc id="fig-a1-dev-r05a-q07-d">真理値表は、入力A・B・C の8通りの組み合わせと出力Y。A・B・C が 000 なら Y は0、001 は0、010 は0、011 は1、100 は0、101 は1、110 は1、111 は1。ここでは本試験の縦の表を横向きに描いた。下は選択肢の回路で、どれも同じつなぎ方。1段目に2入力のゲートが3個あり、上から A と B、B と C、C と A を入れる。2段目のゲートに1段目の上の2個の出力を入れ、3段目のゲートに2段目の出力と1段目の3個目の出力を入れて、その出力が Y。ア：1段目は論理積3個、2段目は論理和、3段目は論理和。イ：1段目は排他的論理和3個、2段目は論理和、3段目は論理和。ウ：1段目は論理和3個、2段目は論理積、3段目は否定論理積。エ：1段目は排他的論理和3個、2段目は論理積、3段目は否定論理積。</desc>
+<text x="8" y="20" class="tb">真理値表</text>
+<rect x="8" y="30" width="304" height="88" class="fs l w1"/>
+<line x1="84" y1="30" x2="84" y2="118" class="l w1"/>
+<line x1="112.5" y1="30" x2="112.5" y2="118" class="l w1"/>
+<line x1="141" y1="30" x2="141" y2="118" class="l w1"/>
+<line x1="169.5" y1="30" x2="169.5" y2="118" class="l w1"/>
+<line x1="198" y1="30" x2="198" y2="118" class="l w1"/>
+<line x1="226.5" y1="30" x2="226.5" y2="118" class="l w1"/>
+<line x1="255" y1="30" x2="255" y2="118" class="l w1"/>
+<line x1="283.5" y1="30" x2="283.5" y2="118" class="l w1"/>
+<line x1="312" y1="30" x2="312" y2="118" class="l w1"/>
+<line x1="8" y1="52" x2="312" y2="52" class="l w1"/>
+<line x1="8" y1="74" x2="312" y2="74" class="l w1"/>
+<line x1="8" y1="96" x2="312" y2="96" class="l w2"/>
+<text x="46" y="46" text-anchor="middle" class="tb">入力 A</text>
+<text x="98.3" y="46" text-anchor="middle">0</text>
+<text x="126.8" y="46" text-anchor="middle">0</text>
+<text x="155.3" y="46" text-anchor="middle">0</text>
+<text x="183.8" y="46" text-anchor="middle">0</text>
+<text x="212.3" y="46" text-anchor="middle">1</text>
+<text x="240.8" y="46" text-anchor="middle">1</text>
+<text x="269.3" y="46" text-anchor="middle">1</text>
+<text x="297.8" y="46" text-anchor="middle">1</text>
+<text x="46" y="68" text-anchor="middle" class="tb">入力 B</text>
+<text x="98.3" y="68" text-anchor="middle">0</text>
+<text x="126.8" y="68" text-anchor="middle">0</text>
+<text x="155.3" y="68" text-anchor="middle">1</text>
+<text x="183.8" y="68" text-anchor="middle">1</text>
+<text x="212.3" y="68" text-anchor="middle">0</text>
+<text x="240.8" y="68" text-anchor="middle">0</text>
+<text x="269.3" y="68" text-anchor="middle">1</text>
+<text x="297.8" y="68" text-anchor="middle">1</text>
+<text x="46" y="90" text-anchor="middle" class="tb">入力 C</text>
+<text x="98.3" y="90" text-anchor="middle">0</text>
+<text x="126.8" y="90" text-anchor="middle">1</text>
+<text x="155.3" y="90" text-anchor="middle">0</text>
+<text x="183.8" y="90" text-anchor="middle">1</text>
+<text x="212.3" y="90" text-anchor="middle">0</text>
+<text x="240.8" y="90" text-anchor="middle">1</text>
+<text x="269.3" y="90" text-anchor="middle">0</text>
+<text x="297.8" y="90" text-anchor="middle">1</text>
+<text x="46" y="112" text-anchor="middle" class="tb">出力 Y</text>
+<text x="98.3" y="112" text-anchor="middle">0</text>
+<text x="126.8" y="112" text-anchor="middle">0</text>
+<text x="155.3" y="112" text-anchor="middle">0</text>
+<text x="183.8" y="112" text-anchor="middle">1</text>
+<text x="212.3" y="112" text-anchor="middle">0</text>
+<text x="240.8" y="112" text-anchor="middle">1</text>
+<text x="269.3" y="112" text-anchor="middle">1</text>
+<text x="297.8" y="112" text-anchor="middle">1</text>
+<text x="8" y="146" class="tb">選択肢の回路（ア〜エ）</text>
+<text x="8" y="174" class="tb">ア</text>
+<text x="28" y="173">A</text>
+<text x="28" y="189">B</text>
+<text x="28" y="223">C</text>
+<line x1="40" y1="168" x2="112" y2="168" class="l"/>
+<circle cx="56" cy="168" r="3" class="ft"/>
+<polyline points="56,168 56,252 112,252" class="l"/>
+<line x1="40" y1="184" x2="112" y2="184" class="l"/>
+<circle cx="70" cy="184" r="3" class="ft"/>
+<polyline points="70,184 70,202 112,202" class="l"/>
+<line x1="40" y1="218" x2="112" y2="218" class="l"/>
+<circle cx="84" cy="218" r="3" class="ft"/>
+<polyline points="84,218 84,236 112,236" class="l"/>
+<path d="M112,162 h20 a14,14 0 0 1 0,28 h-20 z" class="fs l"/>
+<path d="M112,196 h20 a14,14 0 0 1 0,28 h-20 z" class="fs l"/>
+<path d="M112,230 h20 a14,14 0 0 1 0,28 h-20 z" class="fs l"/>
+<polyline points="146,176 168,176 168,185 183.2,185" class="l"/>
+<polyline points="146,210 172,210 172,201 183.2,201" class="l"/>
+<path d="M180,177 Q198.7,177 214,193 Q198.7,209 180,209 Q188.5,193 180,177 z" class="fs l"/>
+<polyline points="214,193 226,193 226,210 241.2,210" class="l"/>
+<polyline points="146,244 230,244 230,226 241.2,226" class="l"/>
+<path d="M238,202 Q256.7,202 272,218 Q256.7,234 238,234 Q246.5,218 238,202 z" class="fs l"/>
+<line x1="272" y1="218" x2="296" y2="218" class="l"/>
+<text x="300" y="223">Y</text>
+<line x1="8" y1="262" x2="312" y2="262" class="l w1 sb"/>
+<text x="8" y="286" class="tb">イ</text>
+<text x="28" y="285">A</text>
+<text x="28" y="301">B</text>
+<text x="28" y="335">C</text>
+<line x1="40" y1="280" x2="114.9" y2="280" class="l"/>
+<circle cx="56" cy="280" r="3" class="ft"/>
+<polyline points="56,280 56,364 114.9,364" class="l"/>
+<line x1="40" y1="296" x2="114.9" y2="296" class="l"/>
+<circle cx="70" cy="296" r="3" class="ft"/>
+<polyline points="70,296 70,314 114.9,314" class="l"/>
+<line x1="40" y1="330" x2="114.9" y2="330" class="l"/>
+<circle cx="84" cy="330" r="3" class="ft"/>
+<polyline points="84,330 84,348 114.9,348" class="l"/>
+<path d="M112,274 Q120.5,288 112,302" class="l"/>
+<path d="M118,274 Q136.7,274 152,288 Q136.7,302 118,302 Q126.5,288 118,274 z" class="fs l"/>
+<path d="M112,308 Q120.5,322 112,336" class="l"/>
+<path d="M118,308 Q136.7,308 152,322 Q136.7,336 118,336 Q126.5,322 118,308 z" class="fs l"/>
+<path d="M112,342 Q120.5,356 112,370" class="l"/>
+<path d="M118,342 Q136.7,342 152,356 Q136.7,370 118,370 Q126.5,356 118,342 z" class="fs l"/>
+<polyline points="152,288 168,288 168,297 183.2,297" class="l"/>
+<polyline points="152,322 172,322 172,313 183.2,313" class="l"/>
+<path d="M180,289 Q198.7,289 214,305 Q198.7,321 180,321 Q188.5,305 180,289 z" class="fs l"/>
+<polyline points="214,305 226,305 226,322 241.2,322" class="l"/>
+<polyline points="152,356 230,356 230,338 241.2,338" class="l"/>
+<path d="M238,314 Q256.7,314 272,330 Q256.7,346 238,346 Q246.5,330 238,314 z" class="fs l"/>
+<line x1="272" y1="330" x2="296" y2="330" class="l"/>
+<text x="300" y="335">Y</text>
+<line x1="8" y1="374" x2="312" y2="374" class="l w1 sb"/>
+<text x="8" y="398" class="tb">ウ</text>
+<text x="28" y="397">A</text>
+<text x="28" y="413">B</text>
+<text x="28" y="447">C</text>
+<line x1="40" y1="392" x2="114.9" y2="392" class="l"/>
+<circle cx="56" cy="392" r="3" class="ft"/>
+<polyline points="56,392 56,476 114.9,476" class="l"/>
+<line x1="40" y1="408" x2="114.9" y2="408" class="l"/>
+<circle cx="70" cy="408" r="3" class="ft"/>
+<polyline points="70,408 70,426 114.9,426" class="l"/>
+<line x1="40" y1="442" x2="114.9" y2="442" class="l"/>
+<circle cx="84" cy="442" r="3" class="ft"/>
+<polyline points="84,442 84,460 114.9,460" class="l"/>
+<path d="M112,386 Q130.7,386 146,400 Q130.7,414 112,414 Q120.5,400 112,386 z" class="fs l"/>
+<path d="M112,420 Q130.7,420 146,434 Q130.7,448 112,448 Q120.5,434 112,420 z" class="fs l"/>
+<path d="M112,454 Q130.7,454 146,468 Q130.7,482 112,482 Q120.5,468 112,454 z" class="fs l"/>
+<polyline points="146,400 168,400 168,409 180,409" class="l"/>
+<polyline points="146,434 172,434 172,425 180,425" class="l"/>
+<path d="M180,401 h18 a16,16 0 0 1 0,32 h-18 z" class="fs l"/>
+<polyline points="214,417 226,417 226,434 238,434" class="l"/>
+<polyline points="146,468 230,468 230,450 238,450" class="l"/>
+<path d="M238,426 h18 a16,16 0 0 1 0,32 h-18 z" class="fs l"/>
+<circle cx="276" cy="442" r="4" class="fs l"/>
+<line x1="280" y1="442" x2="296" y2="442" class="l"/>
+<text x="300" y="447">Y</text>
+<line x1="8" y1="486" x2="312" y2="486" class="l w1 sb"/>
+<text x="8" y="510" class="tb">エ</text>
+<text x="28" y="509">A</text>
+<text x="28" y="525">B</text>
+<text x="28" y="559">C</text>
+<line x1="40" y1="504" x2="114.9" y2="504" class="l"/>
+<circle cx="56" cy="504" r="3" class="ft"/>
+<polyline points="56,504 56,588 114.9,588" class="l"/>
+<line x1="40" y1="520" x2="114.9" y2="520" class="l"/>
+<circle cx="70" cy="520" r="3" class="ft"/>
+<polyline points="70,520 70,538 114.9,538" class="l"/>
+<line x1="40" y1="554" x2="114.9" y2="554" class="l"/>
+<circle cx="84" cy="554" r="3" class="ft"/>
+<polyline points="84,554 84,572 114.9,572" class="l"/>
+<path d="M112,498 Q120.5,512 112,526" class="l"/>
+<path d="M118,498 Q136.7,498 152,512 Q136.7,526 118,526 Q126.5,512 118,498 z" class="fs l"/>
+<path d="M112,532 Q120.5,546 112,560" class="l"/>
+<path d="M118,532 Q136.7,532 152,546 Q136.7,560 118,560 Q126.5,546 118,532 z" class="fs l"/>
+<path d="M112,566 Q120.5,580 112,594" class="l"/>
+<path d="M118,566 Q136.7,566 152,580 Q136.7,594 118,594 Q126.5,580 118,566 z" class="fs l"/>
+<polyline points="152,512 168,512 168,521 180,521" class="l"/>
+<polyline points="152,546 172,546 172,537 180,537" class="l"/>
+<path d="M180,513 h18 a16,16 0 0 1 0,32 h-18 z" class="fs l"/>
+<polyline points="214,529 226,529 226,546 238,546" class="l"/>
+<polyline points="152,580 230,580 230,562 238,562" class="l"/>
+<path d="M238,538 h18 a16,16 0 0 1 0,32 h-18 z" class="fs l"/>
+<circle cx="276" cy="554" r="4" class="fs l"/>
+<line x1="280" y1="554" x2="296" y2="554" class="l"/>
+<text x="300" y="559">Y</text>
+</svg>
