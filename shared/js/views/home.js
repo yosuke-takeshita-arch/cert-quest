@@ -390,7 +390,7 @@ function stageSub(st, p) {
 function mapAdventure(app, awakenCtl) {
   const { data, state, config } = app;
   const roots = data.tree.roots;
-  const lay = mapLayout(roots.map((r) => ({ count: r.children.length })));
+  const lay = mapLayout(roots.map((r) => ({ count: r.children.length })), config.mapChapterHeight); // 1章に絵が1枚あるアプリは、1章を絵1枚ぶんの高さにする
   const flat = [];
   for (const r of roots) for (const st of r.children) flat.push(st);
   const here = suggestStage(data.tree.stages, state.qstats);

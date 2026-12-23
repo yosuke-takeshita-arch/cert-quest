@@ -43,8 +43,9 @@ const round = (n) => Math.round(n * 100) / 100;
  *   path   … 道の SVG パス。x は 0〜100（幅の割合×100）、y は rem
  *   viewBox … SVG の viewBox（'0 0 100 height'）
  */
-export function mapLayout(groups) {
+export function mapLayout(groups, chapterHeight) {
   const list = Array.isArray(groups) ? groups : [];
+  if (validChapterHeight(chapterHeight)) return tallLayout(list, chapterHeight);
   // 下から積む（d＝地図の下端からの距離）
   let d = MAP_BOTTOM;
   let index = 0;
@@ -71,10 +72,57 @@ export function mapLayout(groups) {
   return { height, nodes, labels, path: roadPath(nodes, height), viewBox: '0 0 100 ' + height };
 }
 
+/** config.mapChapterHeight（rem）が使える値か。20rem より低いと、見出しの札・印・名札が重なる。 */
+export function validChapterHeight(v) {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 20 && v <= 60;
+}
+
+/** 1章ごとに絵が1枚あるアプリの並べ方（config.mapChapterHeight）。印を置く高さ（章の下端から。1章の高さに対する割合）。絵の主役は真ん中にあるので、その下に置く。 */
+export const MAP_TALL_NODE = 0.23;
+/** 分野の見出しの札を置く高さ（分野の下端から。rem）。 */
+export const MAP_TALL_LABEL = 1.5;
+
+/**
+ * 1章を絵1枚ぶんの高さにそろえた並べ方（知恵の大樹。2026-12-23）。章を 9.5rem おきに並べると、2:3 の絵が帯の高さに切られ、主役が名札に隠れるため。
+ * 印は絵の下のほう、道は絵の左右のふちを通って、絵の境目で反対側へ渡る。bounds は分野の境目（rem。mapBands が絵を敷く所）。
+ */
+function tallLayout(list, ch) {
+  const nodes = [];
+  const labels = [];
+  const bounds = [];
+  const total = list.reduce((a, g) => a + (g && Number.isInteger(g.count) && g.count > 0 ? g.count : 0), 0);
+  const height = round(Math.max(total, 1) * ch);
+  const pts = [{ x: 50, y: height - 0.5 }];
+  let index = 0;
+  list.forEach((g, gi) => {
+    const count = g && Number.isInteger(g.count) && g.count > 0 ? g.count : 0;
+    if (!count) return;
+    const bottom = height - index * ch;
+    bounds.push({ bottom: round(bottom), top: round(bottom - count * ch) });
+    labels.push({ group: gi, y: round(bottom - MAP_TALL_LABEL) });
+    for (let k = 0; k < count; k++) {
+      const left = index % 2 === 0;
+      const base = height - index * ch;
+      const x = left ? 0.2 : 0.8;
+      const y = round(base - ch * MAP_TALL_NODE);
+      nodes.push({ index, group: gi, x, y, side: left ? 'right' : 'left' });
+      pts.push({ x: x * 100, y });
+      if (index < total - 1) {
+        pts.push({ x: left ? 7 : 93, y: round(base - ch * 0.5) }, { x: left ? 12 : 88, y: round(base - ch * 0.8) });
+      }
+      index++;
+    }
+  });
+  return { height, nodes, labels, bounds, path: nodes.length ? curve(pts) : '', viewBox: '0 0 100 ' + height };
+}
+
 // 印の中心を、なめらかな曲線（Catmull-Rom を3次ベジェに直したもの）でつなぐ。前後に、中央の「道の入口と出口」を足す。
 function roadPath(nodes, height) {
   if (!nodes.length) return '';
-  const pts = [{ x: 50, y: height - 0.5 }, ...nodes.map((n) => ({ x: round(n.x * 100), y: n.y })), { x: 50, y: 0.5 }];
+  return curve([{ x: 50, y: height - 0.5 }, ...nodes.map((n) => ({ x: round(n.x * 100), y: n.y })), { x: 50, y: 0.5 }]);
+}
+
+function curve(pts) {
   let p = 'M ' + pts[0].x + ' ' + pts[0].y;
   for (let i = 0; i < pts.length - 1; i++) {
     const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
@@ -104,8 +152,8 @@ export function mapBands(lay, images) {
   for (let g = 0; g < n; g++) {
     const list = (Array.isArray(images[g]) ? images[g] : [images[g]]).filter((s) => typeof s === 'string' && s);
     if (!list.length) return [];
-    const bottom = g === 0 ? lay.height : lay.labels[g].y;
-    const top = g === n - 1 ? 0 : lay.labels[g + 1].y;
+    const bottom = lay.bounds ? lay.bounds[g].bottom : g === 0 ? lay.height : lay.labels[g].y;
+    const top = lay.bounds ? lay.bounds[g].top : g === n - 1 ? 0 : lay.labels[g + 1].y;
     const part = (bottom - top) / list.length;
     list.forEach((src, i) => {
       const b = bottom - part * i;

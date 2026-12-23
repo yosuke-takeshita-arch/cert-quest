@@ -116,6 +116,22 @@ export const TRUE_GEOM = Object.freeze({
       { x: 57.6, y: 7.2, r: 1.7 }, { x: 62.5, y: 11.8, r: 1.7 }, { x: 64.1, y: 17.5, r: 1.7 },
     ].map((o) => Object.freeze(o))),
   }),
+  // 知恵の大樹（ワスレハテ）。絵（true-1〜3.webp、512px）から測った値（2026-12-23）。顔は木のうろ、目は白い丸い目2つ、核は胸のかれ葉の形の結晶。玉は第2形態の頭のうしろの、かれた木の実7個（左下から時計まわり）
+  'a1': Object.freeze({
+    face: Object.freeze({ 1: Object.freeze({ x: 0.487, y: 0.39 }), 2: Object.freeze({ x: 0.5, y: 0.28 }), 3: Object.freeze({ x: 0.5, y: 0.28 }) }),
+    core: Object.freeze({ x: 48, y: 61.5 }),
+    eye: Object.freeze([Object.freeze({ x: 44.8, y: 38.8, rx: 2, ry: 2 }), Object.freeze({ x: 52.5, y: 38.8, rx: 2, ry: 2 })]),
+    cracks: Object.freeze([
+      'M48 61.5 L44 66 L46 70 L40 74 L42 78 L36 81',
+      'M48 61.5 L52 66 L50 71 L57 74 L55 78 L62 81',
+      'M48 61.5 L42 59 L37 61 L31 57 L25 59',
+      'M48 61.5 L53 57 L57 52 L63 50 L67 43',
+    ]),
+    orbs: Object.freeze([
+      { x: 31.5, y: 25.1, r: 2.9 }, { x: 34.5, y: 16.5, r: 2.9 }, { x: 40.9, y: 10.5, r: 2.9 }, { x: 49.9, y: 8.4, r: 2.9 },
+      { x: 58.6, y: 10.4, r: 2.9 }, { x: 65.1, y: 16.6, r: 2.9 }, { x: 68.0, y: 25.2, r: 2.9 },
+    ].map((o) => Object.freeze(o))),
+  }),
 });
 
 /** 第1→2の進化の型。'seep'（染み出す）は表に evo1: 'seep' と seeps（煙の場所が1つ以上）があるアプリだけ。それ以外は 'crack'（割れる）。 */
