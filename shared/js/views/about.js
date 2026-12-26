@@ -17,10 +17,10 @@ export const AUDIO_CREDITS = [
   { what: '真ボスの効果音', who: 'IgnasD・mieki256・bart・PWL・qzlocx・Joth・Dizzy Crow・JaggedStone・rubberduck（いずれも OpenGameArt）、Nicholas A. Judy（Internet Archive）' },
 ];
 
-/** 権利について（2026-10-11 先生決定）。キャラクター・バッジ・ボスの絵は先生が ChatGPT で作った。 */
-export const RIGHTS_TEXT = [
+/** 権利について（2026-10-11 先生決定）。キャラクター・バッジ・ボスの絵は先生が生成AI で作った。使った AI の名前はアプリごとに config.json の about.artAi（書かなければ ChatGPT。知恵の大樹は muse も使った。2026-12-26 先生決定）。 */
+export const rightsText = (artAi = 'ChatGPT') => [
   'このアプリの問題・解説・図・キャラクター・プログラムは、Aisunia がこのアプリのために作ったものです。無断で転載・配布しないでください。',
-  'キャラクター・ボス・バッジの絵は、Aisunia が生成AI（ChatGPT）を使って作りました。',
+  `キャラクター・ボス・バッジの絵は、Aisunia が生成AI（${artAi}）を使って作りました。`,
 ];
 /** 過去問題を載せているアプリだけ、1行目の頭に足す（2026-12-20 先生決定） */
 export const RIGHTS_PAST_PREFIX = 'IPA が公表した過去問題を除き、';
@@ -78,7 +78,7 @@ export function renderAbout(app) {
   root.appendChild(credits);
 
   const rights = h('div', { class: 'card', 'data-about': 'rights' }, h('h2', { text: '権利について' }));
-  RIGHTS_TEXT.forEach((t, i) => rights.appendChild(h('p', { text: (hasPast && i === 0 ? RIGHTS_PAST_PREFIX : '') + t })));
+  rightsText(a.artAi).forEach((t, i) => rights.appendChild(h('p', { text: (hasPast && i === 0 ? RIGHTS_PAST_PREFIX : '') + t })));
   rights.appendChild(h('p', { class: 'small muted', text: COPYRIGHT_LINE }));
   root.appendChild(rights);
   return root;
