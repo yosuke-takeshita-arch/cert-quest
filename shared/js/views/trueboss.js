@@ -14,7 +14,8 @@ import {
   trueBossEnabled, trueBossUnlocked, trueBossEntranceReady, trueBossWords, trueBossEndingPath, trueBossWins, trueBossSeenForm2, markTrueBossSeenForm2, STREAK_HEAL, recordTrueBossWin, buildTrueBossPlan, newTrueRun, currentTrueQuestion,
   rollRunSkill, answerTrueRun, isTimedOut, timeLimitFor, SKILL_CURSE_DAMAGE, TRUE_FORMS,
 } from '../lib/trueboss.js';
-import { normalizeTrueBossData, trueBossForm, pickTrueLine, trueBossImageName, orbStep, EVO_1_TO_2, EVO_1_TO_2_SEEP, EVO_2_TO_3, orbTimes, orbRate } from '../lib/trueboss-data.js';
+import { normalizeTrueBossData, trueBossForm, pickTrueLine, trueBossImageName, orbStep, EVO_1_TO_2, EVO_1_TO_2_SEEP, EVO_1_TO_2_LEAVES, EVO_2_TO_3, orbTimes, orbRate } from '../lib/trueboss-data.js';
+import { buildLeakLayer, startLeafStorm } from './leafstorm.js';
 import { trueGeom, evo1Type, crackShape, crackMesh, shardShapes, snapDelay, meshBands, MESH_BAND_DELAYS, shatterPieces } from '../lib/trueboss-geom.js';
 import { setBgmBoss, startBossTheme, stopBossTheme, playSynth, playBossSfx } from '../audio.js';
 import { statusChip, openCardSheet } from './cards.js';
@@ -376,6 +377,19 @@ function buildSeepLayer(fig) {
     });
   };
   return { svg, lines, eye, lump, gatherSmoke };
+}
+
+/** 葉のすきまからもれる光の層（第1→2の型 leaves。ワスレハテ）。戻り値は buildCrackLayer と同じ形（lines＝場所ごとの光、eye＝目の光）。 */
+function buildLeafLayer(fig) {
+  const { box, lines, glow } = buildLeakLayer(fig, fig.querySelector('img'), GEOM);
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 100 100');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  svg.setAttribute('class', 'tb-leaf-eyes');
+  svg.setAttribute('aria-hidden', 'true');
+  const eye = appendEyeGlow(svg);
+  fig.appendChild(svg);
+  return { svg, box, lines, eye, glow };
 }
 
 /** 第2→3の進化の光の玉の層。絵（.boss-fig）と同じ正方形の SVG に、TRUE_ORBS の位置（絵の中の割合）で金色の玉を重ねる。1つずつ on を付けて灯す。 */
@@ -985,6 +999,8 @@ export function renderTrueBoss(app) {
     const oldP = trueBossForm(data, ev.evolved.from);
     const from1 = ev.evolved.from === 1;
     const seep = from1 && evo1Type(GEOM) === 'seep'; // 第1→2が『染み出す』型のアプリ（ヒソミカゲ）。それ以外は『割れる』
+    const leaves = from1 && evo1Type(GEOM) === 'leaves'; // 第1→2が『葉が舞う』型のアプリ（ワスレハテ）
+    let storm = null; // 舞っている葉（leaves のとき）
     const T = from1 ? EVO_1_TO_2 : EVO_2_TO_3; // 時刻の表（lib/trueboss-data.js）
     const TS = EVO_1_TO_2_SEEP; // seep のときの、崩れ落ちたあとの時刻
     let done = false;
@@ -1008,11 +1024,12 @@ export function renderTrueBoss(app) {
       // 新しい絵の decode が済んでから、前の絵を消して（gone などを外して）新しい絵を出す。済む前に外すと、前の絵や記号の枠が一瞬出る
       paintForm().then(() => {
         figClass('remove', 'glow', 'blinkoff', 'gone', 'shake', 'slump', 'revive', 'swell', 'collapse');
+        if (storm) storm.reveal(); // 葉の間に暗く見えていた姿は、本物の絵に替わる。残りの葉は舞い続ける
         ui.fx.querySelectorAll('.tb-shatter-inner').forEach((e) => e.remove()); // 殻の中に暗く見えていた姿は、本物の絵に替わる
         // 形態が替わったら曲も替える。第3形態は、決めぜりふのあとに曲を始める（第2形態は、すぐ）
         if (immediate || from1) startMusic(); else later(startMusic, T.music - T.swap);
         // 第1→2で割れる型は、殻の中に暗く見えていた姿が、光って翼（体）を広げる（awaken）。何も無いところから現れる emerge にはしない（2026-11-09 先生『殻を割って出てくるんだから』）
-        if (!R) flash(ui.fig, from1 ? (seep ? 'seepin' : 'awaken') : 'spread3', from1 ? 1000 : 1800); // 第3形態は、現れてから約1.8秒、明るく光ってから落ち着く
+        if (!R) flash(ui.fig, from1 ? (leaves ? 'leafin' : seep ? 'seepin' : 'awaken') : 'spread3', from1 ? 1000 : 1800); // 第3形態は、現れてから約1.8秒、明るく光ってから落ち着く
       });
     };
     const newP = () => prof();
@@ -1033,7 +1050,7 @@ export function renderTrueBoss(app) {
       next.focus({ preventScroll: true });
     };
     S.skipFx = finish;
-    const crackLayer = from1 && !R ? (seep ? buildSeepLayer(ui.fig) : buildCrackLayer(ui.fig)) : null; // seep のときは煙の層（lines＝煙） // ひびは絵（fig）の上に重ねる。絵と同じ正方形の座標で決める
+    const crackLayer = from1 && !R ? (leaves ? buildLeafLayer(ui.fig) : seep ? buildSeepLayer(ui.fig) : buildCrackLayer(ui.fig)) : null; // seep のときは煙の層（lines＝煙） // ひびは絵（fig）の上に重ねる。絵と同じ正方形の座標で決める
     const orbLayer = !from1 ? buildOrbLayer(ui.fig) : null; // 光の玉も同じ（絵の箱に重ねる）
     const at = (t, fn) => later(fn, t);
     const finishText = (t) => at(t, () => {
@@ -1045,8 +1062,9 @@ export function renderTrueBoss(app) {
       if (from1) {
         say([oldP.name + ' を たおした！', quoted(pickTrueLine(oldP, 'defeat', app.rng))], { instant: true });
         figClass('add', 'slump'); // 色（暗い灰色）だけ。動きは無い
-        if (!seep) buildCrackLayer(ui.fig).lines.forEach((l) => l.classList.add('on')); // ひび（割れ目・網目・破片）は、描き終わった形で見せる（伸びる動きはCSSが止める）
-        later(() => { figClass('remove', 'slump'); if (seep) evoSfx('clatter'); else { evoSfx('shatter1'); evoSfx('shatter2'); } finish(); }, 1200);
+        if (leaves) buildLeafLayer(ui.fig).lines.forEach((l) => l.classList.add('on')); // もれる光も、灯り終わった形で見せる
+        else if (!seep) buildCrackLayer(ui.fig).lines.forEach((l) => l.classList.add('on')); // ひび（割れ目・網目・破片）は、描き終わった形で見せる（伸びる動きはCSSが止める）
+        later(() => { figClass('remove', 'slump'); if (leaves) evoSfx('whirl'); else if (seep) evoSfx('clatter'); else { evoSfx('shatter1'); evoSfx('shatter2'); } finish(); }, 1200);
         return;
       }
       orbLayer.orbs.forEach((o) => o.classList.add('on')); // 玉は最初から全部金色（動かない）
@@ -1086,9 +1104,27 @@ export function renderTrueBoss(app) {
       T.cracks.forEach((t, k) => at(t, () => { // seep のときは、ひび1〜4本目の時刻に、煙が1か所ずつ漏れ出す
         crackLayer.lines[k].classList.add('on');
         vibrate(app.state.settings, 25);
-        if (seep) evoSfx('seep', 0, [0.7, 0.85, 1, 1.1][k]); // 煙が漏れるたびの小さな音（だんだん大きく）
+        if (leaves) evoSfx('rustle', 0, [0.7, 0.85, 1, 1.1][k]); // 光がもれるたびの、葉のざわめき（だんだん大きく）
+        else if (seep) evoSfx('seep', 0, [0.7, 0.85, 1, 1.1][k]); // 煙が漏れるたびの小さな音（だんだん大きく）
         else evoSfx(k % 2 ? 'crack2' : 'crack1', 0, [0.7, 0.85, 1, 1.1][k]); // ひびが入るたびの小さな音（だんだん大きく）
       }));
+      if (leaves) {
+        // 葉が舞う型: 割れる代わりに、葉が裾から1枚ずつ離れ、渦を巻いて舞い上がる。目だけが暗がりに残り、中の第2形態の目になる
+        const TL = EVO_1_TO_2_LEAVES;
+        let nextImg = null; // 第2形態の絵（先に読み込み済み。読めていなければ null で、葉だけが舞う）
+        preloadFormImage(2).then((im) => { nextImg = im; });
+        at(TL.whirl, () => {
+          ui.fx.textContent = '';
+          figClass('remove', 'shake', 'revive');
+          storm = startLeafStorm(ui.fx, figBox(), ui.fig.querySelector('img'), nextImg, GEOM, crackLayer.glow); // 絵が使えないときは null（そのまま入れ替わる）
+          figClass('add', 'gone');
+          evoSfx('whirl');
+          vibrate(app.state.settings, [40, 40, 60, 40, 80]);
+        });
+        at(TL.swap, () => swap());
+        finishText(TL.text);
+        return;
+      }
       if (seep) {
         // 染み出す型: 割れる代わりに、中身が抜けてからっぽの鎧が崩れ落ち（collapse）、煙が上に集まって消え（gather）、第2形態の影が静かに現れる。光・破片は出さない
         at(TS.collapse, () => {
@@ -1207,6 +1243,14 @@ export function renderTrueBoss(app) {
     later(() => countUp(xpEl, S.xp, 1300), 2800);
     later(() => bonusEl.classList.remove('hidden'), 4100); // 数え上がったあと、内訳（ごほうび）を出す
     later(finish, 4500);
+  }
+
+  /** 舞台（ui.stage）の中での、いまの絵の場所と大きさ（px）。絵の余白を除いた正方形。 */
+  function figBox() {
+    const st = ui.stage.getBoundingClientRect();
+    const r = (ui.fig.querySelector('img') || ui.fig).getBoundingClientRect();
+    const w = Math.min(r.width, r.height);
+    return { x: r.left - st.left + (r.width - w) / 2, y: r.top - st.top + (r.height - w) / 2, w, h: w };
   }
 
   // innerUrl … 殻の中にいる次の姿の絵（第1→2で割れるとき。崩れるかけらのすき間から、殻の形の中だけ見える）

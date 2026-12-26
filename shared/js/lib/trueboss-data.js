@@ -60,6 +60,13 @@ export const EVO_1_TO_2_SEEP = Object.freeze({
   swap: 13100,
   text: 13400,
 });
+// 第1→2の『葉が舞う（leaves）』型（要件定義書 §3-9。ワスレハテ。2026-12-25 先生決定 A）。shake・cracks（＝光がもれる時刻）までは EVO_1_TO_2 と同じ。
+// 割れる代わりに、葉が裾から1枚ずつ離れ、渦を巻いて舞い上がる（whirl。全部で約2.2秒。lib/leafstorm.js の LEAF_TOTAL）→ 目だけが暗がりに残り、第2形態の目の場所へ動く → 第2形態に入れ替わる（swap。残りの葉はまだ舞っている）。
+export const EVO_1_TO_2_LEAVES = Object.freeze({
+  whirl: 12200, // EVO_1_TO_2.shatter と同じ。フック whirl
+  swap: 13750,
+  text: 14150,
+});
 // 第2→3: 曲が止まり画面が暗くなる → 宙で静止 → 光の玉が1つずつ金色に灯る（だんだん速く。フック orb）→ 力をためる音（フック charge）と揺れがだんだん強く → 金色の光が弾ける（フック impact）→ 第3形態と決めぜりふ → 第3形態の曲
 export const EVO_2_TO_3 = Object.freeze({
   dim: 0, still: 0,

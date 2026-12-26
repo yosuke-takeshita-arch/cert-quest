@@ -1134,6 +1134,17 @@ body.boss-on { background: #000; }
 .tb-seep-layer.gather .tb-seep-lump { animation: tb-seep-lump 0.8s ease-in forwards; }
 .boss-fig.collapse .boss-img, .boss-fig.collapse .boss-fig-sym { transform-origin: 50% 100%; animation: tb-collapse 1s ease-in forwards; }
 .boss-fig.seepin { animation: tb-seepin 1s ease-out; }
+/* 第1→2の『葉が舞う』型（ワスレハテ。要件定義書 §3-9）。葉のさかい目からもれる金色の光 → 葉が渦を巻いて舞い上がる（tb-leafstorm は canvas。views/leafstorm.js） */
+.tb-leak-layer, .tb-leaf-eyes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.tb-leaf-eyes .tb-eye-glow { fill: #fff6dc; filter: drop-shadow(0 0 2px #ffc85a); }
+.tb-leak { position: absolute; inset: 0; opacity: 0; }
+.tb-leak canvas { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 3px #ffb43c); }
+.tb-leak.on { opacity: 1; animation: tb-leak 0.5s ease-out, tb-leak-breathe 0.7s ease-in-out 0.5s infinite alternate; }
+.tb-leafstorm { position: absolute; }
+.boss-fig.leafin { animation: tb-leafin 1s ease-out; }
+@keyframes tb-leak { 0% { opacity: 0; } 35% { opacity: 1; filter: brightness(1.6); } 100% { opacity: 1; filter: none; } }
+@keyframes tb-leak-breathe { from { opacity: 1; } to { opacity: 0.72; } }
+@keyframes tb-leafin { 0% { filter: brightness(0.45) saturate(0.8); } 30% { filter: brightness(1.8); } 100% { filter: none; } }
 @keyframes tb-puff { 0% { opacity: 0; transform: translate(0, 0) scale(0.5); } 25% { opacity: 0.95; } 100% { opacity: 0; transform: translate(0, -12px) scale(2.6); } }
 @keyframes tb-puff-drift { 0% { opacity: 0; transform: translate(0, 0) scale(0.5); } 25% { opacity: 0.95; } 100% { opacity: 0; transform: translate(7px, -10px) scale(2.6); } }
 @keyframes tb-seep-lump { 0% { opacity: 0; transform: scale(0.3); } 100% { opacity: 1; transform: scale(1); } }
@@ -1193,7 +1204,7 @@ body.boss-on { background: #000; }
   .tb-float.f2 + .tb-shadow, .tb-float.f3 + .tb-shadow { animation: none; }
   .boss-fig.healing .boss-img, .boss-fig.healing .boss-fig-sym, .tb-spark { animation: none; }
   .boss-hearts .icon.heart.gain { animation: none; }
-  .tb-seep.on .tb-puff, .tb-seep-layer.gather .tb-seep-lump, .boss-fig.collapse .boss-img, .boss-fig.collapse .boss-fig-sym, .boss-fig.seepin { animation: none; }
+  .tb-seep.on .tb-puff, .tb-seep-layer.gather .tb-seep-lump, .boss-fig.collapse .boss-img, .boss-fig.collapse .boss-fig-sym, .boss-fig.seepin, .tb-leak.on, .boss-fig.leafin { animation: none; }
   .boss-fig.shake, .boss-fig.swell, .boss-fig.emerge, .boss-fig.spread, .tb-crack-line.on, .tb-eye-glow.on, .tb-burst, .tb-glow.on, .tb-orb.on, .tb-gold-flash, .tb-rays, .tb-ring, .boss-fig.spread3 { animation: none; }
   .tb-crack-line.on { stroke-dashoffset: 0; } /* 動きを止めても、ひび自体は（描き終わった形で）見せる。止めるのは『伸びる動き』だけ */
   .tb-crack-reveal.on, .tb-mesh.on, .tb-shard.on { animation: none; } /* 割れ目・網目・破片も、動きを止めて、描き終わった形で見せる */

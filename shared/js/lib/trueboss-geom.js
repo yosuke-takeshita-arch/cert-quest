@@ -127,6 +127,14 @@ export const TRUE_GEOM = Object.freeze({
       'M48 61.5 L42 59 L37 61 L31 57 L25 59',
       'M48 61.5 L53 57 L57 52 L63 50 L67 43',
     ]),
+    // 2026-12-25 先生決定 A: 落ち葉の山は、石のように割らず、葉のすきまから光がもれてから、葉が渦を巻いて舞い上がる（第1→2の型 leaves。要件定義書 §3-9）。cracks は使われないが、型を crack に戻せるよう残す。
+    //   leaks＝光がもれる場所と広がり（1か所ずつ増える。胸の核から始まる）／hood＝顔のうろ（光らせない・葉に切らない）／eyeTo＝第2形態の目（true-2.webp を測った値。目は飛ばさず、ここへ動く）
+    evo1: 'leaves',
+    leaves: Object.freeze({
+      leaks: Object.freeze([{ x: 48, y: 62, r: 17 }, { x: 28, y: 70, r: 21 }, { x: 69, y: 66, r: 23 }, { x: 47, y: 34, r: 32 }].map((p) => Object.freeze(p))),
+      hood: Object.freeze({ cx: 48.7, cy: 39.3, rx: 9, ry: 10.5 }),
+      eyeTo: Object.freeze([Object.freeze({ x: 47.5, y: 28, rx: 1.3, ry: 1.3 }), Object.freeze({ x: 52.1, y: 28, rx: 1.3, ry: 1.3 })]),
+    }),
     orbs: Object.freeze([
       { x: 31.5, y: 25.1, r: 2.9 }, { x: 34.5, y: 16.5, r: 2.9 }, { x: 40.9, y: 10.5, r: 2.9 }, { x: 49.9, y: 8.4, r: 2.9 },
       { x: 58.6, y: 10.4, r: 2.9 }, { x: 65.1, y: 16.6, r: 2.9 }, { x: 68.0, y: 25.2, r: 2.9 },
@@ -134,8 +142,9 @@ export const TRUE_GEOM = Object.freeze({
   }),
 });
 
-/** 第1→2の進化の型。'seep'（染み出す）は表に evo1: 'seep' と seeps（煙の場所が1つ以上）があるアプリだけ。それ以外は 'crack'（割れる）。 */
+/** 第1→2の進化の型。'seep'（染み出す）は表に evo1: 'seep' と seeps（煙の場所が1つ以上）、'leaves'（葉が舞う）は evo1: 'leaves' と leaves.leaks（光の場所が1つ以上）があるアプリだけ。それ以外は 'crack'（割れる）。 */
 export function evo1Type(geom) {
+  if (geom && geom.evo1 === 'leaves' && geom.leaves && Array.isArray(geom.leaves.leaks) && geom.leaves.leaks.length > 0) return 'leaves';
   return geom && geom.evo1 === 'seep' && Array.isArray(geom.seeps) && geom.seeps.length > 0 ? 'seep' : 'crack';
 }
 
